@@ -1056,6 +1056,7 @@
         <div class="cat-filter-bar" id="barraPr"></div>
         <details style="margin:8px 0;"><summary style="cursor:pointer; font-weight:700; font-size:13px; color:var(--muted);">⚙️ Ajustes de captación</summary>
           <div class="field" style="margin-top:8px;"><label>Zona donde buscas locales (se usa en las búsquedas)</label><input type="text" id="prZona" autocomplete="off" oninput="try{localStorage.setItem('elancla_zona',this.value)}catch(e){}"></div>
+          <div class="field"><label>⭐ Otros productos que vendes y no están en tu lista (separados por comas)</label><input type="text" id="prOtros" autocomplete="off" oninput="try{localStorage.setItem('elancla_otros_productos',this.value)}catch(e){} renderTareas()"></div>
           <div class="field"><label>💬 Mensaje de presentación por WhatsApp</label><textarea id="prMsg" rows="3" style="width:100%;" oninput="try{localStorage.setItem('elancla_msg_prosp',this.value)}catch(e){}"></textarea></div>
         </details>
         <div id="contPr" class="count-txt"></div>
@@ -3626,6 +3627,7 @@
     function renderTareas() {
       var cont = $('listaPr'); if (!cont) return;
       if ($('prZona') && !$('prZona').value) $('prZona').value = prZona();
+      if ($('prOtros') && document.activeElement !== $('prOtros')) $('prOtros').value = prExtra();
       if ($('prMsg') && !$('prMsg').value) { try { $('prMsg').value = localStorage.getItem('elancla_msg_prosp') || PR_MSG; } catch (e) { $('prMsg').value = PR_MSG; } }
       if (!_prospOk) { cont.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px;">Falta preparar la base de datos. Pega el script <strong>prospectos-sql.txt</strong> en el SQL Editor de Supabase.</div>'; $('contPr').textContent = ''; $('barraPr').innerHTML = ''; return; }
       var q = norm(($('buscarPr').value || '').trim());
@@ -3640,6 +3642,8 @@
       $('contPr').textContent = lista.length + ' local' + (lista.length === 1 ? '' : 'es');
       if (!lista.length) { cont.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px;">' + (_prFiltro === 'HOY' ? '🎉 No tienes acciones para hoy.' : 'Nada por aquí todavía.') + '</div>'; return; }
       var PALP = { pendiente: ['#e8e4f5', '#5a4a9a'], contactado: ['#e3eefb', '#2f66a8'], interesado: ['#fdecc8', '#9a5b0a'], cliente: ['#dcf0e4', '#2d6b45'], descartado: ['#ececec', '#777'] };
+      var mios = prLoMio(), coinc = {}; lista.forEach(function (p) { coinc[p.id] = prCoincide(p, mios); });
+      if (_prFiltro !== 'HOY') lista.sort(function (a, b) { return coinc[b.id].length - coinc[a.id].length; });
       var filaPr = function (p) {
         var id = Number(p.id), col = PALP[p.estado] || PALP.pendiente, hayTel = !!telWa(p.telefono);
         var fecha = p.proxima_fecha ? String(p.proxima_fecha).substring(0, 10) : '';
@@ -3647,13 +3651,32 @@
           ((p.proxima_accion || fecha) && prAbierto(p) ? '<span class="pill ' + (venc ? 'pill-warn' : 'pill-ok') + '">📅 ' + (fecha ? esc(fechaLarga(fecha)) + ' · ' : '') + esc(p.proxima_accion || 'Seguimiento') + '</span>' : '');
         var sub = [p.tipo, p.poblacion].filter(Boolean).join(' · ');
         return '<div class="product-item compact cli-row" style="margin-bottom:8px;"><div class="cli-head"><div class="cli-av" style="background:' + col[0] + '; color:' + col[1] + ';">' + esc(String(p.nombre || '?').trim().charAt(0).toUpperCase()) + '</div><div style="min-width:0; flex:1;"><div class="product-name cli-nombre">' + esc(p.nombre) + '</div>' +
-          (sub ? '<div class="product-notes">' + esc(sub) + '</div>' : '') + (p.telefono ? '<div class="product-notes">📞 ' + esc(p.telefono) + '</div>' : '') + prLineaReg(p) + '<div class="pills">' + pill + '</div></div></div>' +
+          (sub ? '<div class="product-notes">' + esc(sub) + '</div>' : '') + (p.telefono ? '<div class="product-notes">📞 ' + esc(p.telefono) + '</div>' : '') + prLineaReg(p) + '<div class="pills">' + pill + '</div>' + (coinc[p.id].length ? '<div style="margin-top:8px; padding:8px 10px; border-radius:10px; background:#ffe27a; color:#3a2c00; font-size:14px; line-height:1.35;"><strong>⭐ Ya sirve lo que vendes:</strong> ' + esc(coinc[p.id].join(', ')) + '</div>' : '') + '</div></div>' +
           '<div class="cli-acciones">' + prTokens(p.web).map(function (k) { return '<a class="btn btn-sm btn-logout" target="_blank" rel="noopener" href="' + esc(k.u) + '">' + (k.t === 'insta' ? '📷 Instagram' : '🌐 Web') + '</a>'; }).join('') + (hayTel ? '<button class="btn btn-sm btn-accent" onclick="prLlamar(' + id + ')">📞 Llamar</button><button class="btn btn-wa btn-sm" onclick="prWhatsApp(' + id + ')">💬 Mensaje</button>' : '') +
           '<button class="btn btn-sm btn-logout" onclick="prBuscarId(' + id + ')">🔎 Buscar datos</button><button class="btn btn-main btn-sm" onclick="abrirProspecto(' + id + ')">📝 Abrir ficha</button></div></div>';
       };
       cont.innerHTML = prAgrupar(lista, filaPr);
     }
     // Agrupa los locales por barrio ("Triana, Sevilla" -> Triana) o por el barrido que los trajo
+    // Coincidencias: lo que el local ya sirve (según sus notas) y tú vendes
+    var PR_FAMILIAS = [['Croquetas', 'croqueta'], ['Pavías', 'pavia'], ['Tortillitas de camarón', 'tortillit'], ['Choco', 'choco(?!lat)'], ['Calamar', 'calamar'], ['Chipirón', 'chipiron'], ['Puntillitas', 'puntillita'], ['Pulpo', 'pulpo'], ['Bacalao', 'bacalao'], ['Rosada', 'rosada'], ['Merluza', 'merluza'], ['Atún', 'atun'], ['Corvina', 'corvina'], ['Lubina', 'lubina'], ['Pez espada', 'pez espada'], ['Boquerones', 'boqueron'], ['Acedías', 'acedia'], ['Adobo', 'adobo'], ['Gambas', 'gamba'], ['Langostinos', 'langostino'], ['Carabineros', 'carabinero'], ['Mejillones', 'mejillon'], ['Vieiras', 'vieira'], ['Carrillada', 'carrillada|carrillera'], ['Cola de toro', '(?:cola|rabo) de toro'], ['Presa', 'presa iberica|presa premium'], ['Pluma', 'pluma'], ['Secreto', 'secreto'], ['Solomillo', 'solomillo'], ['Pollo', 'pollo'], ['Menudo', 'menudo'], ['Patatas', 'patata|bravas'], ['Alcachofas', 'alcachofa'], ['Pisto', 'pisto'], ['Anchoas', 'anchoa'], ['Flamenquines', 'flamenquin'], ['Alitas', 'alita'], ['Hamburguesas', 'hamburguesa']];
+    var PR_EXTRA = 'flamenquines, alitas, hamburguesas';
+    function prExtra() { try { var v = localStorage.getItem('elancla_otros_productos'); return v === null ? PR_EXTRA : v; } catch (e) { return PR_EXTRA; } }
+    function prLoMio() {
+      var txt = norm(_productosCache.map(function (p) { return p.nombre; }).join(' | ') + ' | ' + prExtra());
+      var l = PR_FAMILIAS.map(function (f) { return [f[0], new RegExp('(?:^|[^a-zñ])(?:' + f[1] + ')')]; }).filter(function (f) { return f[1].test(txt); });
+      // Productos escritos a mano que no están en ninguna familia
+      prExtra().split(',').forEach(function (x) {
+        var t = x.trim(), n = norm(t).replace(/(?:es|s)$/, ''); if (n.length < 3) return;
+        if (l.some(function (f) { return f[1].test(norm(t)); })) return;
+        l.push([t.charAt(0).toUpperCase() + t.slice(1), new RegExp('(?:^|[^a-zñ])' + n.replace(/[^a-z0-9ñ ]/g, '.'))]);
+      });
+      return l;
+    }
+    function prCoincide(p, mios) {
+      var t = norm(prNotasDe(p).map(function (n) { return String(n && n.t || ''); }).filter(function (x) { return /^(?:Por qué encaja|Coincide con lo tuyo):/.test(x); }).map(function (x) { return x.slice(x.indexOf(':') + 1); }).join(' | '));
+      return t ? mios.filter(function (f) { return f[1].test(t); }).map(function (f) { return f[0]; }) : [];
+    }
     function prBarrio(p) { var a = String(p.poblacion || '').split(','); return a.length > 1 ? a[0].trim() : ''; }
     function prAgrupar(lista, fila) {
       var sel = $('agrPr');
@@ -3664,6 +3687,7 @@
         var k = (por === 'barrio' ? prBarrio(p) : String(p.fuente || '').trim()), c = 'g' + norm(k);
         if (!grupos[c]) { grupos[c] = { t: k, l: [] }; claves.push(c); } grupos[c].l.push(p);
       });
+      if (por === 'fuente') claves.sort(function (a, b) { return Math.max.apply(null, grupos[b].l.map(function (p) { return Number(p.id); })) - Math.max.apply(null, grupos[a].l.map(function (p) { return Number(p.id); })); });
       if (por === 'barrio') claves.sort(function (a, b) { return (a === 'g') - (b === 'g') || a.localeCompare(b, 'es'); });
       return claves.map(function (c) {
         var g = grupos[c];
@@ -3895,7 +3919,7 @@
         var k = claveCliente(tx(x.name)), n = telWa(tx(x.phone));
         if (nom[k] || (n && tel[n])) { rep++; return; } nom[k] = 1; if (n) tel[n] = 1;
         var f = /^\d{4}-\d{2}-\d{2}$/.test(tx(x.added)) ? tx(x.added) : hoyLocal(), notas = [];
-        [['Por qué encaja', x.why], ['Qué ofrecerle', x.offer], ['Cuándo ir', x.hours], ['Qué decirle', x.pitch], ['Nota', x.note]].forEach(function (a) { if (tx(a[1])) notas.push({ f: f, t: a[0] + ': ' + tx(a[1]) }); });
+        [['Coincide con lo tuyo', x.match], ['Por qué encaja', x.why], ['Qué ofrecerle', x.offer], ['Cuándo ir', x.hours], ['Qué decirle', x.pitch], ['Nota', x.note]].forEach(function (a) { if (tx(a[1])) notas.push({ f: f, t: a[0] + ': ' + tx(a[1]) }); });
         var nn = norm(tx(x.name)), prox = /^\d{4}-\d{2}-\d{2}$/.test(tx(x.next)) ? tx(x.next) : null;
         res.push({ nombre: tx(x.name), telefono: tx(x.phone), fila: {
           nombre: tx(x.name), telefono: tx(x.phone), email: tx(x.email), web: tx(x.web), direccion: tx(x.address),
