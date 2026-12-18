@@ -3617,6 +3617,14 @@
     function prEstadoTxt(e) { for (var i = 0; i < PR_ESTADOS.length; i++) if (PR_ESTADOS[i][0] === e) return PR_ESTADOS[i][1]; return 'Por contactar'; }
     function prZona() { try { return localStorage.getItem('elancla_zona') || 'Sevilla'; } catch (e) { return 'Sevilla'; } }
     function prAbierto(p) { return p.estado !== 'cliente' && p.estado !== 'descartado'; }
+    // Ya está en Clientes: no se enseña en Tareas. Si se marcó como cliente pero no llegó a crearse, sigue visible.
+    function prPasado(p) {
+      if (p.estado !== 'cliente') return false;
+      if (!_clientesOk) return true;
+      var n = telWa(p.telefono);
+      return prNotasDe(p).some(function (x) { return x && x.t === PR_HECHO; }) || !!buscarClientePorNombre(p.nombre) || (!!n && _clientes.some(function (c) { return telWa(c.telefono) === n; }));
+    }
+    var PR_HECHO = '✅ Convertido en cliente';
     function prVence(p) { return prAbierto(p) && p.proxima_fecha && String(p.proxima_fecha).substring(0, 10) <= hoyLocal(); }
     async function cargarProspectos() {
       try { _prosp = chk(await _sb.from('prospectos').select('*').order('id', { ascending: false })) || []; _prospOk = true; }
@@ -3631,10 +3639,12 @@
       if ($('prMsg') && !$('prMsg').value) { try { $('prMsg').value = localStorage.getItem('elancla_msg_prosp') || PR_MSG; } catch (e) { $('prMsg').value = PR_MSG; } }
       if (!_prospOk) { cont.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px;">Falta preparar la base de datos. Pega el script <strong>prospectos-sql.txt</strong> en el SQL Editor de Supabase.</div>'; $('contPr').textContent = ''; $('barraPr').innerHTML = ''; return; }
       var q = norm(($('buscarPr').value || '').trim());
-      var cnt = function (f) { return _prosp.filter(function (p) { return f === 'HOY' ? prVence(p) : f === 'TODOS' ? true : p.estado === f; }).length; };
-      var filtros = [['HOY', '📅 Para hoy'], ['TODOS', 'Todos'], ['pendiente', 'Por contactar'], ['contactado', 'Contactados'], ['interesado', 'Interesados'], ['cliente', 'Clientes ✅'], ['descartado', 'Descartados']];
+      var activos = _prosp.filter(function (p) { return !prPasado(p); });
+      var cnt = function (f) { return activos.filter(function (p) { return f === 'HOY' ? prVence(p) : f === 'TODOS' ? true : p.estado === f; }).length; };
+      var filtros = [['HOY', '📅 Para hoy'], ['TODOS', 'Todos'], ['pendiente', 'Por contactar'], ['contactado', 'Contactados'], ['interesado', 'Interesados'], ['cliente', 'Falta crear cliente'], ['descartado', 'Descartados']].filter(function (f) { return f[0] !== 'cliente' || cnt('cliente'); });
+      if (_prFiltro === 'cliente' && !cnt('cliente')) _prFiltro = 'TODOS';
       $('barraPr').innerHTML = filtros.map(function (f) { return '<button class="cat-filter-btn' + (_prFiltro === f[0] ? ' active' : '') + '" onclick="_prFiltro=\'' + f[0] + '\'; renderTareas()">' + f[1] + ' (' + cnt(f[0]) + ')</button>'; }).join('');
-      var lista = _prosp.filter(function (p) {
+      var lista = activos.filter(function (p) {
         if (q && norm([p.nombre, p.poblacion, p.contacto].join(' ')).indexOf(q) === -1) return false;
         return _prFiltro === 'HOY' ? prVence(p) : _prFiltro === 'TODOS' ? true : p.estado === _prFiltro;
       });
@@ -3809,7 +3819,7 @@
       $('prAccion').value = p ? p.proxima_accion || '' : ''; $('prFecha').value = p && p.proxima_fecha ? String(p.proxima_fecha).substring(0, 10) : '';
       _prNotasTmp = p ? prNotasDe(p).slice() : []; $('prNotaNueva').value = ''; pintarNotasPr();
       $('btnBorrarPr').style.display = p ? '' : 'none';
-      $('btnConvertirPr').style.display = (p && p.estado !== 'cliente') ? '' : 'none';
+      $('btnConvertirPr').style.display = (p && !prPasado(p)) ? '' : 'none';
       $('modalProsp').style.display = 'flex';
     }
     function cerrarProspecto() { $('modalProsp').style.display = 'none'; }
@@ -3975,6 +3985,7 @@
     async function guardarProspecto() {
       var nombre = $('prNombre').value.trim(); if (!nombre) { toast('Escribe el nombre del local.', 'err'); return; }
       if ($('prNotaNueva').value.trim()) prAnadirNota();
+      if ($('prEstado').value === 'cliente' && !(_prId && prPorId(_prId) && prPasado(prPorId(_prId)))) return convertirProspecto();
       var d = { nombre: nombre, tipo: $('prTipo').value, poblacion: $('prPoblacion').value.trim(), direccion: $('prDireccion').value.trim(), telefono: $('prTelefono').value.trim(), email: $('prEmail').value.trim(), web: $('prWeb').value.trim(), contacto: $('prContacto').value.trim(), fuente: $('prFuente').value.trim(), estado: $('prEstado').value, proxima_accion: $('prAccion').value.trim(), proxima_fecha: $('prFecha').value || null, notas: _prNotasTmp };
       var btn = $('btnGuardarPr'); btn.disabled = true;
       try {
@@ -3989,18 +4000,32 @@
       catch (e) { toast('No se pudo borrar: ' + errMsg(e), 'err'); }
     }
     async function convertirProspecto() {
-      var p = prPorId(_prId); if (!p) return;
+      var p = _prId ? prPorId(_prId) : null; if (_prId && !p) return;
       if (!_clientesOk) { toast('Aún no está preparada la base de datos de clientes.', 'err'); return; }
-      if (buscarClientePorNombre(p.nombre)) { toast('Ya existe un cliente con ese nombre.', 'err'); return; }
+      if ($('prNotaNueva').value.trim()) prAnadirNota();
+      var v = function (id) { return $(id).value.trim(); }, nombre = v('prNombre');
+      if (!nombre) { toast('Escribe el nombre del local.', 'err'); return; }
+      var existe = buscarClientePorNombre(nombre);
+      if (existe && !confirm('Ya tienes un cliente llamado "' + nombre + '". ¿Es el mismo? Si aceptas, se quita de Tareas y no se crea otro.')) return;
+      var btns = [$('btnConvertirPr'), $('btnGuardarPr')], creado = false; btns.forEach(function (b) { b.disabled = true; });
       try {
-        var c = { nombre: p.nombre, telefono: p.telefono || '', direccion: p.direccion || '' };
-        if (_diasOk) { c.poblacion = String(p.poblacion || '').split(',').pop().trim(); c.email = p.email || ''; c.contacto = p.contacto || ''; }
-        chk(await _sb.from('clientes').insert([c]));
-        var notas = _prNotasTmp.concat([{ f: hoyLocal(), t: '✅ Convertido en cliente' }]);
-        chk(await _sb.from('prospectos').update({ estado: 'cliente', notas: notas, proxima_fecha: null, proxima_accion: '' }).eq('id', p.id));
-        cerrarProspecto(); await cargarClientes(); await cargarProspectos();
-        toast('¡Nuevo cliente creado! Completa su ficha en Clientes.');
-      } catch (e) { toast('No se pudo convertir: ' + errMsg(e), 'err'); }
+        if (!existe) {
+          // A la ficha del cliente solo pasan tus notas, no las que escribe el barrido
+          var mias = _prNotasTmp.filter(function (n) { return !/^(?:Coincide con lo tuyo|Por qué encaja|Carta|Qué ofrecerle|Cuándo ir|Qué decirle):/.test(n.t) && n.t !== PR_HECHO; }).map(function (n) { return fmtFechaISO(n.f) + ' ' + String(n.t).replace(/^Nota: /, ''); }).join(' · ');
+          var c = { nombre: nombre, telefono: v('prTelefono'), direccion: v('prDireccion'), notas: mias };
+          if (_diasOk) { c.poblacion = v('prPoblacion').split(',').pop().trim(); c.email = v('prEmail'); c.contacto = v('prContacto'); }
+          chk(await _sb.from('clientes').insert([c])); creado = true;
+        }
+        if (p) {
+          var notas = _prNotasTmp.filter(function (n) { return n.t !== PR_HECHO; }).concat([{ f: hoyLocal(), t: PR_HECHO }]);
+          chk(await _sb.from('prospectos').update({ estado: 'cliente', notas: notas, proxima_fecha: null, proxima_accion: '' }).eq('id', p.id));
+        }
+        cerrarProspecto(); await cargarClientes(); await cargarProspectos(); irAClientes('TODOS');
+        toast(existe ? 'Quitado de Tareas. Ya estaba en Clientes.' : '¡Nuevo cliente creado! Ya está en Clientes: completa su ficha.');
+      } catch (e) {
+        toast(creado ? 'El cliente se ha creado, pero no se pudo quitar de Tareas: ' + errMsg(e) : 'No se pudo convertir: ' + errMsg(e), 'err');
+        if (creado) { cerrarProspecto(); await cargarClientes(); }
+      } finally { btns.forEach(function (b) { b.disabled = false; }); }
     }
 
     /* ---------- pantalla HOY ---------- */
