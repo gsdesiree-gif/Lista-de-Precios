@@ -1051,6 +1051,8 @@
           <button class="btn btn-sm btn-main" onclick="abrirProspecto(0)" style="white-space:nowrap;">➕ Nuevo local</button>
         </div>
         <button class="btn btn-sm btn-logout" onclick="abrirImportPr()" style="margin:4px 0 8px;">📥 Importar lista de locales</button>
+        <button class="btn btn-sm btn-accent" onclick="abrirImportPr('of')" style="margin:4px 0 8px;">🧭 Traer bares de Mi oficina</button>
+        <div class="field"><label for="agrPr">Agrupar locales por</label><select id="agrPr" onchange="try{localStorage.setItem('elancla_agrupar_pr',this.value)}catch(e){} renderTareas()"><option value="barrio">Barrio</option><option value="fuente">Día del barrido</option><option value="">Sin agrupar</option></select></div>
         <div class="cat-filter-bar" id="barraPr"></div>
         <details style="margin:8px 0;"><summary style="cursor:pointer; font-weight:700; font-size:13px; color:var(--muted);">⚙️ Ajustes de captación</summary>
           <div class="field" style="margin-top:8px;"><label>Zona donde buscas locales (se usa en las búsquedas)</label><input type="text" id="prZona" autocomplete="off" oninput="try{localStorage.setItem('elancla_zona',this.value)}catch(e){}"></div>
@@ -3638,7 +3640,7 @@
       $('contPr').textContent = lista.length + ' local' + (lista.length === 1 ? '' : 'es');
       if (!lista.length) { cont.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px;">' + (_prFiltro === 'HOY' ? '🎉 No tienes acciones para hoy.' : 'Nada por aquí todavía.') + '</div>'; return; }
       var PALP = { pendiente: ['#e8e4f5', '#5a4a9a'], contactado: ['#e3eefb', '#2f66a8'], interesado: ['#fdecc8', '#9a5b0a'], cliente: ['#dcf0e4', '#2d6b45'], descartado: ['#ececec', '#777'] };
-      cont.innerHTML = lista.map(function (p) {
+      var filaPr = function (p) {
         var id = Number(p.id), col = PALP[p.estado] || PALP.pendiente, hayTel = !!telWa(p.telefono);
         var fecha = p.proxima_fecha ? String(p.proxima_fecha).substring(0, 10) : '';
         var venc = prVence(p), pill = '<span class="pill" style="background:' + col[0] + '; color:' + col[1] + ';">' + esc(prEstadoTxt(p.estado)) + '</span>' +
@@ -3648,6 +3650,24 @@
           (sub ? '<div class="product-notes">' + esc(sub) + '</div>' : '') + (p.telefono ? '<div class="product-notes">📞 ' + esc(p.telefono) + '</div>' : '') + prLineaReg(p) + '<div class="pills">' + pill + '</div></div></div>' +
           '<div class="cli-acciones">' + prTokens(p.web).map(function (k) { return '<a class="btn btn-sm btn-logout" target="_blank" rel="noopener" href="' + esc(k.u) + '">' + (k.t === 'insta' ? '📷 Instagram' : '🌐 Web') + '</a>'; }).join('') + (hayTel ? '<button class="btn btn-sm btn-accent" onclick="prLlamar(' + id + ')">📞 Llamar</button><button class="btn btn-wa btn-sm" onclick="prWhatsApp(' + id + ')">💬 Mensaje</button>' : '') +
           '<button class="btn btn-sm btn-logout" onclick="prBuscarId(' + id + ')">🔎 Buscar datos</button><button class="btn btn-main btn-sm" onclick="abrirProspecto(' + id + ')">📝 Abrir ficha</button></div></div>';
+      };
+      cont.innerHTML = prAgrupar(lista, filaPr);
+    }
+    // Agrupa los locales por barrio ("Triana, Sevilla" -> Triana) o por el barrido que los trajo
+    function prBarrio(p) { var a = String(p.poblacion || '').split(','); return a.length > 1 ? a[0].trim() : ''; }
+    function prAgrupar(lista, fila) {
+      var sel = $('agrPr');
+      if (sel && !sel.dataset.ok) { sel.dataset.ok = '1'; try { var g = localStorage.getItem('elancla_agrupar_pr'); if (g !== null) sel.value = g; } catch (e) {} if (sel.selectedIndex < 0) sel.value = 'barrio'; }
+      var por = sel ? sel.value : ''; if (!por) return lista.map(fila).join('');
+      var grupos = {}, claves = [];
+      lista.forEach(function (p) {
+        var k = (por === 'barrio' ? prBarrio(p) : String(p.fuente || '').trim()), c = 'g' + norm(k);
+        if (!grupos[c]) { grupos[c] = { t: k, l: [] }; claves.push(c); } grupos[c].l.push(p);
+      });
+      if (por === 'barrio') claves.sort(function (a, b) { return (a === 'g') - (b === 'g') || a.localeCompare(b, 'es'); });
+      return claves.map(function (c) {
+        var g = grupos[c];
+        return '<details open style="margin-bottom:10px;"><summary style="cursor:pointer; font-weight:700; font-size:16px; padding:10px 0;">' + esc(g.t || (por === 'barrio' ? 'Sin barrio' : 'Sin origen')) + ' (' + g.l.length + ')</summary>' + g.l.map(fila).join('') + '</details>';
       }).join('');
     }
     function irATareas(f) { _prFiltro = f || 'HOY'; switchTab('tabTareas'); }
@@ -3849,14 +3869,45 @@
     }
     function abrirImportPr(modo) {
       _impModo = modo === 'cli' ? 'cli' : 'pr';
-      var cli = _impModo === 'cli';
+      var cli = _impModo === 'cli', ofi = modo === 'of';
       $('impTitulo').textContent = cli ? '📥 Importar lista de clientes' : '📥 Importar lista de locales';
       $('impAyuda').innerHTML = cli ? 'Pega los nombres de tus clientes, <strong>uno por línea</strong>. Si en la línea hay un teléfono, lo coge también. Los que ya existen se saltan. Luego completas cada ficha (días, dirección…).' : 'Pega los nombres, <strong>uno por línea</strong>. Si en la línea hay un teléfono, lo coge también. Se crean como "Por contactar" y los repetidos se saltan.';
       $('impTipoF').style.display = cli ? 'none' : ''; $('impArchivoF').style.display = cli ? '' : 'none'; $('impArchivo').value = ''; _impFilas = null; $('btnImpPr').textContent = '📥 Importar';
+      if (ofi) {
+        $('impTitulo').textContent = '🧭 Traer bares de Mi oficina';
+        $('impAyuda').innerHTML = 'En <strong>Mi oficina</strong> pulsa <strong>Copiar para El Ancla</strong> y pega aquí lo copiado. Los que ya tienes como local o como cliente se saltan.';
+        $('impTipoF').style.display = 'none';
+      }
+      $('impPob').parentNode.style.display = ofi ? 'none' : '';
       $('impTexto').value = ''; $('impPob').value = cli ? '' : prZona(); prImpContar(); $('modalImportPr').style.display = 'flex';
     }
     function cerrarImportPr() { $('modalImportPr').style.display = 'none'; }
+    // Lee el bloque que copia "Mi oficina" (empieza por ELANCLA:). Devuelve null si el texto no es ese bloque.
+    function prImpOficina() {
+      var t = $('impTexto').value.trim(); if (t.indexOf('ELANCLA:') !== 0) return null;
+      var filas; try { filas = JSON.parse(t.slice(8)); } catch (e) { filas = null; }
+      if (!Array.isArray(filas)) return { nuevos: [], repetidos: 0, error: true };
+      var tx = function (v) { return typeof v === 'string' ? v.trim().slice(0, 600) : ''; };
+      var nom = {}, tel = {}, res = [], rep = 0;
+      _prosp.concat(_clientes).forEach(function (p) { nom[claveCliente(p.nombre)] = 1; var n = telWa(p.telefono); if (n) tel[n] = 1; });
+      filas.forEach(function (x) {
+        if (!x || !tx(x.name)) return;
+        var k = claveCliente(tx(x.name)), n = telWa(tx(x.phone));
+        if (nom[k] || (n && tel[n])) { rep++; return; } nom[k] = 1; if (n) tel[n] = 1;
+        var f = /^\d{4}-\d{2}-\d{2}$/.test(tx(x.added)) ? tx(x.added) : hoyLocal(), notas = [];
+        [['Por qué encaja', x.why], ['Qué ofrecerle', x.offer], ['Cuándo ir', x.hours], ['Qué decirle', x.pitch], ['Nota', x.note]].forEach(function (a) { if (tx(a[1])) notas.push({ f: f, t: a[0] + ': ' + tx(a[1]) }); });
+        var nn = norm(tx(x.name)), prox = /^\d{4}-\d{2}-\d{2}$/.test(tx(x.next)) ? tx(x.next) : null;
+        res.push({ nombre: tx(x.name), telefono: tx(x.phone), fila: {
+          nombre: tx(x.name), telefono: tx(x.phone), email: tx(x.email), web: tx(x.web), direccion: tx(x.address),
+          poblacion: tx(x.area) ? tx(x.area).replace(/,/g, ' ') + ', Sevilla' : 'Sevilla',
+          tipo: /cafeter/.test(nn) ? 'Cafetería' : /restaurante/.test(nn) ? 'Restaurante' : 'Bar', fuente: 'Barrido ' + fmtFechaISO(f),
+          estado: { contactado: 'contactado', visitado: 'contactado', interesado: 'interesado' }[x.status] || 'pendiente',
+          proxima_fecha: prox, proxima_accion: prox ? 'Seguimiento' : '', notas: notas } });
+      });
+      return { nuevos: res, repetidos: rep };
+    }
     function prImpLineas() {
+      var ofi = _impModo === 'pr' ? prImpOficina() : null; if (ofi) return ofi;
       var vistos = {}, ya = {}, cli = _impModo === 'cli'; if (!cli) _prosp.forEach(function (p) { ya[String(p.nombre || '').trim().toLowerCase()] = 1; });
       var res = [], rep = 0;
       $('impTexto').value.split(/\n/).forEach(function (l) {
@@ -3873,7 +3924,7 @@
       if (_impFilas && !$('impTexto').value.trim()) return;
       _impFilas = null;
       var r = prImpLineas();
-      $('impCuenta').textContent = r.nuevos.length ? 'Se crearán ' + r.nuevos.length + (_impModo === 'cli' ? ' clientes' : ' locales') + (r.repetidos ? ' (' + r.repetidos + ' repetidos se saltan)' : '') + '.' : (r.repetidos ? 'Todos están ya en tu lista.' : '');
+      $('impCuenta').textContent = r.error ? 'El texto está incompleto. Vuelve a copiarlo desde Mi oficina.' : r.nuevos.length ? 'Se crearán ' + r.nuevos.length + (_impModo === 'cli' ? ' clientes' : ' locales') + (r.repetidos ? ' (' + r.repetidos + ' repetidos se saltan)' : '') + '.' : (r.repetidos ? 'Todos están ya en tu lista.' : '');
     }
     async function prImportar() {
       var cli = _impModo === 'cli';
@@ -3886,7 +3937,7 @@
           cerrarImportPr(); await cargarClientes(); if (typeof renderizarClientes === 'function') renderizarClientes();
           toast('Importados ' + r.nuevos.length + ' clientes' + (r.repetidos ? ' (' + r.repetidos + ' repetidos saltados)' : '') + '.'); return;
         }
-        chk(await _sb.from('prospectos').insert(r.nuevos.map(function (x) { return { nombre: x.nombre, telefono: x.telefono, tipo: tipo, poblacion: pob, fuente: 'Lista importada', estado: 'pendiente', notas: [] }; })));
+        chk(await _sb.from('prospectos').insert(r.nuevos.map(function (x) { return x.fila || { nombre: x.nombre, telefono: x.telefono, tipo: tipo, poblacion: pob, fuente: 'Lista importada', estado: 'pendiente', notas: [] }; })));
         cerrarImportPr(); _prFiltro = 'pendiente'; await cargarProspectos(); switchTab('tabTareas');
         toast('Importados ' + r.nuevos.length + ' locales' + (r.repetidos ? ' (' + r.repetidos + ' repetidos saltados)' : '') + '.');
       } catch (e) { toast('No se pudo importar: ' + errMsg(e), 'err'); }
@@ -3919,7 +3970,7 @@
       if (buscarClientePorNombre(p.nombre)) { toast('Ya existe un cliente con ese nombre.', 'err'); return; }
       try {
         var c = { nombre: p.nombre, telefono: p.telefono || '', direccion: p.direccion || '' };
-        if (_diasOk) { c.poblacion = p.poblacion || ''; c.email = p.email || ''; c.contacto = p.contacto || ''; }
+        if (_diasOk) { c.poblacion = String(p.poblacion || '').split(',').pop().trim(); c.email = p.email || ''; c.contacto = p.contacto || ''; }
         chk(await _sb.from('clientes').insert([c]));
         var notas = _prNotasTmp.concat([{ f: hoyLocal(), t: '✅ Convertido en cliente' }]);
         chk(await _sb.from('prospectos').update({ estado: 'cliente', notas: notas, proxima_fecha: null, proxima_accion: '' }).eq('id', p.id));
