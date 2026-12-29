@@ -1041,6 +1041,20 @@
     #opcPr .field { margin-bottom: 4px; }
     .cl-datos .pr-sirve { color: var(--success); font-weight: 600; }
     .pr-det { margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; } .pr-det > summary { padding: 13px 14px; font-size: 14px; font-weight: 600; cursor: pointer; } .pr-det > div { padding: 2px 14px 4px; }
+
+    /* ===== v95: Empresa, editar cliente, documento ===== */
+    .cfg-txt { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .cfg-fotos > summary { font-size: 15px; font-weight: 600; cursor: pointer; } .cfg-fotos[open] > summary { margin-bottom: 14px; }
+    textarea { padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px; background: #f8faf9; color: var(--text); font-family: inherit; line-height: 1.4; box-sizing: border-box; }
+    .modal-card .dias-fila { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; } .modal-card .chip-dia { min-height: 44px; padding: 0; font-size: 13px; border-radius: 12px; }
+    .modal-card .cat-block { border-left: 1px solid var(--border); }
+    .doc-actions-bar { flex-wrap: wrap; justify-content: flex-start; background: var(--card); } .doc-actions-bar .btn { width: auto; min-height: 44px; }
+    #btnCompartirPDF { margin-left: auto; }
+    @media (max-width: 767px) {
+      .doc-actions-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .doc-actions-bar .btn { width: 100%; padding-inline: 8px; }
+      #btnCompartirPDF { grid-column: 1 / -1; margin: 0; }
+    }
+    @media print { #contenedorPaginasA4 { zoom: 1 !important; } }
   </style>
 </head>
 <body>
@@ -1214,13 +1228,13 @@
         </div>
         <div id="llamAcc" style="display:none; margin-bottom:10px;">
           <div id="llamProg" style="font-weight:700; margin-bottom:6px;"></div>
-          <details style="margin:6px 0;"><summary style="cursor:pointer; font-weight:700; font-size:13px; color:var(--muted);">⚙️ Ajustes de llamadas</summary>
+          <details style="margin:6px 0;"><summary style="cursor:pointer; font-weight:700; font-size:13px; color:var(--muted);">Ajustes de llamadas</summary>
             <div class="toolbar" style="gap:8px; margin-top:8px;">
               <input type="time" id="horaLlamada" style="max-width:120px;" onchange="try{localStorage.setItem('elancla_hora_llamada',this.value)}catch(e){}">
-              <button class="btn btn-sm btn-accent" onclick="avisosLlamadas()">🔔 Avisarme cada semana</button>
+              <button class="btn btn-sm btn-accent" onclick="avisosLlamadas()">Avisarme cada semana</button>
             </div>
             <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">Crea los avisos semanales en el Calendario del iPhone (a la hora indicada), uno por cliente y día de llamada.</div>
-            <div class="field" style="margin:0;"><label>💬 Mensaje general de WhatsApp (solo para clientes sin mensaje propio)</label>
+            <div class="field" style="margin:0;"><label>Mensaje general de WhatsApp (solo para clientes sin mensaje propio)</label>
               <textarea id="msgLlamada" rows="3" style="width:100%;" oninput="try{localStorage.setItem('elancla_msg_llamada',this.value)}catch(e){}"></textarea>
               <div style="font-size:12px; color:var(--muted);">Escribe <b>{nombre}</b> donde quieras que salga el nombre. El mensaje de cada cliente se escribe en su ficha (✏️ Editar).</div></div>
           </details>
@@ -1250,14 +1264,14 @@
               <select id="nuevoCat"></select>
               <input type="number" step="0.01" inputmode="decimal" id="nuevoPre" placeholder="Precio €">
               <input type="text" id="nuevoNotas" placeholder="Comentario (opcional): formato, calibre, origen…" autocomplete="off">
-              <label style="font-size:12px; font-weight:700; color:var(--muted);">📷 Foto (opcional)</label>
+              <label style="font-size:12px; font-weight:700; color:var(--muted);">Foto (opcional)</label>
               <input type="file" id="nuevoArchivoLista" accept="image/*" onchange="procesarImagen(this, 'nuevoFotoLista')">
               <input type="hidden" id="nuevoFotoLista">
               <div id="previewNuevoLista"></div>
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 94</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 95</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1271,12 +1285,12 @@
         </div>
         <div class="cat-filter-bar" id="barraFiltroCrear">
           <button class="cat-filter-btn active" onclick="filtrarPestanaCrear('TODAS', this)">Todas</button>
-          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Marisco', this)">🦐 Marisco</button>
-          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Pescados', this)">🐟 Pescados</button>
-          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Carnes', this)">🥩 Carnes</button>
-          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Verduras', this)">🥬 Verduras</button>
-          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Precocinados', this)">🧆 Precocinados</button>
-          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Varios', this)">📦 Varios</button>
+          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Marisco', this)">Marisco</button>
+          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Pescados', this)">Pescados</button>
+          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Carnes', this)">Carnes</button>
+          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Verduras', this)">Verduras</button>
+          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Precocinados', this)">Precocinados</button>
+          <button class="cat-filter-btn" onclick="filtrarPestanaCrear('Varios', this)">Varios</button>
         </div>
 
         <div class="toolbar" id="toolbarCrear">
@@ -1333,14 +1347,7 @@
     <!-- EMPRESA -->
     <div id="tabAjustes" class="tab-content">
       <div class="card">
-        <div class="card-header">Empresa</div>
-        <div class="field"><label>Estilo de la app y de las listas de precios</label>
-          <div style="display:flex; gap:8px;">
-            <button id="btnTemaFresco" class="btn btn-sm btn-accent" style="flex:1;" onclick="ponerTema('fresco')">🌿 Fresco de mercado</button>
-            <button id="btnTemaMarino" class="btn btn-sm btn-logout" style="flex:1;" onclick="ponerTema('marino')">⚓ Marino</button>
-          </div>
-        </div>
-        <div class="field"><label>Modo de pantalla</label><select id="selModo" onchange="cambiarModo(this.value)"><option value="claro">☀️ Claro</option><option value="oscuro">🌙 Oscuro</option><option value="auto">📱 Automático (según tu móvil)</option></select></div>
+        <div class="card-header">Tus datos</div>
         <div class="field"><label>Nombre de la Empresa</label><input type="text" id="cfgEmpresa" placeholder="Ej: EL ANCLA"></div>
         <div class="field"><label>Nombre del Comercial / Agente</label><input type="text" id="cfgComercial" placeholder="Ej: Désirée Guerrero"></div>
         <div class="field"><label>Teléfono / WhatsApp</label><input type="text" id="cfgTelefono" placeholder="Ej: 600 000 000"></div>
@@ -1356,26 +1363,36 @@
         </div>
         <div class="field" style="display:flex; align-items:center; gap:10px; margin-top:16px;">
           <input type="checkbox" id="cfgMarcaAgua" style="width:20px; height:20px;">
-          <label for="cfgMarcaAgua" style="margin:0; text-transform:none; font-size:14px; cursor:pointer;">Usar logo como <strong>Marca de Agua centrada</strong>.</label>
+          <label for="cfgMarcaAgua" style="margin:0; text-transform:none; font-size:14px; cursor:pointer;">Poner el logo de fondo en las listas</label>
         </div>
-        <button id="btnGuardarCfg" onclick="guardarConfiguracion()" class="btn btn-accent" style="margin-top:16px;">💾 Guardar Ajustes</button>
-        <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border,#e5e7eb);">
-          <div class="card-header" style="margin-bottom:8px;">Copia de seguridad</div>
-          <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Descarga un archivo con todos tus clientes, productos, listas, pedidos y caja. Guárdalo en un sitio seguro (iCloud, correo…). Las fotos siguen en Supabase; la copia guarda sus enlaces.</div>
-          <button data-copia="1" class="btn btn-accent" onclick="copiaSeguridad()">💾 Descargar copia de seguridad</button>
-          <div id="copiaUltima" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
-        </div>
+        <button id="btnGuardarCfg" onclick="guardarConfiguracion()" class="btn btn-accent" style="margin-top:16px;">Guardar tus datos</button>
       </div>
 
       <div class="card">
-        <div class="card-header">Fotos</div>
-        <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Las fotos nuevas se guardan en un almacenamiento rápido. Las antiguas se pueden mover aquí para que la app cargue más deprisa.</p>
+        <div class="card-header">Aspecto</div>
+        <div class="field"><label>Estilo de la app y de las listas</label>
+          <div style="display:flex; gap:8px;">
+            <button id="btnTemaFresco" class="btn btn-sm btn-accent" style="flex:1;" onclick="ponerTema('fresco')">Fresco de mercado</button>
+            <button id="btnTemaMarino" class="btn btn-sm btn-logout" style="flex:1;" onclick="ponerTema('marino')">Marino</button>
+          </div>
+        </div>
+        <div class="field" style="margin:0;"><label for="selModo">Modo de pantalla</label><select id="selModo" onchange="cambiarModo(this.value)"><option value="claro">Claro</option><option value="oscuro">Oscuro</option><option value="auto">Automático (según tu móvil)</option></select></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Copia de seguridad</div>
+        <p class="cfg-txt">Un archivo con tus clientes, productos, listas, pedidos y caja. Guárdalo en un sitio seguro (iCloud, correo…). No incluye las fotos, solo sus enlaces.</p>
+        <button data-copia="1" class="btn btn-accent" onclick="copiaSeguridad()">Descargar copia</button>
+        <div id="copiaUltima" class="cfg-txt" style="margin:8px 0 0;"></div>
+      </div>
+
+      <details class="card cfg-fotos"><summary>Mantenimiento de fotos</summary>
+        <p class="cfg-txt">Solo hace falta si las listas tardan en cargar. Las fotos nuevas ya se preparan solas.</p>
         <div id="migEstado" class="count-txt"></div>
         <button id="btnMigrar" onclick="migrarFotos()" class="btn btn-logout">Mover fotos antiguas</button>
-        <p style="font-size:13px; color:var(--muted); margin:16px 0 8px;">⚡ Las listas de precios cargan <strong>mucho más rápido</strong> si cada foto tiene una copia pequeña. Las fotos nuevas ya la crean solas; para las que ya tienes, pulsa aquí (solo una vez).</p>
-        <div id="miniEstado" class="count-txt"></div>
-        <button id="btnMini" onclick="crearMiniaturas()" class="btn btn-accent">⚡ Crear miniaturas</button>
-      </div>
+        <div id="miniEstado" class="count-txt" style="margin-top:14px;"></div>
+        <button id="btnMini" onclick="crearMiniaturas()" class="btn btn-logout">Crear copias pequeñas</button>
+      </details>
     </div>
   </div>
 
@@ -1453,10 +1470,10 @@
       <div class="field"><label>Teléfono de pedidos</label><input type="text" id="navTel" placeholder="Ej: 660 87 59 27"></div>
       <div style="display:flex; gap:10px; margin-top:10px;">
         <button onclick="cerrarCatalogoNavidad()" class="btn btn-logout" style="flex:1;">Cancelar</button>
-        <button onclick="crearCatalogoNavidad()" class="btn btn-logout" style="flex:1;">📄 Crear PDF</button>
+        <button onclick="crearCatalogoNavidad()" class="btn btn-logout" style="flex:1;">Crear PDF</button>
       </div>
-      <button onclick="navEnviarWhatsApp()" class="btn btn-wa" style="width:100%; margin-top:10px;">📲 Enviar catálogo interactivo por WhatsApp</button>
-      <button onclick="navCopiarEnlace()" class="btn btn-logout btn-sm" style="width:100%; margin-top:8px;">🔗 Copiar enlace</button>
+      <button onclick="navEnviarWhatsApp()" class="btn btn-accent" style="width:100%; margin-top:10px;">Enviar catálogo interactivo por WhatsApp</button>
+      <button onclick="navCopiarEnlace()" class="btn btn-logout btn-sm" style="width:100%; margin-top:8px;">Copiar enlace</button>
     </div>
   </div>
 
@@ -1509,26 +1526,14 @@
       <div class="field"><label>Nombre</label><input type="text" id="cliNombre" placeholder="Ej: Restaurante El Faro"></div>
       <div class="field"><label>Teléfono / WhatsApp</label><input type="text" id="cliTelefono" inputmode="tel" placeholder="Ej: 600 000 000"></div>
       <div id="bloqueContacto">
-        <div class="field"><label>🙋 Persona de contacto</label><input type="text" id="cliContacto" placeholder="Ej: Juan (encargado)"></div>
-        <div class="field" id="fTelPed"><label>📲 Teléfono para pedidos (si es distinto)</label><input type="text" id="cliTelPed" inputmode="tel" placeholder="Ej: 600 000 000 (opcional)"></div>
+        <div class="field"><label>Persona de contacto</label><input type="text" id="cliContacto" placeholder="Ej: Juan (encargado)"></div>
+        <div class="field" id="fTelPed"><label>Teléfono para pedidos (si es distinto)</label><input type="text" id="cliTelPed" inputmode="tel" placeholder="Ej: 600 000 000 (opcional)"></div>
         <div id="avisoTelPed" style="display:none; font-size:12px; color:var(--muted); margin:-6px 0 12px;">Para guardar el teléfono de pedidos, pega una vez el script <strong>telefono-pedidos-sql.txt</strong> en Supabase.</div>
       </div>
-      <div id="bloqueFicha">
-        <details class="cat-block" id="detFicha" style="margin-bottom:12px;">
-          <summary>🧾 Datos de contacto y fiscales</summary>
-          <div class="inner">
-            <div class="field"><label>Email</label><input type="email" id="cliEmail" inputmode="email" placeholder="Opcional"></div>
-            <div class="field"><label>Razón social</label><input type="text" id="cliRazon" placeholder="Ej: Hostelería El Faro S.L."></div>
-            <div class="field"><label>CIF / NIF</label><input type="text" id="cliCif" autocapitalize="characters" placeholder="Ej: B12345678"></div>
-            <div class="field"><label>Calle y número</label><input type="text" id="cliDireccion" placeholder="Ej: C/ Mar 12, local 2 (opcional)"></div>
-            <button type="button" class="btn btn-sm btn-accent" style="margin-bottom:10px;" onclick="irADireccionModal()">📍 Probar en Google Maps</button>
-            <div class="field"><label>Población</label><input type="text" id="cliPoblacion"></div>
-            <div class="field"><label>Código postal</label><input type="text" id="cliCp" inputmode="numeric"></div>
-          </div>
-        </details>
-      </div>
       <div id="bloqueDias">
-        <div class="field"><label>💳 Forma de pago</label>
+        <div class="field"><label>Días de reparto</label><div class="dias-fila" id="diasReparto"></div></div>
+        <div class="field"><label>Días de llamada (tomar pedido)</label><div class="dias-fila" id="diasLlamada"></div></div>
+        <div class="field"><label>Forma de pago</label>
           <select id="cliPago">
             <option value="">— Sin definir —</option>
             <option value="Contado">Contado</option>
@@ -1539,27 +1544,36 @@
             <option value="Otro">Otro (ver notas)</option>
           </select>
         </div>
-        <div class="field"><label>🚚 Días de reparto</label><div class="dias-fila" id="diasReparto"></div></div>
-        <div class="field"><label>📞 Días de llamada (tomar pedido)</label><div class="dias-fila" id="diasLlamada"></div></div>
-        <div class="field"><label>💬 Mensaje de WhatsApp para este cliente</label>
+        <div class="field"><label>Mensaje de WhatsApp para este cliente</label>
           <textarea id="cliMsg" rows="3" style="width:100%;" placeholder="Ej: Hola Juan, ¿te hace falta algo de marisco esta semana?"></textarea>
           <div id="avisoMsg" style="display:none; font-size:12px; color:var(--danger);">Para guardar este mensaje ejecuta el script <strong>mensajes-sql.txt</strong> en Supabase.</div>
           <div style="font-size:12px; color:var(--muted);">Opcional. Si lo dejas vacío se usa el mensaje general de la lista de llamadas. Puedes escribir <b>{nombre}</b> para que ponga el nombre.</div></div>
       </div>
       <div id="avisoDias" style="display:none; font-size:12px; color:var(--muted); margin-bottom:10px;">Para guardar días de reparto, llamada, forma de pago y más datos de la ficha, pega el script <strong>clientes-extra.sql</strong> en el SQL Editor de Supabase.</div>
+      <div class="field"><label>Notas</label><input type="text" id="cliNotas" placeholder="Ej: Paga los viernes"></div>
+      <div id="bloqueFicha">
+        <details class="cat-block" id="detFicha" style="margin-bottom:12px;">
+          <summary>Datos de contacto y fiscales</summary>
+          <div class="inner">
+            <div class="field"><label>Email</label><input type="email" id="cliEmail" inputmode="email" placeholder="Opcional"></div>
+            <div class="field"><label>Razón social</label><input type="text" id="cliRazon" placeholder="Ej: Hostelería El Faro S.L."></div>
+            <div class="field"><label>CIF / NIF</label><input type="text" id="cliCif" autocapitalize="characters" placeholder="Ej: B12345678"></div>
+            <div class="field"><label>Calle y número</label><input type="text" id="cliDireccion" placeholder="Ej: C/ Mar 12, local 2 (opcional)"></div>
+            <button type="button" class="btn btn-sm btn-logout" style="margin-bottom:10px;" onclick="irADireccionModal()">Probar en Google Maps</button>
+            <div class="field"><label>Población</label><input type="text" id="cliPoblacion"></div>
+            <div class="field"><label>Código postal</label><input type="text" id="cliCp" inputmode="numeric"></div>
+          </div>
+        </details>
+      </div>
       <div id="bloqueProductosCli" style="display:none;">
         <details class="cat-block" id="detProdCli" style="margin-bottom:12px;">
-          <summary>📋 Productos habituales <span class="muted" id="cntProdCli"></span></summary>
+          <summary>Productos habituales <span class="muted" id="cntProdCli"></span></summary>
           <div class="inner" id="listaProdCli"></div>
         </details>
       </div>
-      <div class="field"><label>Notas</label><input type="text" id="cliNotas" placeholder="Ej: Paga los viernes"></div>
-      <button id="btnImprimirFicha" onclick="imprimirFicha(_cliModalId)" class="btn btn-accent" style="display:none; margin-top:10px;">🖨️ Imprimir ficha con productos y precios</button>
-      <div style="display: flex; gap: 10px; margin-top: 20px;">
-        <button onclick="cerrarModalCliente()" class="btn btn-logout" style="flex: 1;">Cancelar</button>
-        <button id="btnGuardarCliente" onclick="guardarCliente()" class="btn btn-success" style="flex: 1;">💾 Guardar</button>
-      </div>
-      <button id="btnBorrarCliente" onclick="borrarCliente()" class="btn btn-danger" style="margin-top: 10px; display:none;">🗑️ Borrar cliente</button>
+      <button id="btnImprimirFicha" onclick="imprimirFicha(_cliModalId)" class="btn btn-logout" style="display:none;">Imprimir ficha con productos y precios</button>
+      <button id="btnBorrarCliente" onclick="borrarCliente()" class="btn-borrar-txt" style="display:none;">Borrar cliente</button>
+      <div class="pd-pie"><button id="btnGuardarCliente" onclick="guardarCliente()" class="btn btn-accent" style="flex:1;">Guardar cliente</button></div>
     </div>
   </div>
 
@@ -1614,16 +1628,16 @@
 
   <div id="modalImportPr" class="modal-overlay no-print" onclick="if(event.target===this)cerrarImportPr()">
     <div class="modal-card" style="max-width:560px;">
-      <div id="impTitulo" class="card-header" style="margin-bottom:8px;">📥 Importar lista de locales</div>
+      <div id="impTitulo" class="card-header" style="margin-bottom:8px;">Importar lista de locales</div>
       <div id="impAyuda" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
       <div class="field"><textarea id="impTexto" rows="8" autocomplete="off" oninput="prImpContar()" placeholder="Bar La Esquina&#10;Restaurante Mar 954 11 22 33&#10;Taberna El Rincón" style="width:100%; box-sizing:border-box; font:inherit; font-size:15px; padding:10px 12px; border:1.5px solid var(--border); border-radius:12px; background:var(--card); color:var(--text); resize:vertical;"></textarea></div>
       <div class="field" id="impTipoF"><label>Tipo</label><select id="impTipo"><option>Restaurante</option><option>Bar</option><option>Hotel</option><option>Catering</option><option>Cafetería</option><option>Otro</option></select></div>
       <div class="field"><label>Población</label><input type="text" id="impPob" autocomplete="off"></div>
-      <div class="field" id="impArchivoF" style="display:none;"><label>📄 O elige un archivo CSV con todos los datos</label><input type="file" id="impArchivo" accept=".csv,.txt,text/csv" onchange="impLeerArchivo(this)"></div>
+      <div class="field" id="impArchivoF" style="display:none;"><label>O elige un archivo CSV con todos los datos</label><input type="file" id="impArchivo" accept=".csv,.txt,text/csv" onchange="impLeerArchivo(this)"></div>
       <div id="impCuenta" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></div>
       <div style="display:flex; gap:10px;">
         <button class="btn btn-logout" style="flex:1;" onclick="cerrarImportPr()">Cancelar</button>
-        <button id="btnImpPr" class="btn btn-success" style="flex:1;" onclick="prImportar()">📥 Importar</button>
+        <button id="btnImpPr" class="btn btn-accent" style="flex:1;" onclick="prImportar()">Importar</button>
       </div>
     </div>
   </div>
@@ -1633,8 +1647,8 @@
       <div style="font-size:11px; font-weight:700; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; margin-bottom:8px;">Ficha de cliente</div>
       <div id="fichaCont"></div>
       <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
-        <button class="btn btn-accent" style="flex:1;" onclick="var i=_fichaId; cerrarFichaCliente(); abrirModalCliente(i);">✏️ Editar</button>
-        <button id="btnImprimirFicha2" class="btn btn-logout" style="flex:1;" onclick="imprimirFicha(_fichaId)">🖨️ Imprimir</button>
+        <button class="btn btn-accent" style="flex:1;" onclick="var i=_fichaId; cerrarFichaCliente(); abrirModalCliente(i);">Editar</button>
+        <button id="btnImprimirFicha2" class="btn btn-logout" style="flex:1;" onclick="imprimirFicha(_fichaId)">Imprimir</button>
         <button class="btn btn-logout" style="flex:1;" onclick="cerrarFichaCliente()">Cerrar</button>
       </div>
     </div>
@@ -1662,13 +1676,11 @@
 
   <div id="vistaDocumento" style="display:none; padding: 10px;">
     <div class="doc-actions-bar no-print">
-      <button onclick="cerrarVistaDocumento()" class="btn btn-sm" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;">⬅️ Volver Atrás</button>
-      <div>
-        <button onclick="window.print()" class="btn btn-sm" style="background:var(--primary); color:#ffffff;">🖨️ Imprimir</button>
-        <button id="btnCompartirPDF" onclick="compartirPDF()" class="btn btn-wa btn-sm">📤 Compartir</button>
-        <button id="btnEditarLista" onclick="editarListaActual()" class="btn btn-sm" style="background:#fff7e0; color:#0f172a; border:1px solid #e9d28a;">✏️ Modificar</button>
-        <button id="btnDescargarPDF" onclick="descargarPDF()" class="btn btn-accent btn-sm">📄 Descargar PDF</button>
-      </div>
+      <button onclick="cerrarVistaDocumento()" class="btn btn-sm btn-logout">Volver</button>
+      <button id="btnEditarLista" onclick="editarListaActual()" class="btn btn-sm btn-logout">Modificar</button>
+      <button onclick="window.print()" class="btn btn-sm btn-logout">Imprimir</button>
+      <button id="btnDescargarPDF" onclick="descargarPDF()" class="btn btn-sm btn-logout">Descargar PDF</button>
+      <button id="btnCompartirPDF" onclick="compartirPDF()" class="btn btn-sm btn-accent">Compartir</button>
     </div>
     <div id="pdfInfo" class="no-print" style="display:none; font-size:12px; color:#64748b; padding:4px 12px; font-family:monospace;"></div>
     <div class="page-a4-wrapper" id="contenedorPaginasA4"></div>
@@ -2120,7 +2132,7 @@
         cargarCaja();
         toast(avisoFisc || '¡Ajustes guardados!', avisoFisc ? 'err' : 'ok');
       } catch (e) { toast('No se guardó: ' + errMsg(e), 'err'); }
-      finally { btn.disabled = false; btn.textContent = '💾 Guardar Ajustes'; }
+      finally { btn.disabled = false; btn.textContent = 'Guardar tus datos'; }
     }
 
     /* ---------- productos ---------- */
@@ -2211,11 +2223,11 @@
     function renderNavGuardados() {
       var l = navLeerLista(), box = $('navGuardados');
       if (!l.length) { box.innerHTML = _navNube ? '' : '<div style="font-size:12px; color:var(--danger); margin-bottom:10px;">Los catálogos solo se guardan en este móvil. Para tenerlos en todos tus dispositivos hay que ejecutar el script catalogos-navidad-sql en Supabase.</div>'; return; }
-      var h = '<div style="font-size:13px; font-weight:700; margin-bottom:6px;">' + (_navNube ? '☁️ Mis catálogos guardados' : '📁 Mis catálogos (solo en este móvil)') + '</div>';
+      var h = '<div style="font-size:13px; font-weight:700; margin-bottom:6px;">' + (_navNube ? 'Mis catálogos guardados' : 'Mis catálogos (solo en este móvil)') + '</div>';
       l.forEach(function (e) {
         var f = new Date(e.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
         h += '<div class="product-item compact" style="margin-bottom:6px;"><div style="flex:1; min-width:0;"><div class="product-name">' + esc(e.titulo) + '</div><div class="product-notes">' + f + ' · ' + e.ids.length + ' productos' + (e.precios ? ' · con precios' : '') + '</div></div>' +
-          '<div style="display:flex; gap:6px; flex-shrink:0;"><button class="btn btn-accent btn-sm" onclick="navAbrirGuardado(' + e.id + ')">Abrir</button><button class="btn btn-danger btn-sm" onclick="navBorrarGuardado(' + e.id + ')">🗑️</button></div></div>';
+          '<div style="display:flex; gap:6px; flex-shrink:0;"><button class="btn btn-accent btn-sm" onclick="navAbrirGuardado(' + e.id + ')">Abrir</button><button class="btn btn-danger btn-sm" onclick="navBorrarGuardado(' + e.id + ')">Borrar</button></div></div>';
       });
       box.innerHTML = h + '<hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">';
     }
@@ -2267,7 +2279,7 @@
         var items = _productosCache.filter(function (p) { return (p.categoria || 'Varios') === cats[k] && (!q || norm(p.nombre).indexOf(q) !== -1); }).sort(porNombre);
         if (!items.length) continue;
         var marc = items.filter(function (p) { return _navSel[p.id]; }).length;
-        html += '<details class="cat-block"' + ((q || marc) ? ' open' : '') + '><summary>📂 ' + esc(cats[k]) + ' <span class="muted">(' + items.length + ')</span>' + (marc ? ' <span class="selcnt">✔ ' + marc + '</span>' : '') + '</summary><div class="inner">' +
+        html += '<details class="cat-block"' + ((q || marc) ? ' open' : '') + '><summary>' + esc(cats[k]) + ' <span class="muted">(' + items.length + ')</span>' + (marc ? ' <span class="selcnt">✔ ' + marc + '</span>' : '') + '</summary><div class="inner">' +
           '<div class="cat-actions"><button class="btn btn-sm btn-logout" onclick="navCat(' + k + ', true)">Marcar todos</button><button class="btn btn-sm btn-logout" onclick="navCat(' + k + ', false)">Quitar</button></div>';
         for (var i = 0; i < items.length; i++) {
           var p = items[i];
@@ -2620,7 +2632,7 @@
       elegidos = await Promise.all(elegidos.map(function (p) {
         return navMiniatura(p.url_foto).then(function (m) { return Object.assign({}, p, { _mini: m }); });
       }));
-      if (btnC) { btnC.disabled = false; btnC.textContent = '📄 Crear PDF'; }
+      if (btnC) { btnC.disabled = false; btnC.textContent = 'Crear PDF'; }
       var pags = [navPortada(titulo, empresa, clara)];
       navPaginasProductos(elegidos, titulo, precios, pie).forEach(function (h) { pags.push(h); });
       pags.push(navContraportada(tel, clara));
@@ -2629,6 +2641,7 @@
       _navDatos = { elegidos: elegidos, titulo: titulo, precios: precios, pie: pie, tel: tel, clara: clara, empresa: empresa };
       _listaDocId = 0; if ($('btnEditarLista')) $('btnEditarLista').style.display = 'none';
       _clienteActual = ''; _pdfNombre = 'Catalogo_' + titulo.replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ]+/g, '_') + (precios ? '_con_precios' : '') + '.pdf';
+      $('contenedorPaginasA4').style.zoom = '';
       $('contenedorPaginasA4').innerHTML = pags.join('');
       $('mainContainer').style.display = 'none';
       $('topBar').style.display = 'none';
@@ -2853,7 +2866,7 @@
           '<img src="' + imgSrc(f.url) + '" alt="" style="width:56px; height:56px; object-fit:cover; border-radius:8px; flex-shrink:0;">' +
           '<input type="text" value="' + esc(f.nota) + '" placeholder="Comentario (opcional)" oninput="_editFotos[' + i + '].nota=this.value" style="flex:1; min-width:0;">' +
           '<button type="button" class="btn btn-accent btn-sm" title="Hacer principal" onclick="editFotoPrincipal(' + i + ')">⭐</button>' +
-          '<button type="button" class="btn btn-danger btn-sm" onclick="editFotoQuitar(' + i + ')">🗑️</button></div>';
+          '<button type="button" class="btn btn-danger btn-sm" onclick="editFotoQuitar(' + i + ')">Quitar</button></div>';
       });
       $('editFotosExtra').innerHTML = h;
     }
@@ -3024,7 +3037,7 @@
         if (prods.length === 0) continue;
         var nSel = prods.filter(function (p) { return _sel[p.id]; }).length;
         html += '<details class="cat-block" data-cat="' + esc(cat) + '"' + ((_forzar || _abiertas[cat]) ? ' open' : '') + ' ontoggle="togCat(' + k + ', this)">' +
-          '<summary>📂 ' + esc(cat) + ' <span class="muted">(' + prods.length + ')</span><span class="selcnt">' + (nSel ? ' · ' + nSel + ' ✔' : '') + '</span></summary>' +
+          '<summary>' + esc(cat) + ' <span class="muted">(' + prods.length + ')</span><span class="selcnt">' + (nSel ? ' · ' + nSel + ' ✔' : '') + '</span></summary>' +
           '<div class="cat-actions"><button class="btn btn-sm btn-logout" onclick="marcarCategoria(' + k + ', true)">Marcar todos</button>' +
           '<button class="btn btn-sm btn-logout" onclick="marcarCategoria(' + k + ', false)">Quitar todos</button></div><div class="inner product-grid">';
         for (var i = 0; i < prods.length; i++) {
@@ -3104,7 +3117,7 @@
       $('buscarCrear').value = '';
       _soloSel = true; actualizarSoloSelUI();
       var f = new Date(l.fecha).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      $('avisoEdicionTxt').textContent = '✏️ Editando la lista de ' + (l.cliente_nombre || '') + ' (' + f + ')';
+      $('avisoEdicionTxt').textContent = 'Editando la lista de ' + (l.cliente_nombre || '') + ' (' + f + ')';
       $('avisoEdicion').style.display = 'block'; $('barraFiltroCrear').style.display = 'none'; $('etiqFiltroCrear').style.display = 'none'; $('toolbarCrear').style.display = 'none'; $('buscarAnadir').value = ''; $('resAnadir').innerHTML = ''; pintarCatsAnadir();
       $('tituloCrear').textContent = 'Modificar lista de precios';
       $('btnGenerarLista').textContent = 'Guardar cambios';
@@ -3218,7 +3231,7 @@
         var claves = Object.keys(_preciosCli).filter(function (k) { return buscarEnCache(Number(k)); }), n = claves.length;
         var esp = claves.filter(function (k) { return _preciosCli[k] !== null; }).length;
         var incompleta = (!_clienteSel.telefono && !_clienteSel.direccion && !_clienteSel.cif);
-        e.innerHTML = esc('✔ Cliente guardado' + (n ? ' · ' + n + ' producto(s) habituales' + (esp ? ' (' + esp + ' con precio especial)' : '') : ' · sin productos habituales todavía') + (_clienteSel.forma_pago ? ' · 💳 ' + _clienteSel.forma_pago : '')) +
+        e.innerHTML = esc('✔ Cliente guardado' + (n ? ' · ' + n + ' producto(s) habituales' + (esp ? ' (' + esp + ' con precio especial)' : '') : ' · sin productos habituales todavía') + (_clienteSel.forma_pago ? ' · ' + _clienteSel.forma_pago : '')) +
           ' · <a href="#" onclick="abrirModalCliente(' + Number(_clienteSel.id) + '); return false;" style="color:var(--accent);">' + (incompleta ? 'Completar ficha' : 'Ver ficha') + '</a>';
         e.style.color = 'var(--success)';
       } else {
@@ -3278,17 +3291,17 @@
       var html = '';
       if (cid) {
         html += '<div style="display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 8px;">' +
-          '<button type="button" class="btn btn-sm ' + (_habEdit ? 'btn-success' : 'btn-accent') + '" onclick="habModoEditar(' + Number(cid) + ')">' + (_habEdit ? '💾 Guardar precios' : '✏️ Editar precios') + '</button>' +
+          '<button type="button" class="btn btn-sm ' + (_habEdit ? 'btn-success' : 'btn-accent') + '" onclick="habModoEditar(' + Number(cid) + ')">' + (_habEdit ? 'Guardar precios' : 'Editar precios') + '</button>' +
           (_habEdit ? '<button type="button" class="btn btn-sm btn-logout" onclick="_habEdit=false; pintarProductosCliente(' + Number(cid) + ')">Cancelar</button>' : '') +
-          '<button type="button" class="btn btn-sm btn-accent" onclick="_habAdd=!_habAdd; pintarProductosCliente(' + Number(cid) + ')">➕ Añadir producto</button></div>';
+          '<button type="button" class="btn btn-sm btn-accent" onclick="_habAdd=!_habAdd; pintarProductosCliente(' + Number(cid) + ')">Añadir producto</button></div>';
         if (_habAdd) html += '<div style="margin:0 0 10px;"><input type="text" id="habBuscar" autocomplete="off" name="hab-buscar-xyz" placeholder="Escribe para buscar un producto…" oninput="habBuscarProd(' + Number(cid) + ')" style="width:100%; box-sizing:border-box;"><div id="habRes"></div></div>';
       }
       if (lista.length === 0) {
-        $('listaProdCli').innerHTML = html + '<div style="color:var(--muted); padding:8px 4px; font-size:13px;">Este cliente aún no tiene productos. Pulsa ➕ Añadir producto, o se añaden solos al generar su primera lista.</div>';
+        $('listaProdCli').innerHTML = html + '<div style="color:var(--muted); padding:8px 4px; font-size:13px;">Este cliente aún no tiene productos. Pulsa «Añadir producto», o se añaden solos al generar su primera lista.</div>';
         if (_habAdd && $('habBuscar')) $('habBuscar').focus();
         return;
       }
-      if (!_habEdit) html += '<button class="btn btn-sm btn-logout" style="margin:0 0 8px;" onclick="cerrarModalCliente(); nuevaListaCliente(' + Number(cid) + ')">📝 Nueva lista con estos productos</button>';
+      if (!_habEdit) html += '<button class="btn btn-sm btn-logout" style="margin:0 0 8px;" onclick="cerrarModalCliente(); nuevaListaCliente(' + Number(cid) + ')">Nueva lista con estos productos</button>';
       for (var i = 0; i < lista.length; i++) {
         var p = lista[i].p, esp = (lista[i].precio !== null && lista[i].precio !== undefined);
         var precio = esp ? num(lista[i].precio) : num(p.precio);
@@ -3298,7 +3311,7 @@
           (_habEdit
             ? '<input type="number" step="0.01" min="0" inputmode="decimal" class="hab-precio" data-pid="' + Number(p.id) + '" data-base="' + num(p.precio) + '" value="' + precio.toFixed(2) + '" style="width:86px; text-align:right; font-weight:700;"><span style="font-size:13px;">€</span>'
             : '<div style="font-weight:700; color:var(--accent); white-space:nowrap;">' + eur(precio) + '</div>') +
-          '<button type="button" class="btn btn-sm btn-danger" title="Quitar de este cliente" onclick="quitarHabitual(' + Number(cid) + ', ' + Number(p.id) + ')">🗑️</button></div>';
+          '<button type="button" class="btn btn-sm btn-danger" onclick="quitarHabitual(' + Number(cid) + ', ' + Number(p.id) + ')">Quitar</button></div>';
       }
       $('listaProdCli').innerHTML = html;
       if (_habAdd && $('habBuscar')) $('habBuscar').focus();
@@ -3613,10 +3626,10 @@
     function abrirFichaCliente(id) {
       var c = buscarCliente(id); if (!c) return;
       _fichaId = id; _cliModalId = id;
-      var fila = function (ico, tit, val) { return val ? '<div style="display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--border,#e5e7eb);"><div style="width:26px; text-align:center;">' + ico + '</div><div style="min-width:0; flex:1;"><div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">' + tit + '</div><div style="font-size:15px; word-break:break-word;">' + val + '</div></div></div>' : ''; };
+      var fila = function (ico, tit, val) { return val ? '<div style="display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--border,#e5e7eb);"><div style="min-width:0; flex:1;"><div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">' + tit + '</div><div style="font-size:15px; word-break:break-word;">' + val + '</div></div></div>' : ''; };
       var hayTel = !!telWa(c.telefono), dir = [c.direccion, [c.cp, c.poblacion].filter(Boolean).join(' ')].filter(function (x) { return x && String(x).trim(); }).join(', ');
       var h = '<div style="font-family:Fraunces,Georgia,serif; font-size:24px; font-weight:700; line-height:1.15;">' + esc(c.nombre) + '</div>';
-      if (c.forma_pago) h += '<div style="margin-top:6px;"><span style="background:#eef5f0; color:#2d4f47; font-size:12px; font-weight:700; padding:3px 10px; border-radius:10px;">💳 ' + esc(c.forma_pago) + '</span></div>';
+      if (c.forma_pago) h += '<div style="margin-top:6px;"><span style="background:#eef5f0; color:#2d4f47; font-size:12px; font-weight:700; padding:3px 10px; border-radius:10px;">' + esc(c.forma_pago) + '</span></div>';
       h += '<div class="fi-acc"><button class="btn btn-accent" onclick="cerrarFichaCliente(); abrirPedido(' + id + ')">Hacer pedido</button>' +
         (hayTel ? '<button class="btn btn-logout" onclick="llamarCliente(' + id + ')">Llamar</button><button class="btn btn-logout" onclick="abrirWhatsApp(' + id + ')">WhatsApp</button>' : '') +
         (dir ? '<button class="btn btn-logout" onclick="irACliente(' + id + ')">Cómo llegar</button>' : '') +
@@ -3631,7 +3644,7 @@
       if (pend) h += fila('🛒', 'Pedido pendiente', esc('Para ' + fechaLarga(String(pend.fecha_entrega).substring(0, 10)) + ' · ' + eur(totalLineas(pend.lineas || []))));
       var hab = habitualesDe(c.id);
       if (hab.length) {
-        h += '<details style="border-top:1px solid var(--border,#e5e7eb); padding-top:9px; margin-top:2px;"><summary style="cursor:pointer; font-weight:700;">📋 Productos habituales (' + hab.length + ')</summary><div style="margin-top:8px;">';
+        h += '<details style="border-top:1px solid var(--border,#e5e7eb); padding-top:9px; margin-top:2px;"><summary style="cursor:pointer; font-weight:700;">Productos habituales (' + hab.length + ')</summary><div style="margin-top:8px;">';
         hab.forEach(function (x) {
           var pr = (x.precio !== null && x.precio !== undefined) ? Number(x.precio) : num(x.p.precio);
           h += '<div style="display:flex; justify-content:space-between; gap:10px; padding:5px 0; font-size:14px;"><span>' + esc(x.p.nombre) + '</span><span style="font-weight:700; white-space:nowrap;">' + eur(pr) + '</span></div>';
@@ -3873,7 +3886,7 @@
     function prEnlaces() {
       var el = $('prEnlaces'); if (!el) return;
       el.innerHTML = prTokens($('prWeb').value).map(function (k) {
-        return '<a class="btn btn-sm btn-logout" target="_blank" rel="noopener" href="' + esc(k.u) + '">' + (k.t === 'insta' ? '📷 ' : '🌐 ') + esc(k.l) + '</a>';
+        return '<a class="btn btn-sm btn-logout" target="_blank" rel="noopener" href="' + esc(k.u) + '">' + esc(k.l) + '</a>';
       }).join('');
     }
     function prRellenar() {
@@ -4017,11 +4030,11 @@
     function abrirImportPr(modo) {
       _impModo = modo === 'cli' ? 'cli' : 'pr';
       var cli = _impModo === 'cli', ofi = modo === 'of';
-      $('impTitulo').textContent = cli ? '📥 Importar lista de clientes' : '📥 Importar lista de locales';
+      $('impTitulo').textContent = cli ? 'Importar lista de clientes' : 'Importar lista de locales';
       $('impAyuda').innerHTML = cli ? 'Pega los nombres de tus clientes, <strong>uno por línea</strong>. Si en la línea hay un teléfono, lo coge también. Los que ya existen se saltan. Luego completas cada ficha (días, dirección…).' : 'Pega los nombres, <strong>uno por línea</strong>. Si en la línea hay un teléfono, lo coge también. Se crean como "Por contactar" y los repetidos se saltan.';
-      $('impTipoF').style.display = cli ? 'none' : ''; $('impArchivoF').style.display = cli ? '' : 'none'; $('impArchivo').value = ''; _impFilas = null; $('btnImpPr').textContent = '📥 Importar';
+      $('impTipoF').style.display = cli ? 'none' : ''; $('impArchivoF').style.display = cli ? '' : 'none'; $('impArchivo').value = ''; _impFilas = null; $('btnImpPr').textContent = 'Importar';
       if (ofi) {
-        $('impTitulo').textContent = '🧭 Traer bares de Mi oficina';
+        $('impTitulo').textContent = 'Traer bares de Mi oficina';
         $('impAyuda').innerHTML = 'En <strong>Mi oficina</strong> pulsa <strong>Copiar para El Ancla</strong> y pega aquí lo copiado. Los que ya tienes como local o como cliente se saltan.';
         $('impTipoF').style.display = 'none';
       }
@@ -4176,7 +4189,7 @@
       } else { tarj += card('c-tareas', '✅', '–', 'Tareas pendientes', 'Activar captación', "irATareas('HOY')"); }
       tarj += card('c-clientes', '👥', _clientes.length, 'Clientes', 'ver todos', "irAClientes('TODOS')");
       var u = ultimaCopia(), dc = u ? Math.round((new Date(hoy) - new Date(u)) / 86400000) : 999;
-      if (dc >= 7) tarj += '<div class="hoy-aviso">💾 ' + (u ? 'Hace ' + dc + ' días' : 'Todavía') + ' sin copia de seguridad <button class="btn btn-sm btn-accent" onclick="copiaSeguridad()">Hacer copia</button></div>';
+      if (dc >= 7) tarj += '<div class="hoy-aviso">' + (u ? 'Hace ' + dc + ' días' : 'Todavía') + ' sin copia de seguridad <button class="btn btn-sm btn-accent" onclick="copiaSeguridad()">Hacer copia</button></div>';
       cont.innerHTML = tarj;
     }
 
@@ -4236,7 +4249,7 @@
       if (esLl) {
         lista = lista.slice().sort(function (a, b) { return (_llamadas[a.id + '|' + fLl] ? 1 : 0) - (_llamadas[b.id + '|' + fLl] ? 1 : 0); });
         var hechas = lista.filter(function (c) { return _llamadas[c.id + '|' + fLl]; }).length;
-        $('llamProg').textContent = lista.length ? (hechas === lista.length ? '✅ ¡Todas llamadas! (' + hechas + ')' : '📞 Llamados ' + hechas + ' de ' + lista.length + ' · faltan ' + (lista.length - hechas)) : '';
+        $('llamProg').textContent = lista.length ? (hechas === lista.length ? '¡Todas llamadas! (' + hechas + ')' : 'Llamados ' + hechas + ' de ' + lista.length + ' · faltan ' + (lista.length - hechas)) : '';
         try { if (!$('msgLlamada').value) $('msgLlamada').value = localStorage.getItem('elancla_msg_llamada') || MSG_LLAMADA; } catch (e) { $('msgLlamada').value = MSG_LLAMADA; }
         try { if (!$('horaLlamada').value) $('horaLlamada').value = localStorage.getItem('elancla_hora_llamada') || '10:00'; } catch (e) { $('horaLlamada').value = '10:00'; }
       }
@@ -4655,11 +4668,11 @@
         html += '<div style="border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:10px;' + (p.entregado ? ' opacity:.55;' : '') + '">' +
           '<div style="display:flex; justify-content:space-between; gap:8px;"><div style="font-weight:700; font-size:16px;">' + esc(c ? c.nombre : 'Cliente') + '</div>' +
           '<label style="font-size:13px; white-space:nowrap;"><input type="checkbox" ' + (p.entregado ? 'checked ' : '') + 'onchange="marcarEntregado(' + Number(p.id) + ', this.checked)"> Entregado</label></div>' +
-          (lugar ? '<div class="product-notes">📍 ' + esc(lugar) + '</div>' : '') +
-          (c && c.telefono ? '<div class="product-notes">📞 ' + esc(c.telefono) + '</div>' : '') +
-          (c && c.forma_pago ? '<div class="product-notes">💳 ' + esc(c.forma_pago) + '</div>' : '');
+          (lugar ? '<div class="product-notes">' + esc(lugar) + '</div>' : '') +
+          (c && c.telefono ? '<div class="product-notes">' + esc(c.telefono) + '</div>' : '') +
+          (c && c.forma_pago ? '<div class="product-notes">' + esc(c.forma_pago) + '</div>' : '');
         for (var j = 0; j < ls.length; j++) html += '<div style="display:flex; justify-content:space-between; font-size:14px; padding:2px 0;"><span><strong>' + esc(fmtLinea(ls[j])) + '</strong> · ' + esc(ls[j].nombre) + '</span><span>' + (importeLinea(ls[j]) ? eur(importeLinea(ls[j])) : '') + '</span></div>';
-        html += (p.nota ? '<div class="product-notes">📝 ' + esc(p.nota) + '</div>' : '') +
+        html += (p.nota ? '<div class="product-notes">Nota: ' + esc(p.nota) + '</div>' : '') +
           '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;"><button class="btn btn-sm btn-logout" onclick="cerrarReparto(); abrirPedido(' + Number(p.cliente_id) + ', ' + Number(p.id) + ')">Editar</button><strong>Total: ' + eur(tot) + '</strong></div></div>';
       }
       var res = resumenCarga(peds);
@@ -4785,7 +4798,7 @@
       $('cliTelefono').value = c ? (c.telefono || '') : '';
       $('cliDireccion').value = c ? (c.direccion || '') : '';
       $('cliNotas').value = c ? (c.notas || '') : '';
-      $('cliTitulo').textContent = c ? '✏️ Editar cliente' : '➕ Nuevo cliente';
+      $('cliTitulo').textContent = c ? 'Editar cliente' : 'Nuevo cliente';
       $('btnBorrarCliente').style.display = c ? '' : 'none';
       _modalDias = { rep: (c && c.dias_reparto) ? c.dias_reparto.slice() : [], lla: (c && c.dias_llamada) ? c.dias_llamada.slice() : [] };
       $('cliPago').value = c ? (c.forma_pago || '') : '';
@@ -4794,7 +4807,7 @@
       $('bloqueContacto').style.display = _diasOk ? '' : 'none'; $('fTelPed').style.display = _telPedOk ? '' : 'none'; $('avisoTelPed').style.display = _telPedOk ? 'none' : '';
       for (var idc in campos) { var v = c ? (c[campos[idc]] || '') : ''; $(idc).value = v; if (v) hayDatos = true; }
       if (c && c.direccion) hayDatos = true;
-      $('detFicha').open = hayDatos;
+      $('detFicha').open = false;
       $('bloqueFicha').style.display = _diasOk ? '' : 'none';
       $('bloqueDias').style.display = _diasOk ? '' : 'none';
       $('avisoDias').style.display = _diasOk ? 'none' : '';
@@ -5064,6 +5077,13 @@
       window.scrollTo(0, 0);
       prepararPDF();
     }
+    // En el móvil encoge la hoja para que se vea entera, precios incluidos. No afecta al PDF ni a la impresión.
+    function ajustarDocumento() {
+      var c = $('contenedorPaginasA4'), h = c.querySelector('.page-a4');
+      c.style.zoom = '';
+      if (h && h.offsetWidth > c.clientWidth) c.style.zoom = String(Math.floor(c.clientWidth / h.offsetWidth * 1000) / 1000);
+    }
+    window.addEventListener('resize', function () { if ($('vistaDocumento').style.display === 'block') ajustarDocumento(); });
 
     function cerrarVistaDocumento() { setMode(_mode); }
 
@@ -5220,6 +5240,7 @@
     /* El PDF se prepara nada más abrir el documento: así Compartir/Descargar responden al instante
        (el móvil solo deja abrir el menú de compartir si se pulsa justo al momento). */
     function prepararPDF() {
+      ajustarDocumento();
       _pdfListo = null; _pdfPromesa = null;
       var tok = _pdfTok = Date.now();
       setTimeout(function () {
