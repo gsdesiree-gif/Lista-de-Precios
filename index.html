@@ -381,6 +381,12 @@
     }
     .caja-table tr:last-child td { border-bottom: none; }
     .caja-table tr:hover { background: #f8fafc; }
+    .caja-table tr.caja-dia { cursor: pointer; }
+    .caja-table tr.caja-det, .caja-table tr.caja-det:hover { background: #f1f5f9; }
+    .caja-table tr.caja-det[hidden] { display: none; }
+    .caja-table tr.caja-det .pay-tag { background: #ffffff; }
+    .caja-table tr.caja-det td:first-child { padding-left: 24px; }
+    .caja-desplegar { background: none; border: 0; padding: 4px 0 0; font: inherit; font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; }
     
     .pay-tag {
       font-size: 11px;
@@ -5199,6 +5205,32 @@
       finally { btn.disabled = false; }
     }
 
+    var _cajaAbiertos = {};   // días desplegados: se recuerdan al recargar la lista
+    function notaCaja(r) {
+      var nota = r.nota || r.notas;
+      return nota ? '<div style="font-size:11px; color:var(--muted);">💬 ' + esc(nota) + '</div>' : '';
+    }
+    function botonBorrarCaja(r) {
+      return '<button class="btn btn-danger btn-sm" style="padding:2px 6px; font-size:11px;" onclick="borrarRegistroCaja(' + Number(r.id) + ')">🗑️</button>';
+    }
+    // Una fila de la tabla: sirve para el total del día y para cada cobro suelto
+    function filaCaja(tr, titulo, r, pct, accion) {
+      var tot = num(r.total), com = tot * pct / 100, tags = '';
+      if (num(r.efectivo) > 0) tags += '<span class="pay-tag">💵 ' + num(r.efectivo).toFixed(2) + '€</span> ';
+      if (num(r.bizum) > 0) tags += '<span class="pay-tag">📱 ' + num(r.bizum).toFixed(2) + '€</span> ';
+      if (num(r.transferencia) > 0) tags += '<span class="pay-tag">🏦 ' + num(r.transferencia).toFixed(2) + '€</span>';
+      return tr + '<td>' + titulo + '</td><td>' + tags + '</td>' +
+        '<td style="text-align:right; font-weight:700; color:var(--primary); font-family:\'Oswald\',sans-serif; font-size:15px;">' + tot.toFixed(2) + ' €</td>' +
+        '<td style="text-align:right; font-weight:700; color:var(--success); font-family:\'Oswald\',sans-serif; font-size:15px;">+' + com.toFixed(2) + ' €</td>' +
+        '<td style="text-align:center;">' + accion + '</td></tr>';
+    }
+    function alternarDiaCaja(fecha) {
+      var abierto = _cajaAbiertos[fecha] = !_cajaAbiertos[fecha];
+      document.querySelectorAll('#listaCajaCard tr[data-dia="' + fecha + '"]').forEach(function (f) { f.hidden = !abierto; });
+      var b = document.querySelector('#listaCajaCard [data-boton-dia="' + fecha + '"]');
+      if (b) { b.setAttribute('aria-expanded', String(abierto)); b.querySelector('span').textContent = abierto ? '▾' : '▸'; }
+    }
+
     async function cargarCaja() {
       var container = $('listaCajaCard');
       var mes = $('selectMesCaja').value;
@@ -5215,22 +5247,26 @@
           container.innerHTML = '<div style="color:var(--muted); text-align:center; padding:20px;">No hay cobros para este mes.</div>';
         } else {
           var html = '<div class="caja-table-container"><table class="caja-table"><thead><tr><th>Fecha / Nota</th><th>Cobros</th><th style="text-align:right;">Total</th><th style="text-align:right;">' + esc(pct) + '% Com.</th><th style="text-align:center; width:40px;"></th></tr></thead><tbody>';
-          for (var j = 0; j < data.length; j++) {
-            var r = data[j];
-            var tot = num(r.total);
-            var com = tot * pct / 100;
-            acumulado += tot;
-            var nota = r.nota || r.notas;
-            var notaTxt = nota ? '<div style="font-size:11px; color:var(--muted);">💬 ' + esc(nota) + '</div>' : '';
-            var tags = '';
-            if (num(r.efectivo) > 0) tags += '<span class="pay-tag">💵 ' + num(r.efectivo).toFixed(2) + '€</span> ';
-            if (num(r.bizum) > 0) tags += '<span class="pay-tag">📱 ' + num(r.bizum).toFixed(2) + '€</span> ';
-            if (num(r.transferencia) > 0) tags += '<span class="pay-tag">🏦 ' + num(r.transferencia).toFixed(2) + '€</span>';
-            html += '<tr><td><strong style="color:var(--primary);">' + fmtFechaISO(r.fecha) + '</strong>' + notaTxt + '</td><td>' + tags + '</td>' +
-              '<td style="text-align:right; font-weight:700; color:var(--primary); font-family:\'Oswald\',sans-serif; font-size:15px;">' + tot.toFixed(2) + ' €</td>' +
-              '<td style="text-align:right; font-weight:700; color:var(--success); font-family:\'Oswald\',sans-serif; font-size:15px;">+' + com.toFixed(2) + ' €</td>' +
-              '<td style="text-align:center;"><button class="btn btn-danger btn-sm" style="padding:2px 6px; font-size:11px;" onclick="borrarRegistroCaja(' + Number(r.id) + ')">🗑️</button></td></tr>';
-          }
+          // Un grupo por día (los datos ya llegan ordenados por fecha)
+          var dias = [];
+          data.forEach(function (r) {
+            var f = String(r.fecha).substring(0, 10), d = dias[dias.length - 1];
+            if (!d || d.fecha !== f) { d = { fecha: f, regs: [], efectivo: 0, bizum: 0, transferencia: 0, total: 0 }; dias.push(d); }
+            d.regs.push(r);
+            d.efectivo += num(r.efectivo); d.bizum += num(r.bizum); d.transferencia += num(r.transferencia); d.total += num(r.total);
+          });
+          dias.forEach(function (d) {
+            acumulado += d.total;
+            var fechaTxt = '<strong style="color:var(--primary);">' + fmtFechaISO(d.fecha) + '</strong>';
+            if (d.regs.length === 1) { html += filaCaja('<tr>', fechaTxt + notaCaja(d.regs[0]), d.regs[0], pct, botonBorrarCaja(d.regs[0])); return; }
+            var abierto = !!_cajaAbiertos[d.fecha];
+            html += filaCaja('<tr class="caja-dia" onclick="alternarDiaCaja(\'' + esc(d.fecha) + '\')">',
+              fechaTxt + '<br><button type="button" class="caja-desplegar" data-boton-dia="' + esc(d.fecha) + '" aria-expanded="' + abierto + '"><span>' + (abierto ? '▾' : '▸') + '</span> ' + d.regs.length + ' cobros</button>', d, pct, '');
+            d.regs.sort(function (x, y) { return Number(x.id) - Number(y.id); }).forEach(function (r, i) {
+              html += filaCaja('<tr class="caja-det" data-dia="' + esc(d.fecha) + '"' + (abierto ? '' : ' hidden') + '>',
+                '<span style="font-size:12px; font-weight:700; color:var(--muted);">Cobro ' + (i + 1) + '</span>' + notaCaja(r), r, pct, botonBorrarCaja(r));
+            });
+          });
           html += '</tbody></table></div>';
           container.innerHTML = html;
         }
