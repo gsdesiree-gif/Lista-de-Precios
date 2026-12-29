@@ -989,6 +989,38 @@
     .cj-det { padding: 0 0 8px 14px; margin-left: 2px; border-left: 2px solid var(--border); }
     .cj-reg { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; } .cj-reg b { font-size: 14px; } .cj-reg .btn { min-height: 44px; }
     @media (min-width: 900px) { #listaClientesCard { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .cj-campos { max-width: 560px; } #btnNuevoCobro { width: auto; padding-inline: 28px; } }
+
+    /* ===== v93: Productos y catálogo de clientes ===== */
+    #detNuevoProd { padding: 14px 0 2px; margin-bottom: 14px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .opc-pant { display: grid; gap: 8px; }
+    #contadorProd { margin: 10px 0; }
+    #tabCatalogo .cat-block .inner { padding: 0 12px; }
+    .pr-fila { width: 100%; min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 9px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .pr-fila .product-img { width: 46px; height: 46px; border-radius: 10px; box-shadow: none; }
+    .pr-fila b { display: block; font-size: 15px; line-height: 1.25; overflow-wrap: break-word; } .pr-fila small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .pr-precio { flex-shrink: 0; font-size: 15px; font-weight: 700; color: var(--accent); }
+    #barraVerCliente { position: sticky; top: 8px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; padding: 6px 6px 6px 16px; border-radius: 14px; background: #1d2b27; color: #fff; font-size: 14px; }
+    #barraVerCliente button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: #1d2b27; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+    .ct-ver { min-height: 44px; }
+    @media (max-width: 767px) { .ct-ver { width: 100%; } }
+    .hoy-cat { width: 100%; min-height: 64px; margin-top: 12px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .hoy-cat b { display: block; font-size: 15px; } .hoy-cat small { font-size: 13px; color: var(--muted); } .hoy-cat i { font-style: normal; font-size: 26px; line-height: 1; color: var(--accent); }
+    .brand-title { white-space: nowrap; }
+    @media (min-width: 768px) { .top-bar { gap: 16px; } .web-nav { flex: 1; gap: 2px; } .web-nav-btn, html[data-modo="oscuro"] .web-nav-btn:not(.active) { border-color: transparent; background: none; } .web-nav-btn { padding: 9px 11px; font-size: 13.5px; font-family: inherit; } .web-nav-btn.active { background: var(--primary); } .top-bar .btn-logout { flex-shrink: 0; } }
+    .btn-borrar-txt { width: 100%; min-height: 44px; margin-top: 12px; border: 0; background: none; color: var(--danger); font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+    .ct-aviso { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; margin-bottom: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+    .ct-aviso b { font-size: 15px; } .ct-aviso small { display: block; font-size: 13px; color: var(--muted); }
+    .ct-bot { display: flex; gap: 8px; } .ct-bot .btn { min-height: 44px; }
+    #buscarCat { margin-bottom: 10px; background: var(--card); }
+    .client-cat-bar { padding: 2px 0 6px; margin-bottom: 12px; } .client-cat-btn { min-height: 40px; }
+    .editorial-card { background: var(--card); } .editorial-title { color: var(--text); overflow-wrap: break-word; }
+    @media (max-width: 767px) {
+      .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .editorial-img-container { padding-top: 100%; }
+      .editorial-body { padding: 10px 12px 12px; } .editorial-cat { display: none; } .editorial-desc { font-size: 13px; }
+      .ct-bot { width: 100%; } .ct-bot .btn { flex: 1; padding-inline: 8px; }
+    }
+    @media (min-width: 900px) { #tabCatalogo .cat-block .inner { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; } #detNuevoProd { max-width: 620px; } }
   </style>
 </head>
 <body>
@@ -1016,15 +1048,15 @@
   <div class="top-bar no-print" id="topBar" style="display:none;">
     <div class="brand-title" id="brandTitle">EL ANCLA</div>
     <div class="web-nav" id="adminWebNav">
-      <button class="web-nav-btn active" data-tab="tabHoy" onclick="switchTab('tabHoy')">🏠 Hoy</button>
-      <button class="web-nav-btn" data-tab="tabClientes" onclick="switchTab('tabClientes')">👥 Clientes</button>
-      <button class="web-nav-btn" data-tab="tabTareas" onclick="switchTab('tabTareas')">✅ Tareas pendientes</button>
-      <button class="web-nav-btn" data-tab="tabCatalogo" onclick="switchTab('tabCatalogo')">📦 Productos</button>
-      <button class="web-nav-btn" data-tab="tabCrear" onclick="switchTab('tabCrear')">📝 Crear Lista</button>
-      <button class="web-nav-btn" data-tab="tabHistorial" onclick="switchTab('tabHistorial')">📜 Listas</button>
-      <button class="web-nav-btn" data-tab="tabCaja" onclick="switchTab('tabCaja')">💰 Caja &amp; Comisión</button>
-      <button class="web-nav-btn" data-tab="tabClienteView" onclick="switchTab('tabClienteView')">🌐 Vista Cliente</button>
-      <button class="web-nav-btn" data-tab="tabAjustes" onclick="switchTab('tabAjustes')">⚙️ Empresa</button>
+      <button class="web-nav-btn active" data-tab="tabHoy" onclick="switchTab('tabHoy')">Hoy</button>
+      <button class="web-nav-btn" data-tab="tabClientes" onclick="switchTab('tabClientes')">Clientes</button>
+      <button class="web-nav-btn" data-tab="tabTareas" onclick="switchTab('tabTareas')">Tareas</button>
+      <button class="web-nav-btn" data-tab="tabCatalogo" onclick="switchTab('tabCatalogo')">Productos</button>
+      <button class="web-nav-btn" data-tab="tabCrear" onclick="switchTab('tabCrear')">Nueva lista</button>
+      <button class="web-nav-btn" data-tab="tabHistorial" onclick="switchTab('tabHistorial')">Listas</button>
+      <button class="web-nav-btn" data-tab="tabCaja" onclick="switchTab('tabCaja')">Caja</button>
+      <button class="web-nav-btn" data-tab="tabClienteView" onclick="switchTab('tabClienteView')">Catálogo de clientes</button>
+      <button class="web-nav-btn" data-tab="tabAjustes" onclick="switchTab('tabAjustes')">Empresa</button>
     </div>
     <button class="btn btn-sm btn-logout" onclick="cerrarSesion()">Salir</button>
   </div>
@@ -1033,11 +1065,15 @@
 
     <!-- PRODUCTOS -->
     <div id="tabCatalogo" class="tab-content">
-      <div class="grid-layout">
-        <div class="card">
-          <details id="detNuevoProd">
-          <summary class="btn btn-accent" style="list-style:none; text-align:center; cursor:pointer;">➕ Añadir un producto nuevo</summary>
-          <div style="margin-top:16px;">
+      <div class="card">
+        <div class="cab-pant"><div class="card-header">Productos</div>
+          <button class="btn btn-sm btn-accent" onclick="nuevoProducto(true)">Nuevo producto</button>
+          <button class="btn-puntos" aria-label="Más opciones de productos" aria-expanded="false" aria-controls="opcProd" onclick="var o=$('opcProd'); o.hidden=!o.hidden; this.setAttribute('aria-expanded', String(!o.hidden));">⋯</button></div>
+        <div id="opcProd" class="opc-pant" hidden>
+          <button class="btn btn-sm btn-logout" onclick="switchTab('tabClienteView')">Ver catálogo de clientes</button>
+          <button class="btn btn-sm btn-logout" onclick="abrirCatalogoNavidad()">Catálogo de Navidad</button>
+        </div>
+        <div id="detNuevoProd" hidden>
           <div class="field">
             <label>Familia / Categoría</label>
             <select id="prodCategoria">
@@ -1067,55 +1103,32 @@
             <input type="hidden" id="prodFotoBase64">
             <div id="previewNuevaFoto" style="margin-top:8px;"></div>
           </div>
-          <button id="btnGuardarProd" onclick="guardarProducto()" class="btn">Guardar Producto</button>
-          </div>
-          </details>
+          <div class="cj-bot"><button class="btn btn-logout" onclick="nuevoProducto(false)">Cancelar</button><button id="btnGuardarProd" onclick="guardarProducto()" class="btn btn-accent">Guardar producto</button></div>
         </div>
-
-        <div class="card">
-          <div class="card-header">📦 Productos Registrados</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-            <button class="btn btn-sm btn-logout" onclick="switchTab('tabClienteView')">🌐 Ver catálogo de clientes</button>
-            <button class="btn btn-sm btn-accent" onclick="abrirCatalogoNavidad()">🎄 Catálogo de Navidad</button>
-          </div>
-          <div class="cat-filter-bar">
-            <button class="cat-filter-btn active" onclick="filtrarPestanaProductos('TODAS', this)">Todas</button>
-            <button class="cat-filter-btn" onclick="filtrarPestanaProductos('Marisco', this)">🦐 Marisco</button>
-            <button class="cat-filter-btn" onclick="filtrarPestanaProductos('Pescados', this)">🐟 Pescados</button>
-            <button class="cat-filter-btn" onclick="filtrarPestanaProductos('Carnes', this)">🥩 Carnes</button>
-            <button class="cat-filter-btn" onclick="filtrarPestanaProductos('Verduras', this)">🥬 Verduras</button>
-            <button class="cat-filter-btn" onclick="filtrarPestanaProductos('Precocinados', this)">🧆 Precocinados</button>
-            <button class="cat-filter-btn" onclick="filtrarPestanaProductos('Varios', this)">📦 Varios</button>
-          </div>
-          <div class="toolbar">
-            <input type="search" id="buscarProd" placeholder="🔎 Buscar producto..." oninput="renderizarListaProductos()">
-          </div>
-          <div id="contadorProd" class="count-txt"></div>
-          <div id="listaProductosCard" class="product-grid">Cargando datos...</div>
-        </div>
+        <input type="search" id="buscarProd" placeholder="Buscar producto" oninput="renderizarListaProductos()">
+        <div id="contadorProd" class="count-txt"></div>
+        <div id="listaProductosCard">Cargando productos…</div>
       </div>
     </div>
 
     <!-- VISTA CLIENTE (pública, sin precios) -->
     <div id="tabClienteView" class="tab-content">
-      <div style="background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;" class="no-client-view">
-        <div>
-          <strong style="color:var(--primary); font-size:14px;">🌐 Vista Previa del Catálogo Público:</strong>
-          <div style="font-size:12px; color:var(--muted);">Así verán tus clientes los productos. Sin precios y con imágenes ampliables.</div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button onclick="enviarEnlaceWhatsApp()" class="btn btn-wa btn-sm">💬 Enviar por WhatsApp</button>
-          <button onclick="copiarEnlaceCliente()" class="btn btn-accent btn-sm">📋 Copiar enlace</button>
-        </div>
+      <div class="ct-aviso no-client-view">
+        <div><b>Así lo ven tus clientes</b><small>Sin precios. Al tocar una foto se amplía.</small></div>
+        <button onclick="verComoCliente(true)" class="btn btn-accent btn-sm ct-ver">Ver como cliente</button>
+        <div class="ct-bot"><button onclick="enviarEnlaceWhatsApp()" class="btn btn-logout btn-sm">Enviar por WhatsApp</button>
+          <button onclick="copiarEnlaceCliente()" class="btn btn-logout btn-sm">Copiar enlace</button></div>
       </div>
 
+      <div id="barraVerCliente" hidden><span>Así lo ve tu cliente</span><button onclick="verComoCliente(false)">Volver a mi app</button></div>
       <div id="clientLogo" style="text-align:center;"></div>
       <div class="client-hero-title" id="clientTitle">EL ANCLA</div>
       <div class="client-hero-subtitle">Selección de Género &amp; Productos Frescos</div>
       <div id="clientContacto" style="text-align:center; font-size:13px; color:var(--muted); margin-bottom:16px;"></div>
 
+      <input type="search" id="buscarCat" placeholder="Buscar producto" aria-label="Buscar producto" oninput="renderizarGridCliente()">
       <div class="client-cat-bar">
-        <button class="client-cat-btn active" onclick="filtrarCliente('TODAS', this)">Todas las categorías</button>
+        <button class="client-cat-btn active" onclick="filtrarCliente('TODAS', this)">Todas</button>
         <button class="client-cat-btn" onclick="filtrarCliente('Marisco', this)">🦐 Marisco</button>
         <button class="client-cat-btn" onclick="filtrarCliente('Pescados', this)">🐟 Pescados</button>
         <button class="client-cat-btn" onclick="filtrarCliente('Carnes', this)">🥩 Carnes</button>
@@ -1132,14 +1145,15 @@
     <div id="tabHoy" class="tab-content active">
       <div class="hoy-cab"><div class="hoy-saludo" id="hoySaludo"></div><div class="hoy-fecha" id="hoyFecha"></div></div>
       <div id="hoyTarjetas" class="hoy-grid"></div>
+      <button class="hoy-cat" onclick="switchTab('tabClienteView')"><span><b>Catálogo de clientes</b><small>Míralo o envíalo por WhatsApp</small></span><i aria-hidden="true">›</i></button>
     </div>
 
     <!-- TAREAS PENDIENTES (captación) -->
     <div id="tabTareas" class="tab-content">
       <div class="card">
-        <div class="card-header">✅ Tareas pendientes</div>
+        <div class="card-header">Tareas pendientes</div>
         <div class="toolbar">
-          <input type="search" id="buscarPr" placeholder="🔎 Buscar local..." oninput="renderTareas()" autocomplete="off">
+          <input type="search" id="buscarPr" placeholder="Buscar local" oninput="renderTareas()" autocomplete="off">
           <button class="btn btn-sm btn-main" onclick="abrirProspecto(0)" style="white-space:nowrap;">➕ Nuevo local</button>
         </div>
         <button class="btn btn-sm btn-logout" onclick="abrirImportPr()" style="margin:4px 0 8px;">📥 Importar lista de locales</button>
@@ -1224,7 +1238,7 @@
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 92</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 93</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1264,9 +1278,9 @@
         <button data-tab="tabHistorial" onclick="switchTab('tabHistorial')">Guardadas</button>
       </div>
       <div class="card">
-        <div class="card-header">📜 Listas Guardadas</div>
+        <div class="card-header">Listas guardadas</div>
         <div class="toolbar">
-          <input type="search" id="buscarHist" placeholder="🔎 Buscar cliente..." oninput="_histLimite = 15; renderizarHistorico()">
+          <input type="search" id="buscarHist" placeholder="Buscar cliente" oninput="_histLimite = 15; renderizarHistorico()">
         </div>
         <div id="contHist" class="count-txt"></div>
         <div id="listaHistoricoCard">Cargando listas...</div>
@@ -1300,7 +1314,7 @@
     <!-- EMPRESA -->
     <div id="tabAjustes" class="tab-content">
       <div class="card">
-        <div class="card-header">⚙️ Configuración de Empresa</div>
+        <div class="card-header">Empresa</div>
         <div class="field"><label>Estilo de la app y de las listas de precios</label>
           <div style="display:flex; gap:8px;">
             <button id="btnTemaFresco" class="btn btn-sm btn-accent" style="flex:1;" onclick="ponerTema('fresco')">🌿 Fresco de mercado</button>
@@ -1327,7 +1341,7 @@
         </div>
         <button id="btnGuardarCfg" onclick="guardarConfiguracion()" class="btn btn-accent" style="margin-top:16px;">💾 Guardar Ajustes</button>
         <div style="margin-top:24px; padding-top:16px; border-top:1px solid var(--border,#e5e7eb);">
-          <div class="card-header" style="margin-bottom:8px;">💾 Copia de seguridad</div>
+          <div class="card-header" style="margin-bottom:8px;">Copia de seguridad</div>
           <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Descarga un archivo con todos tus clientes, productos, listas, pedidos y caja. Guárdalo en un sitio seguro (iCloud, correo…). Las fotos siguen en Supabase; la copia guarda sus enlaces.</div>
           <button data-copia="1" class="btn btn-accent" onclick="copiaSeguridad()">💾 Descargar copia de seguridad</button>
           <div id="copiaUltima" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
@@ -1335,7 +1349,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header">🖼️ Fotos</div>
+        <div class="card-header">Fotos</div>
         <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">Las fotos nuevas se guardan en un almacenamiento rápido. Las antiguas se pueden mover aquí para que la app cargue más deprisa.</p>
         <div id="migEstado" class="count-txt"></div>
         <button id="btnMigrar" onclick="migrarFotos()" class="btn btn-logout">Mover fotos antiguas</button>
@@ -1363,7 +1377,7 @@
   <!-- MODAL EDITAR PRODUCTO -->
   <div id="modalEditarProducto" class="modal-overlay no-print">
     <div class="modal-card">
-      <div class="card-header" style="margin-bottom: 14px;">✏️ Editar Producto</div>
+      <div class="card-header" style="margin-bottom: 14px;">Editar producto</div>
       <input type="hidden" id="editProdId">
 
       <div class="field">
@@ -1395,9 +1409,10 @@
       </div>
 
       <div style="display: flex; gap: 10px; margin-top: 20px;">
-        <button onclick="cerrarModalEditar()" class="btn btn-danger" style="flex: 1;">Cancelar</button>
-        <button id="btnActualizarProd" onclick="actualizarProducto()" class="btn btn-success" style="flex: 1;">💾 Guardar Cambios</button>
+        <button onclick="cerrarModalEditar()" class="btn btn-logout" style="flex: 1;">Cancelar</button>
+        <button id="btnActualizarProd" onclick="actualizarProducto()" class="btn btn-accent" style="flex: 1;">Guardar cambios</button>
       </div>
+      <button class="btn-borrar-txt" onclick="borrarProducto(Number($('editProdId').value))">Eliminar producto</button>
     </div>
   </div>
 
@@ -1406,10 +1421,10 @@
 
   <div id="modalNavidad" class="modal-overlay no-print">
     <div class="modal-card">
-      <div class="card-header" style="margin-bottom: 6px;">🎄 Catálogo de Navidad</div>
+      <div class="card-header" style="margin-bottom: 6px;">Catálogo de Navidad</div>
       <div id="navGuardados"></div>
       <div style="font-size:13px; color:var(--muted); margin-bottom:12px;">Elige los productos que quieres enseñar. Saldrán con su foto, nombre y observaciones.</div>
-      <input type="search" id="navBuscar" placeholder="🔎 Buscar producto..." oninput="renderNavLista()">
+      <input type="search" id="navBuscar" placeholder="Buscar producto" oninput="renderNavLista()">
       <div id="navCont" class="count-txt" style="margin-top:8px; font-weight:700; color:var(--success);"></div>
       <div id="navLista" style="max-height:38vh; overflow-y:auto; margin-bottom:12px;"></div>
       <div class="field"><label>Título de la portada</label><input type="text" id="navTitulo" placeholder="Ej: Navidad 2026"></div>
@@ -1428,7 +1443,7 @@
 
   <div id="modalPedido" class="modal-overlay no-print">
     <div class="modal-card">
-      <div class="card-header" id="pedTitulo" style="margin-bottom: 14px;">🛒 Pedido</div>
+      <div class="card-header" id="pedTitulo" style="margin-bottom: 14px;">Pedido</div>
       <div class="field"><label>📅 Fecha de entrega</label><input type="date" id="pedFecha"></div>
       <button id="btnRepetirPed" class="btn btn-accent btn-sm" onclick="repetirUltimoPedido()" style="margin-bottom:8px; display:none;">🔁 Repetir último pedido</button>
       <button class="btn btn-wa btn-sm" onclick="togglePegar()" style="margin-bottom:8px;">📋 Pegar pedido de WhatsApp</button>
@@ -1464,7 +1479,7 @@
 
   <div id="modalReparto" class="modal-overlay no-print">
     <div class="modal-card">
-      <div class="card-header" id="repTitulo" style="margin-bottom: 10px;">🧾 Reparto</div>
+      <div class="card-header" id="repTitulo" style="margin-bottom: 10px;">Reparto</div>
       <div class="field"><label>📅 Día</label><input type="date" id="repFecha" onchange="pintarReparto()"></div>
       <div id="repContenido"></div>
       <button id="btnPdfReparto" onclick="pdfReparto()" class="btn btn-accent" style="margin-top:10px;">🖨️ Imprimir hoja de reparto</button>
@@ -1474,7 +1489,7 @@
 
   <div id="modalCliente" class="modal-overlay no-print">
     <div class="modal-card">
-      <div class="card-header" id="cliTitulo" style="margin-bottom: 14px;">➕ Nuevo cliente</div>
+      <div class="card-header" id="cliTitulo" style="margin-bottom: 14px;">Nuevo cliente</div>
       <input type="hidden" id="cliId">
       <div class="field"><label>Nombre</label><input type="text" id="cliNombre" placeholder="Ej: Restaurante El Faro"></div>
       <div class="field"><label>Teléfono / WhatsApp</label><input type="text" id="cliTelefono" inputmode="tel" placeholder="Ej: 600 000 000"></div>
@@ -1842,6 +1857,16 @@
       } catch (e) {}
     }
 
+    // Enseña el catálogo tal como lo abre un cliente, sin salir de la app
+    function verComoCliente(si) {
+      var titulo = document.title;
+      setMode(si ? 'public' : 'admin');
+      if (si) { aplicarConfigPublica(_cfg); document.title = titulo; }
+      switchTab('tabClienteView');
+      $('barraVerCliente').hidden = !si;
+      window.scrollTo(0, 0);
+    }
+
     function aplicarConfigPublica(c) {
       var nombre = c.empresa || 'EL ANCLA';
       $('clientTitle').textContent = nombre;
@@ -1863,6 +1888,7 @@
       var tabs = document.querySelectorAll('.tab-content');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       var target = $(tabId);
+      if (target) window.scrollTo(0, 0);
       if (target) target.classList.add('active');
       var navs = document.querySelectorAll('[data-tab], [data-grupo]');
       for (var j = 0; j < navs.length; j++) { var gr = navs[j].getAttribute('data-grupo'); navs[j].classList.toggle('active', gr ? gr.split(' ').indexOf(tabId) !== -1 : navs[j].getAttribute('data-tab') === tabId); }
@@ -2229,7 +2255,7 @@
           html += '<label style="display:flex; align-items:center; gap:10px; padding:8px 4px; border-bottom:1px solid var(--border); cursor:pointer;">' +
             '<input type="checkbox" ' + (_navSel[p.id] ? 'checked ' : '') + 'onchange="navMarcar(' + Number(p.id) + ', this.checked)">' +
             '<span style="flex:1; min-width:0; font-size:14px; font-weight:600;">' + esc(p.nombre) + '</span>' +
-            '<span style="font-size:12px; color:var(--muted);">' + num(p.precio).toFixed(2) + ' €</span></label>';
+            '<span style="font-size:12px; color:var(--muted);">' + eur(p.precio) + '</span></label>';
         }
         html += '</div></details>';
       }
@@ -2413,7 +2439,7 @@
               else { fill('#efe6d2'); rect(x, fy, colw, pg.ALTO, 'F'); bayas(x + colw / 2 - 30, fy + pg.ALTO / 2 - 25, 60, '#efe6d2'); }
               draw('#c8a45a'); pdf.setLineWidth(0.25); rrect(x, fy, colw, pg.ALTO, 8, 'S');
               if (D.precios) {
-                var pr = num(p.precio).toFixed(2) + ' €'; fuente('bold', 15); var tw = pdf.getTextWidth(pr) / K + 20, tx0 = x + colw - 8 - tw, ty0 = fy + pg.ALTO - 8 - 24;
+                var pr = eur(p.precio); fuente('bold', 15); var tw = pdf.getTextWidth(pr) / K + 20, tx0 = x + colw - 8 - tw, ty0 = fy + pg.ALTO - 8 - 24;
                 fill('#b3212f'); draw('#f6f0e4'); pdf.setLineWidth(0.3); rrect(tx0, ty0, tw, 24, 12, 'FD'); txt('#ffffff'); pdf.text(pr, P(tx0 + tw / 2), P(ty0 + 17), { align: 'center' });
               }
             });
@@ -2443,7 +2469,7 @@
         '<div style="height:34px; flex:none; box-sizing:border-box; display:flex; align-items:flex-end; padding:0 2px; overflow:hidden;">' +
           '<div style="font-family:\'Cormorant Garamond\', \'Fraunces\', Georgia, serif; font-style:italic; font-weight:700; font-size:' + navTamNombre(p.nombre) + 'px; line-height:1.05; white-space:' + (String(p.nombre).length <= 21 ? 'nowrap' : 'normal') + '; max-width:100%; max-height:34px; overflow:hidden; color:#8e1b28;">' + esc(p.nombre) + '</div>' +
         '</div><div style="position:relative;">' + foto +
-          (conPrecios ? '<div style="position:absolute; right:8px; bottom:8px; background:#b3212f; color:#fff; border:1.5px solid #f6f0e4; border-radius:14px; padding:4px 10px; font-family:\'Fraunces\', Georgia, serif; font-weight:700; font-size:15px; line-height:1.1;">' + num(p.precio).toFixed(2) + ' €</div>' : '') +
+          (conPrecios ? '<div style="position:absolute; right:8px; bottom:8px; background:#b3212f; color:#fff; border:1.5px solid #f6f0e4; border-radius:14px; padding:4px 10px; font-family:\'Fraunces\', Georgia, serif; font-weight:700; font-size:15px; line-height:1.1;">' + eur(p.precio) + '</div>' : '') +
         '</div></div>';
     }
     function navFrase(c) {
@@ -2658,7 +2684,7 @@
         h += '<div class="np-card" onclick="navAbrirProducto(' + i + ')">' +
           '<div class="np-foto">' + (s ? '<img src="' + s + '" alt="" loading="lazy">' : '<span>🎄</span>') + '</div>' +
           '<div class="np-info"><div class="np-nom">' + esc(p.nombre) + '</div></div>' +
-          (p._precio !== undefined ? '<div class="np-tag">' + p._precio.toFixed(2) + ' €</div>' : '') + '</div>';
+          (p._precio !== undefined ? '<div class="np-tag">' + eur(p._precio) + '</div>' : '') + '</div>';
       });
       if (catAct !== null) h += '</div>';
       if (!prods.length) h += '<div style="text-align:center; color:#e9d9ae; padding:40px 20px;">Este catálogo ya no tiene productos disponibles.</div>';
@@ -2684,7 +2710,7 @@
       $('npLBhint').style.display = fl.length > 1 ? '' : 'none';
       $('npLBcat').textContent = p.categoria || '';
       $('npLBnom').textContent = p.nombre || '';
-      $('npLBpre').textContent = p._precio !== undefined ? p._precio.toFixed(2) + ' €' : '';
+      $('npLBpre').textContent = p._precio !== undefined ? eur(p._precio) : '';
       $('npLBdesc').textContent = p.notas || '';
       var d = _navPub.tel.replace(/\D/g, ''); if (d.length === 9) d = '34' + d;
       var a = $('npLBwa');
@@ -2693,7 +2719,7 @@
     }
     function navCerrarProducto() { $('npLB').style.display = 'none'; }
 
-    var _filtroProd = 'TODAS';
+
 
     // Lista de categorías: las de siempre en su orden + cualquier otra que exista
     function categoriasDe(lista) {
@@ -2706,59 +2732,34 @@
     }
     function porNombre(a, b) { return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es', { sensitivity: 'base' }); }
     function coincideTexto(p, q) {
-      return !q || ((p.nombre || '') + ' ' + (p.notas || '')).toLowerCase().indexOf(q) !== -1;
+      return !q || norm((p.nombre || '') + ' ' + (p.notas || '')).indexOf(norm(q)) !== -1;   // sin distinguir tildes
     }
 
-    function filtrarPestanaProductos(categoria, btnEl) {
-      var btns = document.querySelectorAll('#tabCatalogo .cat-filter-btn');
-      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
-      if (btnEl) btnEl.classList.add('active');
-      _filtroProd = categoria;
-      renderizarListaProductos();
-    }
+    function nuevoProducto(si) { $('detNuevoProd').hidden = !si; if (si) $('prodNombre').focus(); }
 
+    // Toda la fila abre «Editar»; borrar solo se puede desde ahí
     function htmlProductoAdmin(p) {
-      var id = Number(p.id);
-      var nota = p.notas ? '<div class="product-notes">📌 ' + esc(p.notas) + '</div>' : '';
-      return '<div class="product-item compact">' +
-        '<div class="product-left">' + htmlImgProducto(p, 'product-img') +
-          '<div style="overflow:hidden; min-width:0;"><div class="product-name">' + esc(p.nombre) + '</div>' + nota +
-          '<div class="product-price">' + num(p.precio).toFixed(2) + ' €</div></div></div>' +
-        '<div style="display:flex; gap:6px; flex-shrink:0;">' +
-          '<button class="btn btn-accent btn-sm" onclick="abrirModalEditar(' + id + ')">✏️</button>' +
-          '<button class="btn btn-danger btn-sm" onclick="borrarProducto(' + id + ')">🗑️</button>' +
-        '</div></div>';
+      return '<button type="button" class="pr-fila" onclick="abrirModalEditar(' + Number(p.id) + ')">' + htmlImgProducto(p, 'product-img') +
+        '<span class="lc-txt"><b>' + esc(p.nombre) + '</b>' + (p.notas ? '<small>' + esc(p.notas) + '</small>' : '') + '</span>' +
+        '<span class="pr-precio">' + eur(p.precio) + '</span></button>';
     }
 
     var _prodAbiertas = {};
     function renderizarListaProductos() {
-      var c = $('listaProductosCard');
-      var q = ($('buscarProd').value || '').trim().toLowerCase();
-      var lista = _productosCache.filter(function (p) {
-        if (_filtroProd !== 'TODAS' && (p.categoria || 'Varios') !== _filtroProd) return false;
-        return coincideTexto(p, q);
-      });
-      $('contadorProd').textContent = lista.length + ' de ' + _productosCache.length + ' productos';
+      var c = $('listaProductosCard'), q = ($('buscarProd').value || '').trim();
+      var lista = _productosCache.filter(function (p) { return coincideTexto(p, q); });
+      $('contadorProd').textContent = q ? lista.length + ' de ' + _productosCache.length + ' productos' : _productosCache.length + ' productos';
       if (lista.length === 0) {
-        c.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px; grid-column:1/-1;">' + ((q || _filtroProd !== 'TODAS') ? 'Sin resultados.' : 'Sin productos registrados.') + '</div>';
+        c.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px;">' + (q ? 'Ningún producto coincide.' : 'Aún no tienes productos.') + '</div>';
         return;
       }
-      var cats = categoriasDe(lista), html = '';
-      var plegado = (_filtroProd === 'TODAS' && !q);
-      for (var k = 0; k < cats.length; k++) {
-        var items = lista.filter(function (p) { return (p.categoria || 'Varios') === cats[k]; }).sort(porNombre);
-        if (items.length === 0) continue;
-        if (plegado) {
-          html += '<details class="cat-block" data-k="' + esc(cats[k]) + '"' + (_prodAbiertas[cats[k]] ? ' open' : '') + ' ontoggle="_prodAbiertas[this.getAttribute(\'data-k\')] = this.open">' +
-            '<summary>📂 ' + esc(cats[k]) + ' <span class="muted">(' + items.length + ')</span></summary><div class="inner">';
-          for (var j = 0; j < items.length; j++) html += htmlProductoAdmin(items[j]);
-          html += '</div></details>';
-        } else {
-          if (_filtroProd === 'TODAS') html += '<div class="cat-title">📂 ' + esc(cats[k]) + ' <span>(' + items.length + ')</span></div>';
-          for (var i = 0; i < items.length; i++) html += htmlProductoAdmin(items[i]);
-        }
-      }
-      c.innerHTML = html;
+      c.innerHTML = categoriasDe(lista).map(function (cat) {
+        var items = lista.filter(function (p) { return (p.categoria || 'Varios') === cat; }).sort(porNombre);
+        if (!items.length) return '';
+        // Al buscar se abren todas, sin olvidar las que tú tenías abiertas
+        return '<details class="cat-block" data-k="' + esc(cat) + '"' + (q || _prodAbiertas[cat] ? ' open' : '') + (q ? '' : ' ontoggle="_prodAbiertas[this.getAttribute(\'data-k\')] = this.open"') + '>' +
+          '<summary>' + esc(cat) + ' <span class="muted">(' + items.length + ')</span></summary><div class="inner">' + items.map(htmlProductoAdmin).join('') + '</div></details>';
+      }).join('');
     }
 
     async function guardarProducto() {
@@ -2776,14 +2777,14 @@
         $('prodNombre').value = ''; $('prodPrecio').value = ''; $('prodNotas').value = '';
         $('prodArchivoFoto').value = ''; $('prodFotoBase64').value = ''; $('previewNuevaFoto').innerHTML = '';
         await cargarProductos();
-        $('detNuevoProd').open = false;
+        nuevoProducto(false);
         toast('Producto guardado.');
       } catch (e) { toast('No se guardó el producto: ' + errMsg(e), 'err'); }
-      finally { btn.disabled = false; btn.textContent = 'Guardar Producto'; }
+      finally { btn.disabled = false; btn.textContent = 'Guardar producto'; }
     }
 
     async function borrarProducto(id) {
-      if (!confirm('¿Eliminar producto? Las listas ya generadas no cambiarán.')) return;
+      if (!confirm('¿Eliminar «' + ((buscarEnCache(id) || {}).nombre || 'este producto') + '»? No se puede deshacer. Las listas ya generadas no cambiarán.')) return;
       try {
         var prodBorrado = buscarEnCache(id);
         chk(await _sb.from('productos').delete().eq('id', id));
@@ -2792,6 +2793,7 @@
         fotosExtraDe(prodBorrado).forEach(function (f) { borrarFotoStorage(f.url); });
         delete _sel[id]; delete _precios[id];
         await cargarProductos();
+        cerrarModalEditar();
         toast('Producto eliminado.');
       } catch (e) { toast('No se pudo eliminar: ' + errMsg(e), 'err'); }
     }
@@ -2882,12 +2884,12 @@
 
     /* ---------- vista cliente (sin precios) ---------- */
     function renderizarGridCliente() {
-      var grid = $('editorialGrid');
+      var grid = $('editorialGrid'), q = ($('buscarCat').value || '').trim();
       var filtrados = _catalogo.filter(function (p) {
-        return _filtroCliente === 'TODAS' || (p.categoria || 'Varios') === _filtroCliente;
+        return (_filtroCliente === 'TODAS' || (p.categoria || 'Varios') === _filtroCliente) && coincideTexto(p, q);
       });
       if (filtrados.length === 0) {
-        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:var(--muted); padding: 40px;">No hay productos en esta categoría.</div>';
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:var(--muted); padding: 40px;">' + (q ? 'Ningún producto coincide con la búsqueda.' : 'No hay productos en esta categoría.') + '</div>';
         return;
       }
       var html = '';
@@ -2898,7 +2900,7 @@
           : '<div style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:32px;">📦</div>';
         var desc = p.notas ? '<div class="editorial-desc">' + esc(p.notas) + '</div>' : '';
         html += '<div class="editorial-card" onclick="abrirFotoGrande(' + Number(p.id) + ')">' +
-          '<div class="editorial-img-container">' + imgHtml + '<div class="editorial-zoom-badge">🔍 Ampliar</div></div>' +
+          '<div class="editorial-img-container">' + imgHtml + '</div>' +
           '<div class="editorial-body"><div class="editorial-cat">' + esc(p.categoria || 'Varios') + '</div>' +
           '<div class="editorial-title">' + esc(p.nombre) + '</div>' + desc + '</div></div>';
       }
@@ -3012,7 +3014,7 @@
           var precio = (_precios[id] !== undefined) ? _precios[id] : num(p.precio).toFixed(2);
           var esHab = !!(_clienteSel && _preciosCli[id] !== undefined);
           var info = (esHab ? '<span class="lc-hab">Habitual</span>' : '') +
-            ((Math.abs(num(precio) - num(p.precio)) > 0.004) ? '<span>Base ' + num(p.precio).toFixed(2).replace('.', ',') + ' €</span>' : '');
+            ((Math.abs(num(precio) - num(p.precio)) > 0.004) ? '<span>Base ' + eur(p.precio) + '</span>' : '');
           html += '<div class="lc-fila">' +
             '<label class="lc-prod"><input type="checkbox" class="prod-checkbox" ' + (_sel[id] ? 'checked ' : '') + 'onchange="selProd(' + id + ', this.checked, this)">' +
             htmlImgProducto(p, 'product-img') +
@@ -3096,13 +3098,13 @@
       if (!q) { r.innerHTML = ''; return; }
       var res = _productosCache.filter(function (p) { return !_sel[p.id] && norm(p.nombre).indexOf(q) !== -1; }).slice(0, 8);
       r.innerHTML = res.length ? res.map(function (p) {
-        return '<button class="btn btn-sm btn-accent" style="display:block; width:100%; text-align:left; margin-bottom:4px;" onclick="anadirProducto(' + Number(p.id) + ')">➕ ' + esc(p.nombre) + ' · ' + num(p.precio).toFixed(2) + ' €</button>';
+        return '<button class="btn btn-sm btn-accent" style="display:block; width:100%; text-align:left; margin-bottom:4px;" onclick="anadirProducto(' + Number(p.id) + ')">➕ ' + esc(p.nombre) + ' · ' + eur(p.precio) + '</button>';
       }).join('') : '<div style="font-size:13px; color:var(--muted);">Ningún producto nuevo coincide.</div>';
     }
     function anadirPorCategoria(cat) {
       var res = _productosCache.filter(function (p) { return !_sel[p.id] && (p.categoria || 'Varios') === cat; });
       $('resAnadir').innerHTML = res.length ? res.map(function (p) {
-        return '<button class="btn btn-sm btn-accent" style="display:block; width:100%; text-align:left; margin-bottom:4px;" onclick="anadirProducto(' + Number(p.id) + ')">➕ ' + esc(p.nombre) + ' · ' + num(p.precio).toFixed(2) + ' €</button>';
+        return '<button class="btn btn-sm btn-accent" style="display:block; width:100%; text-align:left; margin-bottom:4px;" onclick="anadirProducto(' + Number(p.id) + ')">➕ ' + esc(p.nombre) + ' · ' + eur(p.precio) + '</button>';
       }).join('') : '<div style="font-size:13px; color:var(--muted);">Ya están todos los de ' + esc(cat) + ' en la lista.</div>';
     }
     function pintarCatsAnadir() {
@@ -3273,10 +3275,10 @@
         var precio = esp ? num(lista[i].precio) : num(p.precio);
         html += '<div style="display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">' +
           '<div style="flex:1; min-width:0;"><div style="font-weight:600; font-size:14px;">' + esc(p.nombre) + '</div>' +
-          '<div style="font-size:11px; color:var(--muted);">' + esc(p.categoria || 'Varios') + (esp ? ' · precio especial (base ' + num(p.precio).toFixed(2) + ' €)' : ' · precio base') + '</div></div>' +
+          '<div style="font-size:11px; color:var(--muted);">' + esc(p.categoria || 'Varios') + (esp ? ' · precio especial (base ' + eur(p.precio) + ')' : ' · precio base') + '</div></div>' +
           (_habEdit
             ? '<input type="number" step="0.01" min="0" inputmode="decimal" class="hab-precio" data-pid="' + Number(p.id) + '" data-base="' + num(p.precio) + '" value="' + precio.toFixed(2) + '" style="width:86px; text-align:right; font-weight:700;"><span style="font-size:13px;">€</span>'
-            : '<div style="font-weight:700; color:var(--accent); white-space:nowrap;">' + precio.toFixed(2) + ' €</div>') +
+            : '<div style="font-weight:700; color:var(--accent); white-space:nowrap;">' + eur(precio) + '</div>') +
           '<button type="button" class="btn btn-sm btn-danger" title="Quitar de este cliente" onclick="quitarHabitual(' + Number(cid) + ', ' + Number(p.id) + ')">🗑️</button></div>';
       }
       $('listaProdCli').innerHTML = html;
@@ -3368,7 +3370,7 @@
           pdf.setFont('helvetica', 'normal'); pdf.setFontSize(10); pdf.setTextColor(15, 23, 42);
           var nom = pdf.splitTextToSize(p.nombre || '', W - 2 * M - 40)[0];
           pdf.text(nom, M + 2, y);
-          pdf.setFont('helvetica', 'bold'); pdf.text(precio.toFixed(2) + ' €', W - M - 2, y, { align: 'right' });
+          pdf.setFont('helvetica', 'bold'); pdf.text(eur(precio), W - M - 2, y, { align: 'right' });
           pdf.setDrawColor(226, 232, 240); pdf.line(M, y + 1.8, W - M, y + 1.8); y += 6;
         }
         pieDePagina();
@@ -3391,7 +3393,7 @@
       var ya = {}; habitualesDe(cid).forEach(function (x) { ya[x.p.id] = 1; });
       var res = _productosCache.filter(function (p) { return !ya[p.id] && norm(p.nombre).indexOf(q) !== -1; }).slice(0, 8);
       out.innerHTML = res.length ? res.map(function (p) {
-        return '<button type="button" class="btn btn-logout" style="width:100%; text-align:left; margin-top:4px; display:flex; justify-content:space-between; gap:8px;" onclick="habAnadir(' + Number(cid) + ',' + Number(p.id) + ')"><span>➕ ' + esc(p.nombre) + '</span><span style="font-weight:700;">' + num(p.precio).toFixed(2) + ' €</span></button>';
+        return '<button type="button" class="btn btn-logout" style="width:100%; text-align:left; margin-top:4px; display:flex; justify-content:space-between; gap:8px;" onclick="habAnadir(' + Number(cid) + ',' + Number(p.id) + ')"><span>➕ ' + esc(p.nombre) + '</span><span style="font-weight:700;">' + eur(p.precio) + '</span></button>';
       }).join('') : '<div style="font-size:13px; color:var(--muted); padding:6px 2px;">No hay ningún producto con ese nombre (o ya está en la lista).</div>';
     }
     async function habAnadir(cid, pid) {
@@ -4520,7 +4522,7 @@
         var l = arr[i];
         html += '<div style="display:flex; align-items:center; gap:6px; padding:6px 0; border-bottom:1px solid var(--border);">' +
           '<div style="flex:1; min-width:0;"><div style="font-weight:600; font-size:14px;">' + esc(l.nombre) + '</div>' +
-          '<div style="font-size:11px; color:var(--muted);">' + num(l.precio).toFixed(2) + ' €' + (uniDe(l) === 'kg' || uniDe(l) === 'ud' ? '' : ' · s/albarán') + '</div>' + '</div>' +
+          '<div style="font-size:11px; color:var(--muted);">' + eur(l.precio) + (uniDe(l) === 'kg' || uniDe(l) === 'ud' ? '' : ' · s/albarán') + '</div>' + '</div>' +
           '<button class="btn btn-sm btn-logout" onclick="pedMas(' + l.id + ', -1)">−</button>' +
           '<input type="number" inputmode="decimal" min="0" step="any" value="' + (l.cantidad || '') + '" placeholder="0" style="width:56px; text-align:center;" oninput="pedCant(' + l.id + ', this.value)">' +
           '<button class="btn btn-sm btn-accent" onclick="pedMas(' + l.id + ', 1)">+</button>' +
@@ -4531,7 +4533,7 @@
     }
     function pedTotal() {
       var arr = lineasOrdenadas().filter(function (l) { return l.cantidad > 0; });
-      $('pedTotal').textContent = arr.length + ' producto' + (arr.length === 1 ? '' : 's') + ' · Total aprox.: ' + totalLineas(arr).toFixed(2) + ' €' + (sinImporte(arr) ? ' (sin cajas, containers ni estuches)' : '');
+      $('pedTotal').textContent = arr.length + ' producto' + (arr.length === 1 ? '' : 's') + ' · Total aprox.: ' + eur(totalLineas(arr)) + (sinImporte(arr) ? ' (sin cajas, containers ni estuches)' : '');
     }
     function pedUni(pid, v) { if (_pedLineas[pid]) { _pedLineas[pid].unidad = v; pintarPedido(); } }
     function pedCant(pid, v) { if (_pedLineas[pid]) { _pedLineas[pid].cantidad = Math.max(0, num(v)); pedTotal(); } }
@@ -4639,15 +4641,15 @@
           (lugar ? '<div class="product-notes">📍 ' + esc(lugar) + '</div>' : '') +
           (c && c.telefono ? '<div class="product-notes">📞 ' + esc(c.telefono) + '</div>' : '') +
           (c && c.forma_pago ? '<div class="product-notes">💳 ' + esc(c.forma_pago) + '</div>' : '');
-        for (var j = 0; j < ls.length; j++) html += '<div style="display:flex; justify-content:space-between; font-size:14px; padding:2px 0;"><span><strong>' + esc(fmtLinea(ls[j])) + '</strong> · ' + esc(ls[j].nombre) + '</span><span>' + (importeLinea(ls[j]) ? importeLinea(ls[j]).toFixed(2) + ' €' : '') + '</span></div>';
+        for (var j = 0; j < ls.length; j++) html += '<div style="display:flex; justify-content:space-between; font-size:14px; padding:2px 0;"><span><strong>' + esc(fmtLinea(ls[j])) + '</strong> · ' + esc(ls[j].nombre) + '</span><span>' + (importeLinea(ls[j]) ? eur(importeLinea(ls[j])) : '') + '</span></div>';
         html += (p.nota ? '<div class="product-notes">📝 ' + esc(p.nota) + '</div>' : '') +
-          '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;"><button class="btn btn-sm btn-logout" onclick="cerrarReparto(); abrirPedido(' + Number(p.cliente_id) + ', ' + Number(p.id) + ')">✏️ Editar</button><strong>Total: ' + tot.toFixed(2) + ' €</strong></div></div>';
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;"><button class="btn btn-sm btn-logout" onclick="cerrarReparto(); abrirPedido(' + Number(p.cliente_id) + ', ' + Number(p.id) + ')">✏️ Editar</button><strong>Total: ' + eur(tot) + '</strong></div></div>';
       }
       var res = resumenCarga(peds);
       if (res.length) {
         html += '<details class="cat-block" open><summary>🚚 Resumen para cargar</summary><div class="inner">';
         for (var k = 0; k < res.length; k++) html += '<div style="display:flex; justify-content:space-between; padding:3px 0; font-size:14px;"><span>' + esc(res[k].nombre) + '</span><strong>' + esc(fmtLinea(res[k])) + '</strong></div>';
-        html += '</div></details><div style="text-align:right; font-weight:700; margin-top:8px;">Total del día: ' + totalDia.toFixed(2) + ' €</div>';
+        html += '</div></details><div style="text-align:right; font-weight:700; margin-top:8px;">Total del día: ' + eur(totalDia) + '</div>';
       }
       $('repContenido').innerHTML = html;
       $('btnPdfReparto').style.display = peds.length ? '' : 'none';
@@ -4690,13 +4692,13 @@
           for (var j = 0; j < ls.length; j++) {
             pdf.setFont('helvetica', 'bold'); pdf.text(fmtLinea(ls[j]), M + 2, y);
             pdf.setFont('helvetica', 'normal'); pdf.text(pdf.splitTextToSize(String(ls[j].nombre || ''), 100)[0], M + 32, y);
-            if (importeLinea(ls[j])) pdf.text(importeLinea(ls[j]).toFixed(2) + ' €', W - M - 2, y, { align: 'right' }); y += 5.5;
+            if (importeLinea(ls[j])) pdf.text(eur(importeLinea(ls[j])), W - M - 2, y, { align: 'right' }); y += 5.5;
           }
           if (p.nota) { pdf.setFontSize(9); pdf.setTextColor(71, 85, 105); pdf.text('Nota: ' + pdf.splitTextToSize(p.nota, W - 2 * M - 14)[0], M + 2, y); y += 5; pdf.setTextColor(15, 23, 42); }
-          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.text('Total: ' + tot.toFixed(2) + ' €', W - M - 2, y, { align: 'right' });
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(10); pdf.text('Total: ' + eur(tot), W - M - 2, y, { align: 'right' });
           pdf.setDrawColor(203, 213, 225); pdf.line(M, y + 2.5, W - M, y + 2.5); y += 10;
         }
-        salto(20); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.text('Total del día: ' + totalDia.toFixed(2) + ' €', W - M - 2, y, { align: 'right' }); y += 12;
+        salto(20); pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.text('Total del día: ' + eur(totalDia), W - M - 2, y, { align: 'right' }); y += 12;
         var res = resumenCarga(peds);
         salto(20); pdf.setFontSize(13); pdf.text('Resumen para cargar', M, y); y += 7; pdf.setFontSize(10);
         for (var k = 0; k < res.length; k++) {
@@ -5000,7 +5002,7 @@
           '<div style="flex: 1; padding: 0 10px; overflow: hidden;">' +
             '<div style="font-size: 13px; font-weight: 700; color: #0f172a; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' + esc(prod.nombre) + '</div>' + notaT +
           '</div>' +
-          '<div style="font-family: ' + (PAL.marino ? '\'Oswald\', sans-serif; font-size: 17px' : '\'Fraunces\', Georgia, serif; font-size: 16px') + '; font-weight: 700; color: ' + PAL.ac + '; width: 80px; text-align: right; flex-shrink: 0;">' + prod.precio.toFixed(2) + ' €</div>' +
+          '<div style="font-family: ' + (PAL.marino ? '\'Oswald\', sans-serif; font-size: 17px' : '\'Fraunces\', Georgia, serif; font-size: 16px') + '; font-weight: 700; color: ' + PAL.ac + '; width: 80px; text-align: right; flex-shrink: 0;">' + eur(prod.precio) + '</div>' +
         '</div>';
         contador++;
       }
