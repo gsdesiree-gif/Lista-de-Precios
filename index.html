@@ -950,6 +950,47 @@
     .lc-precio input[type="number"] { width: 104px; min-height: 44px; padding: 8px 12px; text-align: right; font-weight: 700; }
     .lc-quitar { grid-column: 1 / -1; min-height: 44px; border: 1px solid var(--border); border-radius: 12px; background: none; color: var(--danger); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
     .lc-quitar[hidden] { display: none; }
+
+    /* ===== v91: Clientes y Caja ===== */
+    [hidden] { display: none !important; }
+    .cab-pant { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .cab-pant .card-header { flex: 1; margin: 0; }
+    .cab-pant .btn-sm { min-height: 44px; } .cab-pant select { width: auto; min-width: 0; max-width: 210px; min-height: 44px; padding: 8px 12px; font-weight: 600; }
+    .btn-puntos { width: 40px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1; cursor: pointer; }
+    .opc-pant { margin-bottom: 12px; } .opc-pant .btn { width: 100%; min-height: 44px; }
+    .fila-enlace { width: 100%; min-height: 48px; margin: 8px 0; padding: 0 2px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 0; background: none; color: var(--text); font: 600 14px 'Plus Jakarta Sans', sans-serif; text-align: left; cursor: pointer; }
+    .fila-enlace b { color: var(--accent); white-space: nowrap; }
+    #tabClientes .cat-filter-bar { margin-bottom: 4px; }
+    .cl-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 0; border-top: 1px solid var(--border); }
+    .cl-datos { flex: 1 1 0; min-width: 0; min-height: 48px; padding: 0; border: 0; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .cl-datos b { display: block; font-size: 16px; line-height: 1.25; overflow-wrap: break-word; }
+    .cl-datos small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .cl-datos .cl-ok { color: var(--accent); font-weight: 600; } .cl-datos .cl-aviso { color: #9a5b0a; font-weight: 600; } .cl-datos .cl-falta { color: var(--danger); font-weight: 600; }
+    html[data-modo="oscuro"] .cl-datos .cl-aviso { color: #f3c46b; }
+    .cl-ico { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 12px; background: none; color: var(--accent); cursor: pointer; }
+    .cl-ico .ni { width: 21px; height: 21px; }
+    .cl-fila .btn-sm { min-height: 44px; border-radius: 12px; }
+    .btn-main { background: var(--accent); }
+    .cl-acc { flex: 1 0 100%; display: flex; gap: 6px; } .cl-acc .btn { flex: 1; }
+    .cl-check { width: 32px; height: 32px; margin: 6px 6px 6px 0; border: 2px solid var(--muted); border-radius: 50%; background: none; color: #fff; font-size: 17px; font-weight: 700; line-height: 1; padding: 0; cursor: pointer; }
+    .cl-check[aria-checked="true"] { background: var(--success); border-color: var(--success); }
+    .cl-hecha .cl-datos { opacity: .6; } .cl-hecha .cl-acc { display: none; }
+    .fi-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 10px; } .fi-acc .btn-accent { grid-column: 1 / -1; }
+    .cj-tot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 0 16px; }
+    .cj-tot small { display: block; font-size: 13px; color: var(--muted); }
+    .cj-tot b { font-size: 24px; line-height: 1.25; color: var(--text); white-space: nowrap; } .cj-tot .cj-com b { color: var(--success); }
+    #formCobro { padding: 14px 0 4px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .cj-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+    .cj-bot { display: flex; gap: 8px; margin-bottom: 14px; }
+    .cj-tit { margin: 20px 0 6px; font-size: 15px; font-weight: 700; }
+    .cj-dia { width: 100%; min-height: 60px; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .cj-iz { min-width: 0; } .cj-iz b, .cj-de b { display: block; font-size: 16px; } .cj-dia small, .cj-reg small { font-size: 13px; font-weight: 400; color: var(--muted); }
+    .cj-formas { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 2px; }
+    .cj-formas span { white-space: nowrap; }
+    .cj-de { flex-shrink: 0; text-align: right; } .cj-dia .cj-de small { color: var(--success); font-weight: 600; }
+    .cj-det { padding: 0 0 8px 14px; margin-left: 2px; border-left: 2px solid var(--border); }
+    .cj-reg { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; } .cj-reg b { font-size: 14px; } .cj-reg .btn { min-height: 44px; }
+    @media (min-width: 900px) { #listaClientesCard { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .cj-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } #btnNuevoCobro { width: auto; padding-inline: 28px; } }
   </style>
 </head>
 <body>
@@ -1119,21 +1160,17 @@
 
     <div id="tabClientes" class="tab-content">
       <div class="card">
-        <div class="card-header">👥 Clientes</div>
-        <div class="toolbar">
-          <input type="search" id="buscarCli" placeholder="🔎 Buscar cliente..." oninput="renderizarClientes()">
-          <button class="btn btn-sm btn-accent" onclick="abrirModalCliente(0)" style="white-space:nowrap;">➕ Nuevo</button>
-        </div>
-        <button class="btn btn-sm btn-logout" onclick="abrirImportPr('cli')" style="margin-bottom:10px;">📥 Importar lista de clientes</button>
-        <button id="btnReparto" class="btn btn-accent" style="margin-bottom:10px;" onclick="abrirReparto()">🧾 Pedidos y hoja de reparto</button>
+        <div class="cab-pant"><div class="card-header">Clientes</div>
+          <button class="btn btn-sm btn-accent" onclick="abrirModalCliente(0)">Nuevo cliente</button>
+          <button class="btn-puntos" aria-label="Más opciones de clientes" aria-expanded="false" aria-controls="opcCli" onclick="var o=$('opcCli'); o.hidden=!o.hidden; this.setAttribute('aria-expanded', String(!o.hidden));">⋯</button></div>
+        <div id="opcCli" class="opc-pant" hidden><button class="btn btn-sm btn-logout" onclick="abrirImportPr('cli')">Importar lista de clientes</button></div>
+        <input type="search" id="buscarCli" placeholder="Buscar cliente" oninput="renderizarClientes()">
+        <button id="btnReparto" class="fila-enlace" onclick="abrirReparto()">Pedidos y hoja de reparto</button>
         <div class="cat-filter-bar" id="barraCli">
           <button class="cat-filter-btn active" onclick="filtrarClientes('TODOS', this)">Todos</button>
-          <button class="cat-filter-btn" onclick="filtrarClientes('LLAMAR', this)">📞 Llamar</button>
-          <button class="cat-filter-btn" onclick="filtrarClientes('REPARTIR', this)">🚚 Repartir</button>
-          <button class="cat-filter-btn" onclick="filtrarClientes('SINPEDIR', this)">⏰ Sin pedir</button>
-        </div>
-        <div id="avisoCopia" class="aviso-amber" style="display:none; background:#fff7e0; border:1px solid #e9d28a; border-radius:10px; padding:10px 12px; margin-bottom:10px; font-size:14px;">
-          <span id="avisoCopiaTxt"></span> <button class="btn btn-sm btn-accent" onclick="copiaSeguridad()">💾 Hacer copia ahora</button>
+          <button class="cat-filter-btn" onclick="filtrarClientes('LLAMAR', this)">Llamar</button>
+          <button class="cat-filter-btn" onclick="filtrarClientes('REPARTIR', this)">Repartir</button>
+          <button class="cat-filter-btn" onclick="filtrarClientes('SINPEDIR', this)">Sin pedir</button>
         </div>
         <div id="sinPedirWrap" class="toolbar" style="display:none;">
           <label style="font-size:13px; font-weight:700;">Sin pedir desde hace más de</label>
@@ -1189,7 +1226,7 @@
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 90</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 91</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1242,41 +1279,25 @@
     <!-- CAJA -->
     <div id="tabCaja" class="tab-content">
       <div class="card">
-        <div class="card-header">💰 Control Diario de Cobros &amp; Comisión (<span class="pctTxt">3</span>%)</div>
-        <div style="background: #e2e8f0; padding: 14px 16px; border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-          <div style="flex: 1; min-width: 220px;">
-            <label for="selectMesCaja" style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 6px; display: block;">📅 Seleccionar Mes:</label>
-            <select id="selectMesCaja" onchange="cargarCaja()" style="background: #ffffff; font-weight: 700; color: var(--primary);"></select>
-          </div>
+        <div class="cab-pant"><div class="card-header">Caja</div>
+          <select id="selectMesCaja" aria-label="Mes" onchange="cargarCaja()"></select></div>
+        <div class="cj-tot">
+          <div><small>Total cobrado</small><b id="statTotalCobrado">0,00 €</b></div>
+          <div class="cj-com"><small>Tu comisión (<span class="pctTxt">3</span>%)</small><b id="statTotalComision">0,00 €</b></div>
         </div>
-
-        <div class="caja-stats-grid">
-          <div class="stat-box">
-            <div class="label">Total Cobrado</div>
-            <div class="value" id="statTotalCobrado">0.00 €</div>
+        <button id="btnNuevoCobro" class="btn btn-accent" onclick="abrirCobro(true)">Añadir cobro</button>
+        <div id="formCobro" hidden>
+          <div class="cj-campos">
+            <div class="field"><label for="cajaFecha">Fecha</label><input type="date" id="cajaFecha"></div>
+            <div class="field"><label for="cajaEfectivo">Efectivo (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaEfectivo" placeholder="0"></div>
+            <div class="field"><label for="cajaBizum">Bizum (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaBizum" placeholder="0"></div>
+            <div class="field"><label for="cajaTransferencia">Transferencia (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaTransferencia" placeholder="0"></div>
           </div>
-          <div class="stat-box highlight">
-            <div class="label">Tu Comisión <span class="pctTxt">3</span>%</div>
-            <div class="value" id="statTotalComision">0.00 €</div>
-          </div>
+          <div class="field"><label for="cajaNota">Nota (opcional)</label><input type="text" id="cajaNota" placeholder="Ej: Cobro clientes zona norte"></div>
+          <div class="cj-bot"><button class="btn btn-logout" onclick="abrirCobro(false)">Cancelar</button><button id="btnGuardarCaja" onclick="guardarRegistroCaja()" class="btn btn-accent">Guardar cobro</button></div>
         </div>
-
-        <div style="background: #f8fafc; border: 1px solid var(--border); padding: 18px; border-radius: 12px; margin-bottom: 24px;">
-          <div style="font-family: 'Oswald', sans-serif; font-size: 15px; color: var(--primary); margin-bottom: 14px; text-transform: uppercase;">
-            ➕ Registrar Cobro Diario
-          </div>
-          <div class="grid-layout" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-            <div class="field" style="margin:0;"><label>Fecha del Cobro</label><input type="date" id="cajaFecha"></div>
-            <div class="field" style="margin:0;"><label>Efectivo (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaEfectivo" placeholder="0.00" value="0.00"></div>
-            <div class="field" style="margin:0;"><label>Bizum (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaBizum" placeholder="0.00" value="0.00"></div>
-            <div class="field" style="margin:0;"><label>Transferencia (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaTransferencia" placeholder="0.00" value="0.00"></div>
-          </div>
-          <div class="field" style="margin-top: 12px; margin-bottom: 12px;"><label>Nota / Comentario (Opcional)</label><input type="text" id="cajaNota" placeholder="Ej: Cobro clientes zona norte"></div>
-          <button id="btnGuardarCaja" onclick="guardarRegistroCaja()" class="btn btn-success">💾 Guardar Cobro del Día</button>
-        </div>
-
-        <div style="font-family: 'Oswald', sans-serif; font-size: 16px; color: var(--primary); margin-bottom: 12px; text-transform: uppercase;">📅 Cobros del Mes Seleccionado</div>
-        <div id="listaCajaCard">Cargando registros de caja...</div>
+        <div class="cj-tit">Cobros del mes</div>
+        <div id="listaCajaCard">Cargando cobros…</div>
       </div>
     </div>
 
@@ -1684,6 +1705,8 @@
       if (b) b.className = 'btn btn-sm ' + (nombre === 'marino' ? 'btn-accent' : 'btn-logout');
       toast(nombre === 'fresco' ? 'Estilo «Fresco de mercado» activado.' : 'Estilo «Marino» activado.');
     }
+    // Importe a la española: 1.750,00 €
+    function eur(n) { return num(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
     function pad2(n) { return String(n).padStart(2, '0'); }
     // Fecha de HOY en hora local (no UTC)
     function hoyLocal() {
@@ -1751,7 +1774,7 @@
       for (var i = 0; i < 12; i++) {
         var opt = document.createElement('option');
         opt.value = anio + '-' + pad2(mes + 1);
-        opt.textContent = _nombresMeses[mes] + ' ' + anio + (i === 0 ? ' (Mes en curso)' : '');
+        opt.textContent = _nombresMeses[mes] + ' ' + anio + '';
         select.appendChild(opt);
         mes--;
         if (mes < 0) { mes = 11; anio--; }
@@ -3575,12 +3598,12 @@
       _fichaId = id; _cliModalId = id;
       var fila = function (ico, tit, val) { return val ? '<div style="display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--border,#e5e7eb);"><div style="width:26px; text-align:center;">' + ico + '</div><div style="min-width:0; flex:1;"><div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">' + tit + '</div><div style="font-size:15px; word-break:break-word;">' + val + '</div></div></div>' : ''; };
       var hayTel = !!telWa(c.telefono), dir = [c.direccion, [c.cp, c.poblacion].filter(Boolean).join(' ')].filter(function (x) { return x && String(x).trim(); }).join(', ');
-      var h = '<div style="font-family:Fraunces,Georgia,serif; font-size:24px; font-weight:700; line-height:1.15;">👤 ' + esc(c.nombre) + '</div>';
+      var h = '<div style="font-family:Fraunces,Georgia,serif; font-size:24px; font-weight:700; line-height:1.15;">' + esc(c.nombre) + '</div>';
       if (c.forma_pago) h += '<div style="margin-top:6px;"><span style="background:#eef5f0; color:#2d4f47; font-size:12px; font-weight:700; padding:3px 10px; border-radius:10px;">💳 ' + esc(c.forma_pago) + '</span></div>';
-      h += '<div class="cli-acciones" style="margin:12px 0 6px;">' +
-        (hayTel ? '<button class="btn btn-sm btn-accent" onclick="llamarCliente(' + id + ')">📞 Llamar</button><button class="btn btn-sm btn-wa" onclick="abrirWhatsApp(' + id + ')">💬 WhatsApp</button>' : '') +
-        (dir ? '<button class="btn btn-sm btn-accent" onclick="irACliente(' + id + ')">📍 Cómo llegar</button>' : '') +
-        '<button class="btn btn-sm btn-accent" onclick="cerrarFichaCliente(); abrirPedido(' + id + ')">🛒 Pedido</button></div>';
+      h += '<div class="fi-acc"><button class="btn btn-accent" onclick="cerrarFichaCliente(); abrirPedido(' + id + ')">Hacer pedido</button>' +
+        (hayTel ? '<button class="btn btn-logout" onclick="llamarCliente(' + id + ')">Llamar</button><button class="btn btn-logout" onclick="abrirWhatsApp(' + id + ')">WhatsApp</button>' : '') +
+        (dir ? '<button class="btn btn-logout" onclick="irACliente(' + id + ')">Cómo llegar</button>' : '') +
+        '<button class="btn btn-logout" onclick="cerrarFichaCliente(); nuevaListaCliente(' + id + ')">Nueva lista</button></div>';
       h += fila('📞', 'Teléfono', c.telefono ? esc(c.telefono) : '') + fila('🙋', 'Persona de contacto', esc(c.contacto || '')) + fila('📲', 'Teléfono para pedidos', esc(c.telefono_pedidos || '')) +
         fila('✉️', 'Email', c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '') +
         fila('📍', 'Dirección', esc(dir)) +
@@ -3588,13 +3611,13 @@
         fila('🧾', 'Datos fiscales', esc([c.razon_social, c.cif].filter(Boolean).join(' · '))) +
         fila('📝', 'Notas', esc(c.notas || ''));
       var pend = pendienteDe(c.id);
-      if (pend) h += fila('🛒', 'Pedido pendiente', esc('Para ' + fechaLarga(String(pend.fecha_entrega).substring(0, 10)) + ' · ' + totalLineas(pend.lineas || []).toFixed(2) + ' €'));
+      if (pend) h += fila('🛒', 'Pedido pendiente', esc('Para ' + fechaLarga(String(pend.fecha_entrega).substring(0, 10)) + ' · ' + eur(totalLineas(pend.lineas || []))));
       var hab = habitualesDe(c.id);
       if (hab.length) {
         h += '<details style="border-top:1px solid var(--border,#e5e7eb); padding-top:9px; margin-top:2px;"><summary style="cursor:pointer; font-weight:700;">📋 Productos habituales (' + hab.length + ')</summary><div style="margin-top:8px;">';
         hab.forEach(function (x) {
           var pr = (x.precio !== null && x.precio !== undefined) ? Number(x.precio) : num(x.p.precio);
-          h += '<div style="display:flex; justify-content:space-between; gap:10px; padding:5px 0; font-size:14px;"><span>' + esc(x.p.nombre) + '</span><span style="font-weight:700;">' + pr.toFixed(2) + ' €</span></div>';
+          h += '<div style="display:flex; justify-content:space-between; gap:10px; padding:5px 0; font-size:14px;"><span>' + esc(x.p.nombre) + '</span><span style="font-weight:700; white-space:nowrap;">' + eur(pr) + '</span></div>';
         });
         h += '</div></details>';
       }
@@ -3652,10 +3675,7 @@
     }
     function fechaLocalDe(iso) { var d = new Date(iso); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
     function renderAvisoCopia() {
-      var u = ultimaCopia(), el = $('avisoCopia'); if (!el) return;
-      var d = u ? Math.round((new Date(hoyLocal()) - new Date(u)) / 86400000) : 999;
-      el.style.display = d >= 7 ? 'block' : 'none';
-      $('avisoCopiaTxt').textContent = u ? '💾 Hace ' + d + ' días que no haces copia de seguridad.' : '💾 Aún no has hecho ninguna copia de seguridad.';
+      var u = ultimaCopia();
       var s = $('copiaUltima'); if (s) s.textContent = u ? 'Última copia: ' + fechaLarga(u) + (_copiaNube === null ? ' (solo en este dispositivo)' : '') : 'Todavía no has hecho ninguna copia.';
     }
     async function copiaSeguridad() {
@@ -4153,7 +4173,7 @@
     }
     function cambiarModo(v) { try { localStorage.setItem('elancla_modo', v); } catch (e) {} aplicarModo(); }
 
-    function masCli(id) { var e = $('masCli' + id); if (e) e.style.display = e.style.display === 'none' ? 'flex' : 'none'; }
+
 
     function filtrarClientes(tipo, btn) {
       var btns = document.querySelectorAll('#barraCli .cat-filter-btn');
@@ -4181,9 +4201,9 @@
       var nRep = base.filter(function (c) { return tieneDia(c.dias_reparto, _diaVer); }).length;
       var bs = document.querySelectorAll('#barraCli .cat-filter-btn');
       if (bs.length >= 3) {
-        bs[3].textContent = '⏰ Sin pedir (' + base.filter(function (c) { var i = infoSinPedir(c); return i && i.dias >= _diasSinPedir; }).length + ')';
-        bs[1].textContent = '📞 Llamar' + (_diasOk ? ' (' + nLla + ')' : '');
-        bs[2].textContent = '🚚 Repartir' + (_diasOk ? ' (' + nRep + ')' : '');
+        bs[3].textContent = 'Sin pedir (' + base.filter(function (c) { var i = infoSinPedir(c); return i && i.dias >= _diasSinPedir; }).length + ')';
+        bs[1].textContent = 'Llamar' + (_diasOk ? ' (' + nLla + ')' : '');
+        bs[2].textContent = 'Repartir' + (_diasOk ? ' (' + nRep + ')' : '');
       }
       $('selDiaWrap').style.display = (_filtroCli === 'TODOS' || _filtroCli === 'SINPEDIR' || !_diasOk) ? 'none' : 'flex';
       $('sinPedirWrap').style.display = _filtroCli === 'SINPEDIR' ? 'flex' : 'none';
@@ -4216,55 +4236,30 @@
         cont.innerHTML = '<div style="color:var(--muted); text-align:center; padding:16px;">' + (_filtroCli !== 'TODOS' ? 'Ningún cliente tiene ese día asignado.' : (q ? 'Ningún cliente coincide.' : 'Aún no tienes clientes. Se guardan solos al generar una lista, o pulsa “Nuevo”.')) + '</div>';
         return;
       }
-      var cuenta = {};
-      for (var i = 0; i < _historico.length; i++) {
-        var cid = _historico[i].cliente_id;
-        if (cid !== undefined && cid !== null) cuenta[cid] = (cuenta[cid] || 0) + 1;
-      }
-      var html = '';
+      var esRep = (_filtroCli === 'REPARTIR'), html = '';
       for (var j = 0; j < lista.length; j++) {
-        var c = lista[j], id = Number(c.id), n = cuenta[c.id] || 0, hn = habitualesDe(c.id).length;
-        var tel = c.telefono ? '📞 ' + esc(c.telefono) + ' · ' : '';
+        var c = lista[j], id = Number(c.id), acc = esLl || sinP;
         var lugar = [c.direccion, c.poblacion].filter(function (x) { return x; }).join(', ');
-        var dir = lugar ? '<div class="product-notes">📍 ' + esc(lugar) + '</div>' : '';
-        var fisc = (c.cif || c.razon_social) ? '<div class="product-notes">🧾 ' + esc([c.razon_social, c.cif].filter(function (x) { return x; }).join(' · ')) + '</div>' : '';
-        var falta = (!c.telefono && !c.direccion && !c.cif) ? '<div class="product-notes" style="color:var(--danger); font-weight:600;">⚠ Ficha incompleta</div>' : '';
-        var dr = diasTxt(c.dias_reparto), dl = diasTxt(c.dias_llamada);
-        var pago = c.forma_pago ? '<div class="product-notes">💳 ' + esc(c.forma_pago) + '</div>' : '';
-        var dias = ((dr || dl) ? '<div class="product-notes">' + (dr ? '🚚 ' + esc(dr) : '') + (dr && dl ? ' · ' : '') + (dl ? '📞 llamar ' + esc(dl) : '') + '</div>' : '') + pago;
-        var pend = pendienteDe(c.id);
-        var pedTxt = pend ? '<div class="product-notes" style="color:var(--accent); font-weight:600;">🛒 Pedido para ' + esc(fechaLarga(String(pend.fecha_entrega).substring(0, 10))) + ' · ' + totalLineas(pend.lineas || []).toFixed(2) + ' €</div>' : '';
-        var isp = infoSinPedir(c);
-        var spTxt = (isp && isp.dias >= _diasSinPedir) ? '<div class="product-notes" style="color:#b45309; font-weight:700;">⏰ Hace ' + isp.dias + ' días sin pedir · último pedido ' + esc(fechaLarga(isp.ultima)) + '</div>' : '';
-        var acc = esLl || sinP;
-        var PAL = [['#dbeee8', '#2d6b5e'], ['#e8e4f5', '#5a4a9a'], ['#fbe9d9', '#b0571c'], ['#e3eefb', '#2f66a8'], ['#fbe3e8', '#b0334f'], ['#eef2d6', '#68751a']];
-        var hh = 0; String(c.nombre || '').split('').forEach(function (ch) { hh = (hh * 31 + ch.charCodeAt(0)) % 997; });
-        var av = PAL[hh % PAL.length], inicial = esc(String(c.nombre || '?').trim().charAt(0).toUpperCase());
-        var pills = ((isp && isp.dias >= _diasSinPedir) ? '<span class="pill pill-warn">⏰ Hace ' + isp.dias + ' días sin pedir' + (sinP ? ' · último ' + esc(fechaLarga(isp.ultima)) : '') + '</span>' : '') +
-          (pend ? '<span class="pill pill-ok">🛒 ' + esc(fechaLarga(String(pend.fecha_entrega).substring(0, 10))) + ' · ' + totalLineas(pend.lineas || []).toFixed(2) + ' €</span>' : '') +
-          ((!c.telefono && !c.direccion && !c.cif) ? '<span class="pill pill-bad">⚠ Ficha incompleta</span>' : '');
-        var hayTel = !!telWa(c.telefono);
-        var llamar = hayTel ? '<button class="btn btn-sm btn-accent" onclick="llamarCliente(' + id + ')">📞 Llamar</button>' : '';
-        var wa = hayTel ? '<button class="btn btn-wa btn-sm" onclick="abrirWhatsApp(' + id + (esLl ? ', true' : (sinP ? ', true, true' : '')) + ')">' + (acc ? '💬 Enviar mensaje' : '💬 WhatsApp') + '</button>' : '';
+        var pend = pendienteDe(c.id), isp = infoSinPedir(c), hayTel = !!telWa(c.telefono);
+        var hayDir = !!(c.direccion && String(c.direccion).trim());
+        var tarde = isp && isp.dias >= _diasSinPedir;
+        // Una sola línea de estado, por orden de importancia
+        var estado = pend ? '<span class="cl-ok">Pedido ' + esc(fechaCaja(String(pend.fecha_entrega).substring(0, 10))) + ' · ' + eur(totalLineas(pend.lineas || [])) + '</span>'
+          : tarde ? '<span class="cl-aviso">Hace ' + isp.dias + ' días sin pedir</span>'
+          : (!c.telefono && !c.direccion && !c.cif) ? '<span class="cl-falta">Ficha incompleta</span>'
+          : isp ? 'Último pedido ' + esc(fechaCaja(isp.ultima)) : (esRep ? '' : esc(c.poblacion || 'Sin pedidos todavía'));
         var hecha = esLl && _llamadas[id + '|' + fLl];
-        var chkLl = esLl ? '<button class="btn btn-sm ' + (hecha ? 'btn-success' : 'btn-logout') + '" style="margin-bottom:6px;" onclick="marcarLlamada(' + id + ')">' + (hecha ? '✅ Llamado' : '⬜ Marcar como llamado') + '</button>' : '';
-        var pin = (c.direccion && String(c.direccion).trim()) ? '<button class="btn btn-sm btn-accent" title="Cómo llegar" onclick="irACliente(' + id + ')">📍</button>' : '';
-        var comoLlegar = (c.direccion && String(c.direccion).trim()) ? '<button class="btn btn-sm btn-accent" onclick="irACliente(' + id + ')">📍 Cómo llegar</button>' : '';
-        var tel2 = (c.telefono ? '<div class="product-notes">📞 ' + esc(c.telefono) + '</div>' : '') + (lugar ? '<div class="product-notes">📍 ' + esc(lugar) + '</div>' : '');
-        html += '<div class="product-item compact cli-row" style="margin-bottom:8px;' + (hecha ? ' background:#eef5f0;' : '') + '">' +
-          '<div class="cli-head"><div class="cli-av" style="background:' + av[0] + '; color:' + av[1] + ';">' + inicial + '</div><div style="min-width:0; flex:1;">' + chkLl + '<div class="product-name cli-nombre">' + esc(c.nombre) + '</div>' + tel2 + (pills ? '<div class="pills">' + pills + '</div>' : '') + '</div></div>' +
-          '<div class="cli-acciones">' +
-            (acc ? (hayTel ? llamar + wa : '') + comoLlegar + '<button class="btn btn-main btn-sm" onclick="abrirPedido(' + id + ')">🛒 Pedido</button>' :
-              '<button class="btn btn-sm btn-logout" onclick="abrirFichaCliente(' + id + ')">👁 Ver cliente</button>' +
-              '<button class="btn btn-main btn-sm" onclick="abrirPedido(' + id + ')">🛒 Pedido</button>' + pin) +
-            '<button class="btn btn-sm btn-logout" onclick="masCli(' + id + ')">⋯ Más</button>' +
-          '</div>' +
-          '<div class="cli-acciones" id="masCli' + id + '" style="display:none;">' +
-            (!acc && hayTel ? llamar + wa : '') +
-            (acc ? '<button class="btn btn-sm btn-logout" onclick="abrirFichaCliente(' + id + ')">👁 Ver cliente</button>' : '') +
-            '<button class="btn btn-sm btn-logout" onclick="nuevaListaCliente(' + id + ')">Nueva lista</button>' +
-            '<button class="btn btn-sm btn-logout" onclick="abrirModalCliente(' + id + ')">✏️ Editar cliente</button>' +
-          '</div></div>';
+        var bPed = '<button class="btn btn-sm btn-main" onclick="abrirPedido(' + id + ')">Pedido</button>';
+        html += '<div class="cl-fila' + (hecha ? ' cl-hecha' : '') + '">' +
+          (esLl ? '<button class="cl-check" role="checkbox" aria-checked="' + !!hecha + '" aria-label="' + esc(c.nombre) + ': llamado" onclick="marcarLlamada(' + id + ')">' + (hecha ? '✓' : '') + '</button>' : '') +
+          '<button class="cl-datos" onclick="abrirFichaCliente(' + id + ')"><b>' + esc(c.nombre) + '</b>' + (estado ? '<small>' + estado + '</small>' : '') +
+            (esRep && lugar ? '<small>' + esc(lugar) + '</small>' : '') + '</button>' +
+          (acc ? '' : (esRep
+            ? (hayDir ? '<button class="cl-ico" aria-label="Cómo llegar a ' + esc(c.nombre) + '" onclick="irACliente(' + id + ')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-11.500a7 7 0 0114 0C19 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></button>' : '')
+            : (hayTel ? '<button class="cl-ico" aria-label="Llamar a ' + esc(c.nombre) + '" onclick="llamarCliente(' + id + ')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a12 12 0 006 6L16 13l5 2v3a3 3 0 01-3 3A15 15 0 013 6a3 3 0 013-3z"/></svg></button>' : '')) + bPed) +
+          (acc ? '<div class="cl-acc">' + (hayTel ? '<button class="btn btn-sm btn-logout" onclick="llamarCliente(' + id + ')">Llamar</button>' +
+            '<button class="btn btn-sm btn-logout" onclick="abrirWhatsApp(' + id + (esLl ? ', true' : ', true, true') + ')">Mensaje</button>' : '') + bPed + '</div>' : '') +
+          '</div>';
       }
       cont.innerHTML = html;
     }
@@ -4351,7 +4346,7 @@
     }
     function actualizarBtnPedidos() {
       var n = pedidosPendientes().length, b = $('btnReparto');
-      if (b) b.textContent = '🧾 Pedidos y hoja de reparto' + (n ? ' (' + n + ' pendientes)' : '');
+      if (b) b.innerHTML = '<span>Pedidos y hoja de reparto</span><b>' + (n ? n + ' pendiente' + (n === 1 ? '' : 's') : '') + ' ›</b>';
     }
     function avisoPedidosFalta() {
       if (!_avisoPed) { _avisoPed = true; }
@@ -5268,7 +5263,7 @@
       btn.disabled = true;
       try {
         chk(await _sb.from('caja_registros').insert([{ fecha: fecha, efectivo: efectivo, bizum: bizum, transferencia: transferencia, total: totalDia, nota: nota }]));
-        $('cajaEfectivo').value = '0.00'; $('cajaBizum').value = '0.00'; $('cajaTransferencia').value = '0.00'; $('cajaNota').value = '';
+        limpiarCobro(); abrirCobro(false);
         $('selectMesCaja').value = fecha.substring(0, 7);
         await cargarCaja();
         toast('¡Cobro guardado!');
@@ -5277,29 +5272,20 @@
     }
 
     var _cajaAbiertos = {};   // días desplegados: se recuerdan al recargar la lista
-    function notaCaja(r) {
-      var nota = r.nota || r.notas;
-      return nota ? '<div style="font-size:11px; color:var(--muted);">💬 ' + esc(nota) + '</div>' : '';
+    function limpiarCobro() { ['cajaEfectivo', 'cajaBizum', 'cajaTransferencia', 'cajaNota'].forEach(function (x) { $(x).value = ''; }); }
+    function abrirCobro(si) {
+      if (si) $('cajaFecha').value = hoyLocal();
+      $('formCobro').hidden = !si; $('btnNuevoCobro').hidden = si;
+      if (si) $('cajaEfectivo').focus();
     }
-    function botonBorrarCaja(r) {
-      return '<button class="btn btn-danger btn-sm" style="padding:2px 6px; font-size:11px;" onclick="borrarRegistroCaja(' + Number(r.id) + ')">🗑️</button>';
+    function fechaCaja(iso) { return DIAS_CORTO[codDeFecha(iso)] + ' ' + parseInt(iso.slice(8), 10) + ' ' + _nombresMeses[+iso.slice(5, 7) - 1].slice(0, 3).toLowerCase(); }
+    function formasCaja(r) {
+      return [['Efectivo', r.efectivo], ['Bizum', r.bizum], ['Transferencia', r.transferencia]].filter(function (x) { return num(x[1]) > 0; })
+        .map(function (x) { return '<span>' + x[0] + ' ' + eur(x[1]) + '</span>'; }).join('');
     }
-    // Una fila de la tabla: sirve para el total del día y para cada cobro suelto
-    function filaCaja(tr, titulo, r, pct, accion) {
-      var tot = num(r.total), com = tot * pct / 100, tags = '';
-      if (num(r.efectivo) > 0) tags += '<span class="pay-tag">💵 ' + num(r.efectivo).toFixed(2) + '€</span> ';
-      if (num(r.bizum) > 0) tags += '<span class="pay-tag">📱 ' + num(r.bizum).toFixed(2) + '€</span> ';
-      if (num(r.transferencia) > 0) tags += '<span class="pay-tag">🏦 ' + num(r.transferencia).toFixed(2) + '€</span>';
-      return tr + '<td>' + titulo + '</td><td>' + tags + '</td>' +
-        '<td style="text-align:right; font-weight:700; color:var(--primary); font-family:\'Oswald\',sans-serif; font-size:15px;">' + tot.toFixed(2) + ' €</td>' +
-        '<td style="text-align:right; font-weight:700; color:var(--success); font-family:\'Oswald\',sans-serif; font-size:15px;">+' + com.toFixed(2) + ' €</td>' +
-        '<td style="text-align:center;">' + accion + '</td></tr>';
-    }
-    function alternarDiaCaja(fecha) {
-      var abierto = _cajaAbiertos[fecha] = !_cajaAbiertos[fecha];
-      document.querySelectorAll('#listaCajaCard tr[data-dia="' + fecha + '"]').forEach(function (f) { f.hidden = !abierto; });
-      var b = document.querySelector('#listaCajaCard [data-boton-dia="' + fecha + '"]');
-      if (b) { b.setAttribute('aria-expanded', String(abierto)); b.querySelector('span').textContent = abierto ? '▾' : '▸'; }
+    function alternarDiaCaja(btn) {
+      var f = btn.getAttribute('data-dia'), abierto = _cajaAbiertos[f] = !_cajaAbiertos[f];
+      btn.setAttribute('aria-expanded', String(abierto)); btn.nextElementSibling.hidden = !abierto;
     }
 
     async function cargarCaja() {
@@ -5317,7 +5303,7 @@
         if (!data || data.length === 0) {
           container.innerHTML = '<div style="color:var(--muted); text-align:center; padding:20px;">No hay cobros para este mes.</div>';
         } else {
-          var html = '<div class="caja-table-container"><table class="caja-table"><thead><tr><th>Fecha / Nota</th><th>Cobros</th><th style="text-align:right;">Total</th><th style="text-align:right;">' + esc(pct) + '% Com.</th><th style="text-align:center; width:40px;"></th></tr></thead><tbody>';
+          var html = '';
           // Un grupo por día (los datos ya llegan ordenados por fecha)
           var dias = [];
           data.forEach(function (r) {
@@ -5328,21 +5314,23 @@
           });
           dias.forEach(function (d) {
             acumulado += d.total;
-            var fechaTxt = '<strong style="color:var(--primary);">' + fmtFechaISO(d.fecha) + '</strong>';
-            if (d.regs.length === 1) { html += filaCaja('<tr>', fechaTxt + notaCaja(d.regs[0]), d.regs[0], pct, botonBorrarCaja(d.regs[0])); return; }
-            var abierto = !!_cajaAbiertos[d.fecha];
-            html += filaCaja('<tr class="caja-dia" onclick="alternarDiaCaja(\'' + esc(d.fecha) + '\')">',
-              fechaTxt + '<br><button type="button" class="caja-desplegar" data-boton-dia="' + esc(d.fecha) + '" aria-expanded="' + abierto + '"><span>' + (abierto ? '▾' : '▸') + '</span> ' + d.regs.length + ' cobros</button>', d, pct, '');
+            var abierto = !!_cajaAbiertos[d.fecha], notas = d.regs.map(function (r) { return r.nota || r.notas; }).filter(Boolean);
+            html += '<button type="button" class="cj-dia" data-dia="' + esc(d.fecha) + '" aria-expanded="' + abierto + '" onclick="alternarDiaCaja(this)">' +
+              '<span class="cj-iz"><b>' + esc(fechaCaja(d.fecha)) + (d.regs.length > 1 ? ' <small>· ' + d.regs.length + ' cobros</small>' : '') + '</b><small class="cj-formas">' + formasCaja(d) + '</small>' +
+              (d.regs.length === 1 && notas.length ? '<small>' + esc(notas[0]) + '</small>' : '') + '</span>' +
+              '<span class="cj-de"><b>' + eur(d.total) + '</b><small>+' + eur(d.total * pct / 100) + '</small></span></button>' +
+              '<div class="cj-det"' + (abierto ? '' : ' hidden') + '>';
             d.regs.sort(function (x, y) { return Number(x.id) - Number(y.id); }).forEach(function (r, i) {
-              html += filaCaja('<tr class="caja-det" data-dia="' + esc(d.fecha) + '"' + (abierto ? '' : ' hidden') + '>',
-                '<span style="font-size:12px; font-weight:700; color:var(--muted);">Cobro ' + (i + 1) + '</span>' + notaCaja(r), r, pct, botonBorrarCaja(r));
+              var nota = r.nota || r.notas;
+              html += '<div class="cj-reg"><span class="cj-iz"><b>' + (d.regs.length > 1 ? 'Cobro ' + (i + 1) + ' · ' : '') + eur(r.total) + '</b><small class="cj-formas">' + formasCaja(r) + '</small>' + (nota ? '<small>' + esc(nota) + '</small>' : '') + '</span>' +
+                '<button class="btn btn-sm btn-danger" onclick="borrarRegistroCaja(' + Number(r.id) + ')">Borrar</button></div>';
             });
+            html += '</div>';
           });
-          html += '</tbody></table></div>';
           container.innerHTML = html;
         }
-        $('statTotalCobrado').textContent = acumulado.toFixed(2) + ' €';
-        $('statTotalComision').textContent = (acumulado * pct / 100).toFixed(2) + ' €';
+        $('statTotalCobrado').textContent = eur(acumulado);
+        $('statTotalComision').textContent = eur(acumulado * pct / 100);
       } catch (e) {
         container.innerHTML = '<div style="color:var(--danger); text-align:center; padding:16px;">No se pudieron cargar los cobros.</div>';
         toast('Error al cargar la caja: ' + errMsg(e), 'err');
@@ -5350,11 +5338,11 @@
     }
 
     async function borrarRegistroCaja(id) {
-      if (!confirm('¿Eliminar registro?')) return;
+      if (!confirm('¿Borrar este cobro? No se puede deshacer.')) return;
       try {
         chk(await _sb.from('caja_registros').delete().eq('id', id));
         await cargarCaja();
-        toast('Registro eliminado.');
+        toast('Cobro borrado.');
       } catch (e) { toast('No se pudo eliminar: ' + errMsg(e), 'err'); }
     }
   </script>
