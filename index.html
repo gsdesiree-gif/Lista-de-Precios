@@ -985,12 +985,10 @@
     .cj-tit { margin: 20px 0 6px; font-size: 15px; font-weight: 700; }
     .cj-dia { width: 100%; min-height: 60px; display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border: 0; border-top: 1px solid var(--border); background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
     .cj-iz { min-width: 0; } .cj-iz b, .cj-de b { display: block; font-size: 16px; } .cj-dia small, .cj-reg small { font-size: 13px; font-weight: 400; color: var(--muted); }
-    .cj-formas { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 2px; }
-    .cj-formas span { white-space: nowrap; }
     .cj-de { flex-shrink: 0; text-align: right; } .cj-dia .cj-de small { color: var(--success); font-weight: 600; }
     .cj-det { padding: 0 0 8px 14px; margin-left: 2px; border-left: 2px solid var(--border); }
     .cj-reg { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; } .cj-reg b { font-size: 14px; } .cj-reg .btn { min-height: 44px; }
-    @media (min-width: 900px) { #listaClientesCard { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .cj-campos { grid-template-columns: repeat(4, minmax(0, 1fr)); } #btnNuevoCobro { width: auto; padding-inline: 28px; } }
+    @media (min-width: 900px) { #listaClientesCard { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } .cj-campos { max-width: 560px; } #btnNuevoCobro { width: auto; padding-inline: 28px; } }
   </style>
 </head>
 <body>
@@ -1226,7 +1224,7 @@
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 91</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 92</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1289,9 +1287,7 @@
         <div id="formCobro" hidden>
           <div class="cj-campos">
             <div class="field"><label for="cajaFecha">Fecha</label><input type="date" id="cajaFecha"></div>
-            <div class="field"><label for="cajaEfectivo">Efectivo (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaEfectivo" placeholder="0"></div>
-            <div class="field"><label for="cajaBizum">Bizum (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaBizum" placeholder="0"></div>
-            <div class="field"><label for="cajaTransferencia">Transferencia (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaTransferencia" placeholder="0"></div>
+            <div class="field"><label for="cajaImporte">Importe (€)</label><input type="number" step="0.01" inputmode="decimal" id="cajaImporte" placeholder="0"></div>
           </div>
           <div class="field"><label for="cajaNota">Nota (opcional)</label><input type="text" id="cajaNota" placeholder="Ej: Cobro clientes zona norte"></div>
           <div class="cj-bot"><button class="btn btn-logout" onclick="abrirCobro(false)">Cancelar</button><button id="btnGuardarCaja" onclick="guardarRegistroCaja()" class="btn btn-accent">Guardar cobro</button></div>
@@ -5251,18 +5247,14 @@
     /* ---------- caja ---------- */
     async function guardarRegistroCaja() {
       var fecha = $('cajaFecha').value;
-      var efectivo = num($('cajaEfectivo').value);
-      var bizum = num($('cajaBizum').value);
-      var transferencia = num($('cajaTransferencia').value);
+      var importe = num($('cajaImporte').value);
       var nota = $('cajaNota').value.trim();
       if (!fecha) { toast('Selecciona una fecha.', 'err'); return; }
-      if (efectivo < 0 || bizum < 0 || transferencia < 0) { toast('Las cantidades no pueden ser negativas.', 'err'); return; }
-      var totalDia = efectivo + bizum + transferencia;
-      if (totalDia <= 0) { toast('Introduce una cantidad válida.', 'err'); return; }
+      if (importe <= 0) { toast('Escribe un importe válido.', 'err'); return; }
       var btn = $('btnGuardarCaja');
       btn.disabled = true;
       try {
-        chk(await _sb.from('caja_registros').insert([{ fecha: fecha, efectivo: efectivo, bizum: bizum, transferencia: transferencia, total: totalDia, nota: nota }]));
+        chk(await _sb.from('caja_registros').insert([{ fecha: fecha, efectivo: 0, bizum: 0, transferencia: 0, total: importe, nota: nota }]));
         limpiarCobro(); abrirCobro(false);
         $('selectMesCaja').value = fecha.substring(0, 7);
         await cargarCaja();
@@ -5272,17 +5264,13 @@
     }
 
     var _cajaAbiertos = {};   // días desplegados: se recuerdan al recargar la lista
-    function limpiarCobro() { ['cajaEfectivo', 'cajaBizum', 'cajaTransferencia', 'cajaNota'].forEach(function (x) { $(x).value = ''; }); }
+    function limpiarCobro() { ['cajaImporte', 'cajaNota'].forEach(function (x) { $(x).value = ''; }); }
     function abrirCobro(si) {
       if (si) $('cajaFecha').value = hoyLocal();
       $('formCobro').hidden = !si; $('btnNuevoCobro').hidden = si;
-      if (si) $('cajaEfectivo').focus();
+      if (si) $('cajaImporte').focus();
     }
     function fechaCaja(iso) { return DIAS_CORTO[codDeFecha(iso)] + ' ' + parseInt(iso.slice(8), 10) + ' ' + _nombresMeses[+iso.slice(5, 7) - 1].slice(0, 3).toLowerCase(); }
-    function formasCaja(r) {
-      return [['Efectivo', r.efectivo], ['Bizum', r.bizum], ['Transferencia', r.transferencia]].filter(function (x) { return num(x[1]) > 0; })
-        .map(function (x) { return '<span>' + x[0] + ' ' + eur(x[1]) + '</span>'; }).join('');
-    }
     function alternarDiaCaja(btn) {
       var f = btn.getAttribute('data-dia'), abierto = _cajaAbiertos[f] = !_cajaAbiertos[f];
       btn.setAttribute('aria-expanded', String(abierto)); btn.nextElementSibling.hidden = !abierto;
@@ -5308,21 +5296,21 @@
           var dias = [];
           data.forEach(function (r) {
             var f = String(r.fecha).substring(0, 10), d = dias[dias.length - 1];
-            if (!d || d.fecha !== f) { d = { fecha: f, regs: [], efectivo: 0, bizum: 0, transferencia: 0, total: 0 }; dias.push(d); }
+            if (!d || d.fecha !== f) { d = { fecha: f, regs: [], total: 0 }; dias.push(d); }
             d.regs.push(r);
-            d.efectivo += num(r.efectivo); d.bizum += num(r.bizum); d.transferencia += num(r.transferencia); d.total += num(r.total);
+            d.total += num(r.total);
           });
           dias.forEach(function (d) {
             acumulado += d.total;
             var abierto = !!_cajaAbiertos[d.fecha], notas = d.regs.map(function (r) { return r.nota || r.notas; }).filter(Boolean);
             html += '<button type="button" class="cj-dia" data-dia="' + esc(d.fecha) + '" aria-expanded="' + abierto + '" onclick="alternarDiaCaja(this)">' +
-              '<span class="cj-iz"><b>' + esc(fechaCaja(d.fecha)) + (d.regs.length > 1 ? ' <small>· ' + d.regs.length + ' cobros</small>' : '') + '</b><small class="cj-formas">' + formasCaja(d) + '</small>' +
+              '<span class="cj-iz"><b>' + esc(fechaCaja(d.fecha)) + (d.regs.length > 1 ? ' <small>· ' + d.regs.length + ' cobros</small>' : '') + '</b>' +
               (d.regs.length === 1 && notas.length ? '<small>' + esc(notas[0]) + '</small>' : '') + '</span>' +
               '<span class="cj-de"><b>' + eur(d.total) + '</b><small>+' + eur(d.total * pct / 100) + '</small></span></button>' +
               '<div class="cj-det"' + (abierto ? '' : ' hidden') + '>';
             d.regs.sort(function (x, y) { return Number(x.id) - Number(y.id); }).forEach(function (r, i) {
               var nota = r.nota || r.notas;
-              html += '<div class="cj-reg"><span class="cj-iz"><b>' + (d.regs.length > 1 ? 'Cobro ' + (i + 1) + ' · ' : '') + eur(r.total) + '</b><small class="cj-formas">' + formasCaja(r) + '</small>' + (nota ? '<small>' + esc(nota) + '</small>' : '') + '</span>' +
+              html += '<div class="cj-reg"><span class="cj-iz"><b>' + (d.regs.length > 1 ? 'Cobro ' + (i + 1) + ' · ' : '') + eur(r.total) + '</b>' + (nota ? '<small>' + esc(nota) + '</small>' : '') + '</span>' +
                 '<button class="btn btn-sm btn-danger" onclick="borrarRegistroCaja(' + Number(r.id) + ')">Borrar</button></div>';
             });
             html += '</div>';
