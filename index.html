@@ -1056,6 +1056,31 @@
     }
     @media print { #contenedorPaginasA4 { zoom: 1 !important; } }
     .cp-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--border); font-size: 14px; } .cp-fila .btn { min-height: 44px; }
+
+    /* ===== v97: el cliente pide desde su lista ===== */
+    .ls-pedir { border: 1.5px solid var(--accent); background: none; color: var(--accent) !important; }
+    .rc-fila { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 14px 16px; border: 2px solid var(--accent); border-radius: 18px; background: var(--card); } .rc-fila b { display: block; font-size: 16px; } .rc-fila small { font-size: 13px; color: var(--muted); } .rc-fila .btn { min-height: 44px; }
+    .rc-man { border: 1px solid var(--border); } .rc-fila .btn { flex-shrink: 0; }
+    .rc-fila small { display: block; } .rc-fila strong { color: var(--accent); }
+    .pp-falta label { color: var(--danger); } .pp-falta label::after { content: ' Falta elegirlo'; } .pp-falta select { border-color: var(--danger); } .pp-ok .pp-para { margin-top: 8px; color: var(--text); font-size: 17px; }
+    .pp-ok { padding: 32px 0 20px; text-align: center; } .pp-ok div { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--success); color: #fff; font-size: 34px; line-height: 64px; } .pp-ok h1 { margin: 0 0 6px; font: 700 28px/1.1 'Fraunces', Georgia, serif; } .pp-ok p { margin: 0; color: var(--muted); }
+    .pp-res { list-style: none; margin: 0 0 20px; padding: 0; } .pp-res li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--border); } .pp-res b { white-space: nowrap; }
+    .pp-wa { display: block; margin-bottom: 8px; text-align: center; text-decoration: none; box-sizing: border-box; } #ppFallo a { color: var(--accent); font-weight: 600; }
+    #pedPublico { position: fixed; inset: 0; z-index: 2000; overflow-y: auto; background: var(--bg); color: var(--text); -webkit-overflow-scrolling: touch; }
+    .pp-wrap { width: 100%; max-width: 680px; margin: 0 auto; padding: 16px 16px 0; box-sizing: border-box; }
+    #pedPublico > .pp-wrap:first-child { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: 24px; }
+    .pp-cab { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; } .pp-cab img { max-width: 84px; max-height: 60px; object-fit: contain; }
+    .pp-cab h1 { margin: 0; font: 700 26px/1.1 'Fraunces', Georgia, serif; color: var(--primary); } .pp-cab p { margin: 4px 0 0; font-size: 14px; color: var(--muted); } .pp-cab b { color: var(--text); }
+    #ppBuscar { background: var(--card); }
+    #ppLista h2 { margin: 24px 0 8px; font-size: 17px; color: var(--accent); }
+    .pp-nom { display: flex; align-items: center; gap: 12px; } .pp-nom > div { flex: 1; min-width: 0; } .pp-nom small { display: block; } .pp-nom img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+    .pp-msg, .pp-tel { padding: 20px 0; text-align: center; color: var(--muted); } .pp-tel { padding: 4px 0; font-size: 14px; } .pp-tel a { color: var(--accent); font-weight: 600; }
+    #pedPublico .pd-si { box-shadow: -8px 0 0 var(--bg), -11px 0 0 var(--accent); }
+    .pp-pie { position: sticky; bottom: 0; z-index: 5; background: var(--card); border-top: 1px solid var(--border); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+    .pp-pie .pp-wrap { display: flex; align-items: center; gap: 12px; padding-top: 12px; } #ppTotal { flex: 1; min-width: 0; } #ppTotal b { display: block; font-size: 17px; } #ppTotal small { font-size: 13px; color: var(--muted); }
+    .pp-pie .btn { width: auto; min-height: 48px; padding-inline: 22px; } .pp-pie .btn:disabled { opacity: .45; }
+    #ppVolver { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; padding: 6px 6px 6px 16px; border-radius: 14px; background: #1d2b27; color: #fff; font-size: 14px; }
+    #ppVolver button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: #1d2b27; font: 600 14px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -1179,6 +1204,8 @@
     <!-- HOY -->
     <div id="tabHoy" class="tab-content active">
       <div class="hoy-cab"><div class="hoy-saludo" id="hoySaludo"></div><div class="hoy-fecha" id="hoyFecha"></div></div>
+      <div id="hoyRecibidos"></div>
+      <div id="hoyAvisos"></div>
       <div id="hoyTarjetas" class="hoy-grid"></div>
       <button class="hoy-cat" onclick="switchTab('tabClienteView')"><span><b>Catálogo de clientes</b><small>Míralo o envíalo por WhatsApp</small></span><i aria-hidden="true">›</i></button>
     </div>
@@ -1272,7 +1299,7 @@
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 96</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 97</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1381,6 +1408,14 @@
       </div>
 
       <div class="card">
+        <div class="card-header">Avisos en el móvil</div>
+        <p class="cfg-txt">Te avisa cuando entra un pedido desde un enlace y, el día antes a las 17:00, de lo que tienes que entregar.</p>
+        <p class="cfg-txt" id="avTxt" style="font-weight:600;"></p>
+        <button id="avActivar" data-avisos="1" class="btn btn-accent" onclick="activarAvisos()" hidden>Activar avisos</button>
+        <div id="avActivos" class="fi-acc" hidden><button class="btn btn-logout" onclick="probarAvisos()">Enviar prueba</button><button class="btn btn-logout" onclick="quitarAvisos()">Quitar avisos</button></div>
+      </div>
+
+      <div class="card">
         <div class="card-header">Copia de seguridad</div>
         <p class="cfg-txt">La app guarda sola una copia cada semana en tu nube, en una carpeta privada: clientes, productos, listas, pedidos y caja. De las fotos guarda solo los enlaces.</p>
         <div id="copiaNube" class="cfg-txt" style="font-weight:600;"></div>
@@ -1459,6 +1494,23 @@
   <!-- MODAL CLIENTE -->
   <div id="navPublica" style="display:none;"></div>
 
+  <!-- PÁGINA DONDE EL CLIENTE PIDE DESDE SU LISTA -->
+  <div id="pedPublico" class="no-print" style="display:none;"></div>
+
+  <!-- ENLACE PARA PEDIR -->
+  <div id="modalEnlace" class="modal-overlay no-print" onclick="if(event.target===this)cerrarEnlace()">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:8px;">Enlace para pedir</div>
+      <p class="cfg-txt" id="enlTxt"></p>
+      <div id="enlBotones">
+        <button class="btn btn-accent" onclick="enlEnviar()">Enviar por WhatsApp</button>
+        <div class="fi-acc"><button class="btn btn-logout" onclick="enlCopiar()">Copiar enlace</button><button class="btn btn-logout" onclick="enlVer()">Ver como cliente</button></div>
+        <p class="cfg-txt">Quien tenga el enlace puede ver los precios de este cliente. Si se lo pasa a alguien que no debe, anúlalo: el siguiente que hagas será distinto.</p>
+        <button class="btn-borrar-txt" onclick="enlAnular()">Anular este enlace</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modalNavidad" class="modal-overlay no-print">
     <div class="modal-card">
       <div class="card-header" style="margin-bottom: 6px;">Catálogo de Navidad</div>
@@ -1518,7 +1570,7 @@
       <div class="card-header" id="repTitulo" style="margin-bottom: 10px;">Reparto</div>
       <div class="field"><label for="repFecha">Día</label><input type="date" id="repFecha" onchange="pintarReparto()"></div>
       <div id="repContenido"></div>
-      <button id="btnPdfReparto" onclick="pdfReparto()" class="btn btn-accent" style="margin-top:10px;">Imprimir hoja de reparto</button>
+      <button id="btnPdfReparto" onclick="pdfReparto()" class="btn btn-accent" style="margin-top:10px;">Descargar o imprimir la hoja</button>
       <button onclick="cerrarReparto()" class="btn btn-logout" style="margin-top:10px;">Cerrar</button>
     </div>
   </div>
@@ -1684,7 +1736,8 @@
       <button id="btnEditarLista" onclick="editarListaActual()" class="btn btn-sm btn-logout">Modificar</button>
       <button onclick="window.print()" class="btn btn-sm btn-logout">Imprimir</button>
       <button id="btnDescargarPDF" onclick="descargarPDF()" class="btn btn-sm btn-logout">Descargar PDF</button>
-      <button id="btnCompartirPDF" onclick="compartirPDF()" class="btn btn-sm btn-accent">Compartir</button>
+      <button id="btnEnlacePedir" onclick="abrirEnlace(_listaDocCli)" class="btn btn-sm btn-logout">Enlace para pedir</button>
+      <button id="btnCompartirPDF" onclick="compartirPDF()" class="btn btn-sm btn-accent">Compartir PDF</button>
     </div>
     <div id="pdfInfo" class="no-print" style="display:none; font-size:12px; color:#64748b; padding:4px 12px; font-family:monospace;"></div>
     <div class="page-a4-wrapper" id="contenedorPaginasA4"></div>
@@ -1803,6 +1856,8 @@
       });
 
       var modo = new URLSearchParams(window.location.search).get('modo');
+      var tokPedir = new URLSearchParams(window.location.search).get('pedir');
+      if (tokPedir) { iniciarPedidoPublico(tokPedir); return; }
       if (modo === 'cliente') { iniciarPublico(); return; }
       if (modo === 'navidad') { iniciarNavidadPublica(); return; }
 
@@ -1862,7 +1917,7 @@
 
     async function cerrarSesion() {
       try { await _sb.auth.signOut(); } catch (e) {}
-      _productosCache = []; _catalogo = []; _sel = {}; _precios = {}; _historico = []; _clientes = []; _clientesOk = false; _clienteSel = null; _preciosCli = {}; _autoIds = {}; _autoSelIds = {}; _hab = []; _pedidos = []; _pedidosOk = false;
+      _productosCache = []; _catalogo = []; _sel = {}; _precios = {}; _historico = []; _clientes = []; _clientesOk = false; _clienteSel = null; _preciosCli = {}; _autoIds = {}; _autoSelIds = {}; _hab = []; _pedidos = []; _pedidosOk = false; _recib = [];
       setMode('login');
     }
 
@@ -1873,6 +1928,8 @@
       await cargarConfiguracion();   // primero: la caja necesita tu % de comisión
       await Promise.all([cargarProductos(), cargarHistorico(), cargarCaja(), cargarClientes(), cargarProspectos()]);
       copiaSemanal();
+      abrirDesdeAviso(window.location.search);
+      comprobarAvisos();
     }
 
     // Modo cliente: solo lee las vistas públicas (sin precios)
@@ -2644,7 +2701,7 @@
       try { pags = await navRasterSvgs(pags); } catch (e) {}
       $('modalNavidad').style.display = 'none';
       _navDatos = { elegidos: elegidos, titulo: titulo, precios: precios, pie: pie, tel: tel, clara: clara, empresa: empresa };
-      _listaDocId = 0; if ($('btnEditarLista')) $('btnEditarLista').style.display = 'none';
+      _listaDocId = 0; if ($('btnEditarLista')) $('btnEnlacePedir').style.display = 'none'; $('btnEditarLista').style.display = 'none';
       _clienteActual = ''; _pdfNombre = 'Catalogo_' + titulo.replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ]+/g, '_') + (precios ? '_con_precios' : '') + '.pdf';
       $('contenedorPaginasA4').style.zoom = '';
       $('contenedorPaginasA4').innerHTML = pags.join('');
@@ -3525,6 +3582,7 @@
       }
       await cargarHabituales();
       await cargarPedidos();
+      await cargarRecibidos();
       await cargarLlamadas();
       await cargarUltimaCopia();
       poblarClientes();
@@ -3638,7 +3696,8 @@
       h += '<div class="fi-acc"><button class="btn btn-accent" onclick="cerrarFichaCliente(); abrirPedido(' + id + ')">Hacer pedido</button>' +
         (hayTel ? '<button class="btn btn-logout" onclick="llamarCliente(' + id + ')">Llamar</button><button class="btn btn-logout" onclick="abrirWhatsApp(' + id + ')">WhatsApp</button>' : '') +
         (dir ? '<button class="btn btn-logout" onclick="irACliente(' + id + ')">Cómo llegar</button>' : '') +
-        '<button class="btn btn-logout" onclick="cerrarFichaCliente(); nuevaListaCliente(' + id + ')">Nueva lista</button></div>';
+        '<button class="btn btn-logout" onclick="cerrarFichaCliente(); nuevaListaCliente(' + id + ')">Nueva lista</button>' +
+        (_historico.some(function (l) { return Number(l.cliente_id) === id; }) ? '<button class="btn btn-logout" onclick="cerrarFichaCliente(); abrirEnlace(' + id + ')">Enlace para pedir</button>' : '') + '</div>';
       h += fila('📞', 'Teléfono', c.telefono ? esc(c.telefono) : '') + fila('🙋', 'Persona de contacto', esc(c.contacto || '')) + fila('📲', 'Teléfono para pedidos', esc(c.telefono_pedidos || '')) +
         fila('✉️', 'Email', c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '') +
         fila('📍', 'Dirección', esc(dir)) +
@@ -3691,7 +3750,7 @@
     }
 
     /* ---------- copia de seguridad ---------- */
-    var TABLAS_COPIA = ['productos', 'clientes', 'precios_cliente', 'listas_generadas', 'pedidos', 'caja_registros', 'catalogos_navidad', 'llamadas_hechas', 'prospectos', 'configuracion'];
+    var TABLAS_COPIA = ['productos', 'clientes', 'precios_cliente', 'listas_generadas', 'pedidos', 'caja_registros', 'catalogos_navidad', 'llamadas_hechas', 'prospectos', 'configuracion', 'pedidos_recibidos'];
     var _copiaNube = null;   // fecha (AAAA-MM-DD) de la última copia, guardada en la nube; null = tabla no preparada
     function copiaLocal() { try { return localStorage.getItem('elancla_ultima_copia') || ''; } catch (e) { return ''; } }
     function ultimaCopia() {
@@ -3894,7 +3953,7 @@
       return 'https://www.google.com/search?q=' + encodeURIComponent(nombre + ' ' + (pob || prZona()) + ' teléfono contacto');
     }
     function ponerBotonesCerrar() {
-      var m = { modalEditarProducto: cerrarModalEditar, modalNavidad: cerrarCatalogoNavidad, modalPedido: cerrarPedido, modalReparto: cerrarReparto, modalCliente: cerrarModalCliente, modalProsp: cerrarProspecto, modalImportPr: cerrarImportPr, modalFicha: cerrarFichaCliente };
+      var m = { modalEditarProducto: cerrarModalEditar, modalNavidad: cerrarCatalogoNavidad, modalPedido: cerrarPedido, modalReparto: cerrarReparto, modalCliente: cerrarModalCliente, modalProsp: cerrarProspecto, modalImportPr: cerrarImportPr, modalFicha: cerrarFichaCliente, modalEnlace: cerrarEnlace };
       Object.keys(m).forEach(function (id) {
         var ov = $(id); if (!ov) return; var card = ov.querySelector('.modal-card'); if (!card || card.querySelector('.btn-x-cerrar')) return;
         var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-x-cerrar'; b.setAttribute('aria-label', 'Cerrar'); b.textContent = '✕';
@@ -4247,6 +4306,7 @@
       var u = ultimaCopia(), dc = u ? Math.round((new Date(hoy) - new Date(u)) / 86400000) : 999;
       if (dc >= 30) tarj += '<div class="hoy-aviso">' + (u ? 'Hace ' + dc + ' días que no descargas la copia' : 'Aún no has descargado ninguna copia') + ' <button data-copia="1" class="btn btn-sm btn-accent" onclick="copiaSeguridad()">Descargar</button></div>';
       cont.innerHTML = tarj;
+      $('hoyRecibidos').innerHTML = htmlRecibidos() + (_pedidosOk ? htmlManana() : '');
     }
 
     /* ---------- modo claro / oscuro ---------- */
@@ -4402,6 +4462,7 @@
       } catch (e) { _pedidos = []; _pedidosOk = false; }
       actualizarBtnPedidos();
       renderizarClientes();
+      renderHoy();
     }
     function ultimoPedidoDe(cid, excluirId) {
       var r = _pedidos.filter(function (p) { return p.cliente_id === cid && p.id !== excluirId; });
@@ -4438,6 +4499,246 @@
       toast('Falta preparar la base de datos para pedidos (script pedidos.sql en Supabase).', 'err');
     }
 
+    /* ---------- el cliente pide desde su lista ----------
+       Cada cliente tiene un enlace secreto con su última lista. El pedido entra solo en «Hoy»; al guardarlo pasa a Pedidos. */
+    var _listaDocCli = 0, _enl = { cid: 0, url: '' }, _pub = null;
+    async function abrirEnlace(cid) {
+      var c = buscarCliente(cid); if (!c) return;
+      _enl = { cid: cid, url: '' };
+      $('enlTxt').textContent = 'Preparando el enlace…'; $('enlBotones').style.display = 'none';
+      $('modalEnlace').style.display = 'flex';
+      try {
+        var f = chk(await _sb.from('enlaces_pedido').select('token').eq('cliente_id', cid).limit(1)) || [];
+        if (!f.length) f = chk(await _sb.from('enlaces_pedido').insert([{ cliente_id: cid }]).select());
+        if (_enl.cid !== cid) return;
+        _enl.token = f[0].token; _enl.url = window.location.href.split('?')[0].split('#')[0] + '?pedir=' + f[0].token;
+        $('enlTxt').textContent = c.nombre + ' verá su última lista, con sus precios. Marca lo que quiere, pulsa «Enviar» y el pedido te aparece solo en «Hoy». Mándaselo una vez: el enlace sirve siempre y enseña la última lista que le hagas.';
+        $('enlBotones').style.display = '';
+      } catch (e) { $('enlTxt').textContent = 'No se pudo preparar el enlace: ' + errMsg(e); }
+    }
+    function cerrarEnlace() { $('modalEnlace').style.display = 'none'; _enl.cid = 0; }
+    function enlEnviar() {
+      var c = buscarCliente(_enl.cid), t = c ? telWa(c.telefono_pedidos || c.telefono) : '';
+      window.open('https://wa.me/' + t + '?text=' + encodeURIComponent('Hola, aquí tienes tu lista de precios. Cuando necesites algo, marca las cantidades y me llega el pedido directamente: ' + _enl.url), '_blank');
+    }
+    function enlCopiar() {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(_enl.url).then(function () { toast('Enlace copiado.'); }).catch(function () { prompt('Copia este enlace:', _enl.url); });
+      else prompt('Copia este enlace:', _enl.url);
+    }
+    async function enlAnular() {
+      if (!confirm('¿Anular este enlace? Quien lo tenga dejará de ver la lista. Tus datos no se borran.')) return;
+      try { chk(await _sb.from('enlaces_pedido').delete().eq('cliente_id', _enl.cid)); cerrarEnlace(); toast('Enlace anulado.'); }
+      catch (e) { toast('No se pudo anular: ' + errMsg(e), 'err'); }
+    }
+    function enlVer() { var t = _enl.token; cerrarEnlace(); iniciarPedidoPublico(t, true); }
+
+    async function iniciarPedidoPublico(token, prueba) {
+      var root = $('pedPublico'); root.style.display = 'block';
+      var salir = prueba ? '<div id="ppVolver"><span>Así lo ve tu cliente</span><button onclick="cerrarPedidoPublico()">Volver a mi app</button></div>' : '';
+      root.innerHTML = '<div class="pp-wrap">' + salir + '<p class="pp-msg">Cargando…</p></div>';
+      var d = null;
+      try { d = chk(await _sb.rpc('lista_para_pedir', { t: token })); }
+      catch (e) { root.innerHTML = '<div class="pp-wrap">' + salir + '<p class="pp-msg">No se pudo cargar la lista. Inténtalo de nuevo en unos minutos.</p></div>'; return; }
+      if (!d || !(d.items || []).length) { root.innerHTML = '<div class="pp-wrap">' + salir + '<p class="pp-msg">Este enlace ya no está activo. Pide uno nuevo a tu comercial.</p></div>'; return; }
+      _pub = { d: d, token: token, clave: 'elancla_pide_' + token, prueba: !!prueba, l: {}, nota: '', dia: '' };
+      if (!prueba) {
+        document.title = 'Pedido · ' + (d.empresa || 'EL ANCLA');
+        try { var g = JSON.parse(localStorage.getItem(_pub.clave) || '{}'); _pub.l = g.l || {}; _pub.nota = g.nota || ''; _pub.dia = ppDias(d).indexOf(g.dia) !== -1 ? g.dia : ''; } catch (e) {}
+      }
+      var logo = imgSrc(d.logo), tel = String(d.telefono || '').trim();
+      root.innerHTML = '<div class="pp-wrap">' + salir +
+        '<header class="pp-cab">' + (logo ? '<img src="' + logo + '" alt="">' : '') + '<div><h1>' + esc(d.empresa || 'EL ANCLA') + '</h1><p>Lista de <b>' + esc(d.cliente) + '</b> · ' + esc(new Date(d.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })) + '</p></div></header>' +
+        '<input type="search" id="ppBuscar" placeholder="Buscar producto" aria-label="Buscar producto" oninput="ppPintar()"><div id="ppLista"></div>' +
+        '<div class="field" id="ppDiaBox" style="margin-top:24px;"><label for="ppDia">¿Qué día quieres recibirlo?</label><select id="ppDia" onchange="_pub.dia=this.value; this.parentNode.classList.remove(\'pp-falta\'); ppGuardar(); ppTotal()"><option value="">Elige un día</option>' + ppDias(d).map(function (f) { return '<option value="' + f + '">' + esc(ppDiaTxt(f)) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label for="ppNota">¿Algo más? (opcional)</label><textarea id="ppNota" rows="2" style="width:100%;" placeholder="Ej: mejor antes de las 12" oninput="_pub.nota=this.value; ppGuardar()"></textarea></div>' +
+        (tel ? '<p class="pp-tel">¿Dudas? Llámanos: <a href="tel:' + esc(tel.replace(/[^\d+]/g, '')) + '">' + esc(tel) + '</a></p>' : '') +
+        '</div><div class="pp-pie"><div class="pp-wrap"><div id="ppTotal"></div><button class="btn btn-accent" id="ppEnviar" onclick="ppEnviar()">Enviar pedido</button></div></div>';
+      $('ppNota').value = _pub.nota; $('ppDia').value = _pub.dia;
+      ppPintar();
+    }
+    // Días que puede elegir: desde mañana y tres semanas. Si el cliente tiene días de reparto, solo esos; si no, todos menos el domingo
+    function ppDias(d) {
+      var rep = d.dias_reparto || [], out = [], h = hoyLocal();
+      for (var i = 1; i <= 21; i++) { var f = sumarDias(h, i), c = codDeFecha(f); if (rep.length ? rep.indexOf(c) !== -1 : c !== 'dom') out.push(f); }
+      return out;
+    }
+    function ppDiaTxt(f) {
+      var t = new Date(f + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+      return f === sumarDias(hoyLocal(), 1) ? 'Mañana, ' + t : t.charAt(0).toUpperCase() + t.slice(1);
+    }
+    function cerrarPedidoPublico() { $('pedPublico').style.display = 'none'; $('pedPublico').innerHTML = ''; _pub = null; }
+    function ppGuardar() { if (!_pub.prueba) { try { localStorage.setItem(_pub.clave, JSON.stringify({ l: _pub.l, nota: _pub.nota, dia: _pub.dia })); } catch (e) {} } }
+    function ppElegidos() {
+      return _pub.d.items.filter(function (p) { return _pub.l[p.id] && _pub.l[p.id].c > 0; })
+        .map(function (p) { return { id: p.id, nombre: p.nombre, precio: num(p.precio), cantidad: _pub.l[p.id].c, unidad: _pub.l[p.id].u || 'kg' }; });
+    }
+    function ppPintar() {
+      var q = norm(($('ppBuscar').value || '').trim()), items = _pub.d.items.filter(function (p) { return !q || norm(p.nombre + ' ' + (p.notas || '')).indexOf(q) !== -1; });
+      $('ppLista').innerHTML = items.length ? categoriasDe(items).map(function (cat) {
+        var l = items.filter(function (p) { return (p.categoria || 'Varios') === cat; }); if (!l.length) return '';
+        return '<h2>' + esc(cat) + '</h2>' + l.map(function (p) {
+          var id = Number(p.id), e = _pub.l[id] || {}, src = imgSrc(urlMini(p.url_foto) || p.url_foto), gr = imgSrc(p.url_foto);
+          return '<div class="pd-fila' + (e.c > 0 ? ' pd-si' : '') + '" data-pp="' + id + '"><div class="pd-nom pp-nom">' +
+            (src ? '<img src="' + src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + gr + '\'">' : '') + '<div><b>' + esc(p.nombre) + '</b>' + (p.notas ? '<small>' + esc(p.notas) + '</small>' : '') + '</div><span class="pr-precio">' + eur(p.precio) + '</span></div>' +
+            '<select aria-label="Unidad de ' + esc(p.nombre) + '" onchange="ppUni(' + id + ', this.value)">' + UNI_ORDEN.map(function (u) { return '<option value="' + u + '"' + ((e.u || 'kg') === u ? ' selected' : '') + '>' + UNI_TXT[u][2] + '</option>'; }).join('') + '</select>' +
+            '<div class="pd-cant"><button type="button" aria-label="Quitar uno de ' + esc(p.nombre) + '" onclick="ppMas(' + id + ', -1)">−</button>' +
+            '<input type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Cantidad de ' + esc(p.nombre) + '" value="' + (e.c || '') + '" oninput="ppCant(' + id + ', this.value)">' +
+            '<button type="button" aria-label="Añadir uno de ' + esc(p.nombre) + '" onclick="ppMas(' + id + ', 1)">+</button></div></div>';
+        }).join('');
+      }).join('') : '<p class="pp-msg">Ningún producto coincide.</p>';
+      ppTotal();
+    }
+    function ppPoner(id, c, u) {
+      var e = _pub.l[id] || { c: 0, u: 'kg' }; if (c !== null) e.c = Math.max(0, Math.round(num(c) * 100) / 100); if (u) e.u = u; _pub.l[id] = e;
+      var f = document.querySelector('[data-pp="' + id + '"]'); if (f) f.classList.toggle('pd-si', e.c > 0);
+      ppGuardar(); ppTotal();
+    }
+    function ppCant(id, v) { ppPoner(id, String(v).replace(',', '.')); }
+    function ppUni(id, u) { ppPoner(id, null, u); }
+    function ppMas(id, d) { ppPoner(id, num((_pub.l[id] || {}).c) + d); var i = document.querySelector('[data-pp="' + id + '"] input'); if (i) i.value = _pub.l[id].c || ''; }
+    function ppTotal() {
+      var l = ppElegidos();
+      $('ppTotal').innerHTML = l.length ? '<b>' + l.length + ' producto' + (l.length === 1 ? '' : 's') + '</b><small>' + (totalLineas(l) ? eur(totalLineas(l)) + ' aprox.' + (sinImporte(l) ? ', sin contar cajas ni estuches' : '') : 'El importe se calcula al pesarlo') + '</small>' : '<small>Marca las cantidades que necesites</small>';
+      $('ppEnviar').disabled = !l.length;
+    }
+    function ppMensaje() {
+      var l = ppElegidos(), nota = _pub.nota.trim().replace(/\s+/g, ' ');
+      return 'Hola, soy ' + _pub.d.cliente + '. Este es mi pedido' + (_pub.dia ? ' para el ' + ppDiaTxt(_pub.dia).replace(/^Mañana, /, '').toLowerCase() : '') + ':\n' + l.map(function (x) { return '• ' + fmtLinea(x) + ' · ' + x.nombre; }).join('\n') + (nota ? '\nNota: ' + nota : '');
+    }
+    async function ppEnviar() {
+      var l = ppElegidos(); if (!l.length) return;
+      if (!_pub.dia) { $('ppDiaBox').classList.add('pp-falta'); $('ppDiaBox').scrollIntoView({ block: 'center' }); $('ppDia').focus({ preventScroll: true }); return; }
+      var b = $('ppEnviar'); b.disabled = true; b.textContent = 'Enviando…';
+      try {
+        if (!_pub.prueba) {
+          var r = chk(await _sb.rpc('enviar_pedido', { t: _pub.token, lineas: l.map(function (x) { return { id: x.id, cantidad: x.cantidad, unidad: x.unidad }; }), nota: _pub.nota.trim(), fecha: _pub.dia }));
+          if (r !== 'ok') throw new Error(r === 'muchos' ? 'ya has mandado varios pedidos seguidos' : r === 'fecha' ? 'ese día ya no se puede elegir' : 'el enlace ya no está activo');
+        }
+        _pub.enviado = l; var aviso = 'Hola, soy ' + _pub.d.cliente + '. Os acabo de mandar un pedido de ' + l.length + ' producto' + (l.length === 1 ? '' : 's') + ' para el ' + ppDiaTxt(_pub.dia).replace(/^Mañana, /, '').toLowerCase() + '.';
+        var volver = _pub.prueba ? '<div id="ppVolver"><span>Así lo ve tu cliente</span><button onclick="cerrarPedidoPublico()">Volver a mi app</button></div>' : '';
+        $('pedPublico').innerHTML = '<div class="pp-wrap">' + volver + '<div class="pp-ok"><div aria-hidden="true">✓</div><h1>Pedido enviado</h1><p>' + (_pub.prueba ? 'Es una prueba: no se ha enviado nada.' : esc(_pub.d.empresa || 'EL ANCLA') + ' ya lo ha recibido.') + '</p><p class="pp-para">Para el <b>' + esc(ppDiaTxt(_pub.dia).replace(/^Mañana, /, '').toLowerCase()) + '</b></p></div>' +
+          '<ul class="pp-res">' + l.map(function (x) { return '<li><span>' + esc(x.nombre) + '</span><b>' + esc(fmtLinea(x)) + '</b></li>'; }).join('') + '</ul>' +
+          (_pub.prueba ? '' : '<a class="btn btn-logout pp-wa" target="_blank" rel="noopener" href="https://wa.me/' + telWa(_pub.d.telefono) + '?text=' + encodeURIComponent(aviso) + '">Avisar también por WhatsApp</a><button class="btn btn-logout" onclick="iniciarPedidoPublico(_pub.token)">Hacer otro pedido</button>') + '</div>';
+        $('pedPublico').scrollTop = 0; _pub.l = {}; _pub.nota = ''; _pub.dia = ''; ppGuardar();
+      } catch (e) {
+        b.disabled = false; b.textContent = 'Enviar pedido';
+        var m = $('ppFallo'); if (!m) { m = document.createElement('p'); m.id = 'ppFallo'; m.className = 'pp-msg'; $('ppNota').parentNode.appendChild(m); }
+        m.innerHTML = 'No se ha podido enviar (' + esc(errMsg(e)) + '). <a target="_blank" rel="noopener" href="https://wa.me/' + telWa(_pub.d.telefono) + '?text=' + encodeURIComponent(ppMensaje()) + '">Mándalo por WhatsApp</a>.';
+        m.scrollIntoView({ block: 'center' });
+      }
+    }
+
+    /* Pedidos que han entrado desde los enlaces y están sin revisar */
+    var _recib = [], _pedRecib = 0;
+    async function cargarRecibidos() {
+      if (_mode !== 'admin') return;
+      try { _recib = chk(await _sb.from('pedidos_recibidos').select('*').eq('estado', 'nuevo').order('id')) || []; } catch (e) { _recib = []; }
+      renderHoy();
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) cargarRecibidos(); });
+    setInterval(function () { if (!document.hidden) cargarRecibidos(); }, 120000);
+    function htmlManana() {
+      var m = sumarDias(hoyLocal(), 1), l = pedidosDelDia(m).filter(function (p) { return !p.entregado; });
+      if (!l.length) return '';
+      var nom = l.map(function (p) { var c = buscarCliente(p.cliente_id); return c ? c.nombre : 'Cliente'; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      return '<div class="rc-fila rc-man"><div><b>Mañana entregas ' + l.length + ' pedido' + (l.length === 1 ? '' : 's') + '</b><small>' + esc(nom.slice(0, 4).join(', ')) + (nom.length > 4 ? ' y ' + (nom.length - 4) + ' más' : '') + '</small></div>' +
+        '<button class="btn btn-sm btn-accent" onclick="abrirReparto(\'' + m + '\')">Ver hoja</button></div>';
+    }
+    function htmlRecibidos() {
+      return _recib.map(function (p) {
+        var c = buscarCliente(Number(p.cliente_id)), n = (p.lineas || []).length;
+        return '<div class="rc-fila"><div><b>Pedido nuevo de ' + esc(c ? c.nombre : 'un cliente') + '</b><small>' + n + ' producto' + (n === 1 ? '' : 's') + (p.fecha_entrega ? ' · <strong>para el ' + esc(fechaCaja(String(p.fecha_entrega).substring(0, 10)).toLowerCase()) + '</strong>' : '') + '</small><small>Recibido ' + esc(new Date(p.creado).toLocaleString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</small></div>' +
+          '<button class="btn btn-sm btn-accent" onclick="abrirRecibido(' + Number(p.id) + ')">Revisar</button></div>';
+      }).join('');
+    }
+    function abrirRecibido(id) {
+      var p = _recib.filter(function (x) { return Number(x.id) === id; })[0]; if (!p) return;
+      abrirPedido(Number(p.cliente_id));
+      if ($('modalPedido').style.display !== 'flex') return;
+      // Siempre es un pedido aparte: no pisa otro que ese cliente tenga pendiente
+      _pedId = 0; _pedRecib = id; _pedLineas = {};
+      (p.lineas || []).forEach(function (l) { _pedLineas[Number(l.id)] = { id: Number(l.id), nombre: l.nombre, categoria: l.categoria || 'Varios', cantidad: num(l.cantidad), precio: num(l.precio), unidad: l.unidad || 'kg' }; });
+      var c = buscarCliente(Number(p.cliente_id)), f = p.nota ? interpretarTextoPedido(p.nota, Number(p.cliente_id)).fecha : '';
+      $('pedFecha').value = String(p.fecha_entrega || '').substring(0, 10) || f || fechaEntregaSugerida(c); $('pedNota').value = p.nota || '';
+      $('btnRepetirPed').style.display = 'none'; $('btnBorrarPedido').style.display = ''; $('btnBorrarPedido').textContent = 'Descartar este pedido';
+      pintarPedido();
+    }
+    async function cerrarRecibido(estado) {
+      var id = _pedRecib; _pedRecib = 0; if (!id) return;
+      chk(await _sb.from('pedidos_recibidos').update({ estado: estado }).eq('id', id));
+      _recib = _recib.filter(function (x) { return Number(x.id) !== id; }); renderHoy();
+    }
+
+    /* ---------- avisos en el móvil ---------- */
+    var _avisos = 'no';   // no | si | bloqueado | instalar (iPhone sin icono) | nada (no se puede)
+    function esIphone() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); }
+    function claveBytes(t) { var b = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+    async function comprobarAvisos() {
+      try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) _avisos = esIphone() && !navigator.standalone ? 'instalar' : 'nada';
+        else if (Notification.permission === 'denied') _avisos = 'bloqueado';
+        else {
+          var reg = await navigator.serviceWorker.getRegistration(), sub = reg && Notification.permission === 'granted' ? await reg.pushManager.getSubscription() : null;
+          _avisos = sub ? 'si' : 'no';
+          if (sub) guardarDispositivo(sub).catch(function () {});
+        }
+      } catch (e) { _avisos = 'nada'; }
+      pintarAvisos();
+    }
+    async function guardarDispositivo(sub) {
+      var j = sub.toJSON();
+      chk(await _sb.from('avisos_dispositivos').upsert([{ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth }], { onConflict: 'endpoint' }));
+    }
+    async function pedirAvisos(cuerpo) {
+      var r = await _sb.functions.invoke('avisos', { body: cuerpo });
+      if (r.error) throw r.error;
+      return r.data || {};
+    }
+    async function activarAvisos() {
+      var btns = document.querySelectorAll('[data-avisos]'); btns.forEach(function (b) { b.disabled = true; });
+      try {
+        var permiso = await Notification.requestPermission();   // lo primero: el iPhone exige que salga del toque
+        if (permiso !== 'granted') { toast('No has dado permiso. Puedes activarlo cuando quieras en Empresa.', 'err'); return; }
+        await navigator.serviceWorker.register('sw.js');
+        var reg = await navigator.serviceWorker.ready;
+        var sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: claveBytes((await pedirAvisos({ accion: 'clave' })).clave) });
+        await guardarDispositivo(sub);
+        await probarAvisos();
+      } catch (e) { toast('No se pudieron activar los avisos: ' + errMsg(e), 'err'); }
+      finally { btns.forEach(function (b) { b.disabled = false; }); comprobarAvisos(); }
+    }
+    async function probarAvisos() {
+      try {
+        var r = await pedirAvisos({ accion: 'probar' });
+        if (r.enviados) toast('Aviso de prueba enviado. Te tiene que salir en unos segundos.');
+        else toast('No se ha podido enviar el aviso de prueba.', 'err');
+      } catch (e) { toast('No se pudo enviar la prueba: ' + errMsg(e), 'err'); }
+    }
+    async function quitarAvisos() {
+      try {
+        var reg = await navigator.serviceWorker.getRegistration(), sub = reg && await reg.pushManager.getSubscription();
+        if (sub) { chk(await _sb.from('avisos_dispositivos').delete().eq('endpoint', sub.endpoint)); await sub.unsubscribe(); }
+        toast('Avisos quitados en este móvil.');
+      } catch (e) { toast('No se pudieron quitar: ' + errMsg(e), 'err'); }
+      comprobarAvisos();
+    }
+    function pintarAvisos() {
+      var t = { si: 'Activados en este dispositivo.', no: 'Sin activar en este dispositivo.', bloqueado: 'Los tienes bloqueados. Actívalos en Ajustes del móvil → Notificaciones → El Ancla.',
+        instalar: 'En el iPhone hay que abrir la app desde su icono. En Safari, pulsa Compartir → «Añadir a pantalla de inicio», y ábrela desde ahí.', nada: 'Este dispositivo no admite avisos.' }[_avisos];
+      $('avTxt').textContent = t; $('avActivar').hidden = _avisos !== 'no'; $('avActivos').hidden = _avisos !== 'si';
+      $('hoyAvisos').innerHTML = _avisos === 'no' ? '<div class="rc-fila rc-man"><div><b>¿Te aviso de los pedidos?</b><small>Al entrar uno, y el día antes de entregar</small></div><button data-avisos="1" class="btn btn-sm btn-accent" onclick="activarAvisos()">Activar avisos</button></div>' : '';
+    }
+    function abrirDesdeAviso(q) {
+      var p = new URLSearchParams(q || ''), f = p.get('reparto');
+      if (f && /^\d{4}-\d{2}-\d{2}$/.test(f) && _pedidosOk) { switchTab('tabHoy'); abrirReparto(f); }
+      if (f && window.location.search) { try { history.replaceState(null, '', window.location.pathname); } catch (e) {} }
+    }
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', async function (e) {
+      if (!e.data || e.data.aviso === undefined || _mode !== 'admin') return;
+      await cargarPedidos(); await cargarRecibidos();
+      if (/reparto=/.test(e.data.aviso)) abrirDesdeAviso(e.data.aviso); else { switchTab('tabHoy'); window.scrollTo(0, 0); }
+    });
+
     /* ---------- pegar pedido de WhatsApp ---------- */
     var WA_NUMS = { un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, doce: 12, quince: 15, veinte: 20, medio: 0.5, media: 0.5, docena: 12 };
     var WA_UNIDADES = { kg: 1, kgs: 1, kilo: 1, kilos: 1, kilogramo: 1, kilogramos: 1, k: 1, g: 0.001, gr: 0.001, grs: 0.001, gramo: 0.001, gramos: 0.001,
@@ -4464,12 +4765,12 @@
     function interpretarTextoPedido(texto, cid) {
       var res = { items: [], noRec: [], dudas: [], fecha: '' };
       var t = norm(texto).replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)([a-z])/g, '$1 $2').replace(/([a-z])(\d)/g, '$1 $2');
-      // fecha
-      var hoy = hoyLocal();
-      if (/\bpasado manana\b/.test(t)) res.fecha = sumarDias(hoy, 2);
-      else if (/\bmanana\b/.test(t)) res.fecha = sumarDias(hoy, 1);
-      else if (/\bpara hoy\b/.test(t)) res.fecha = hoy;
-      else for (var d in WA_DIAS) if (new RegExp('\\b' + d + '\\b').test(t)) {
+      // fecha («por la mañana» es una hora, no el día siguiente)
+      var hoy = hoyLocal(), tf = t.replace(/\b(?:por|de|en|a) la manana\b/g, ' ');
+      if (/\bpasado manana\b/.test(tf)) res.fecha = sumarDias(hoy, 2);
+      else if (/\bmanana\b/.test(tf)) res.fecha = sumarDias(hoy, 1);
+      else if (/\bpara hoy\b/.test(tf)) res.fecha = hoy;
+      else for (var d in WA_DIAS) if (new RegExp('\\b' + d + '\\b').test(tf)) {
         for (var i = 1; i <= 7; i++) { var f = sumarDias(hoy, i); if (codDeFecha(f) === WA_DIAS[d]) { res.fecha = f; break; } }
         break;
       }
@@ -4569,7 +4870,7 @@
       var ex = null;
       if (pedId) ex = _pedidos.filter(function (p) { return p.id === pedId; })[0] || null;
       else ex = pendienteDe(cid);
-      _pedCli = cid; _pedId = ex ? ex.id : 0; _pedLineas = {};
+      _pedCli = cid; _pedId = ex ? ex.id : 0; _pedLineas = {}; _pedRecib = 0; $('btnBorrarPedido').textContent = 'Borrar pedido';
       var hab = habitualesDe(cid);
       for (var i = 0; i < hab.length; i++) _pedLineas[hab[i].p.id] = { id: hab[i].p.id, nombre: hab[i].p.nombre, categoria: hab[i].p.categoria || 'Varios', cantidad: 0, precio: precioClienteDe(cid, hab[i].p), unidad: unidadPorDefecto(cid, hab[i].p.id) };
       if (ex) {
@@ -4672,20 +4973,29 @@
       try {
         if (_pedId) chk(await _sb.from('pedidos').update(datos).eq('id', _pedId));
         else chk(await _sb.from('pedidos').insert([datos]));
+        var dePedidoWeb = _pedRecib;
         cerrarPedido();
+        var suelto = false;
+        if (dePedidoWeb) { _pedRecib = dePedidoWeb; try { await cerrarRecibido('aceptado'); } catch (e) { suelto = true; } }
         await cargarPedidos();
-        toast('Pedido guardado para el ' + fechaLarga(fecha) + '.');
+        if (suelto) toast('Pedido guardado, pero sigue saliendo como nuevo en «Hoy». No lo guardes otra vez: descártalo.', 'err');
+        else toast('Pedido guardado para el ' + fechaLarga(fecha) + '.');
       } catch (e) { toast('No se pudo guardar el pedido: ' + errMsg(e), 'err'); }
       finally { btn.disabled = false; }
     }
     async function borrarPedido() {
+      if (_pedRecib) {
+        if (!confirm('¿Descartar este pedido? El cliente no recibe ningún aviso.')) return;
+        try { await cerrarRecibido('descartado'); cerrarPedido(); toast('Pedido descartado.'); } catch (e) { toast('No se pudo descartar: ' + errMsg(e), 'err'); }
+        return;
+      }
       if (!_pedId || !confirm('¿Borrar este pedido?')) return;
       try { chk(await _sb.from('pedidos').delete().eq('id', _pedId)); cerrarPedido(); await cargarPedidos(); pintarReparto(); toast('Pedido borrado.'); }
       catch (e) { toast('No se pudo borrar: ' + errMsg(e), 'err'); }
     }
 
     /* --- hoja de reparto --- */
-    function abrirReparto() {
+    function abrirReparto(dia) {
       if (!_pedidosOk) { avisoPedidosFalta(); return; }
       var hoy = hoyLocal(), pend = pedidosPendientes();
       var f = hoy;
@@ -4693,7 +5003,7 @@
         var fut = pend.filter(function (p) { return String(p.fecha_entrega).substring(0, 10) > hoy; });
         if (fut.length) f = String(fut[0].fecha_entrega).substring(0, 10);
       }
-      $('repFecha').value = f;
+      $('repFecha').value = dia || f;
       pintarReparto();
       $('modalReparto').style.display = 'flex';
     }
@@ -4714,6 +5024,8 @@
       var peds = pedidosDelDia(f), html = '';
       var atras = pedidosPendientes().filter(function (p) { return String(p.fecha_entrega).substring(0, 10) < hoy; });
       if (atras.length) html += '<div style="background:#fef3c7; border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:8px;">⚠ ' + atras.length + ' pedido' + (atras.length === 1 ? '' : 's') + ' de días anteriores sin marcar como entregado. <a href="#" onclick="$(\'repFecha\').value=\'' + String(atras[0].fecha_entrega).substring(0, 10) + '\'; pintarReparto(); return false;">Verlos</a></div>';
+      var sinRev = _recib.filter(function (p) { return String(p.fecha_entrega || '').substring(0, 10) === f; });
+      if (sinRev.length) html += '<div class="hoy-aviso" style="margin:0 0 10px;"><span>Falta' + (sinRev.length === 1 ? ' 1 pedido' : 'n ' + sinRev.length + ' pedidos') + ' por revisar para este día. No sale' + (sinRev.length === 1 ? '' : 'n') + ' en la hoja hasta que lo' + (sinRev.length === 1 ? '' : 's') + ' guardes.</span> <button class="btn btn-sm btn-accent" onclick="cerrarReparto(); abrirRecibido(' + Number(sinRev[0].id) + ')">Revisar</button></div>';
       $('repTitulo').textContent = 'Reparto del ' + fechaCaja(f).toLowerCase();
       if (!peds.length) html += '<div style="color:var(--muted); padding:12px 4px;">No hay pedidos para este día.</div>';
       var totalDia = 0;
@@ -4999,6 +5311,7 @@
             '<div style="flex:1 1 100%; min-width:0;"><div class="product-name" style="white-space:nowrap;">' + esc(f) + ' <span class="muted" style="font-weight:400;">· ' + n + ' producto' + (n === 1 ? '' : 's') + '</span></div></div>' +
             '<div style="display:flex; gap:6px; flex:1 1 100%; flex-wrap:wrap;">' +
               '<button class="btn btn-accent btn-sm" onclick="verListaDocumento(' + id + ')">Ver y enviar</button>' +
+              (j === 0 && Number(li.cliente_id) ? '<button class="btn btn-sm ls-pedir" onclick="abrirEnlace(' + Number(li.cliente_id) + ')">Enlace para pedir</button>' : '') +
               '<button class="btn btn-sm btn-logout" onclick="editarLista(' + id + ')">Modificar</button>' +
               '<button class="btn btn-sm btn-logout" onclick="duplicarLista(' + id + ')">Repetir</button>' +
               '<button class="ls-borrar" onclick="borrarLista(' + id + ')">Borrar</button>' +
@@ -5026,6 +5339,7 @@
       catch (e) { toast('No se pudo abrir la lista: ' + errMsg(e), 'err'); return; }
       if (!lista) return;
       _listaDocId = lista.id; $('btnEditarLista').style.display = '';
+      _listaDocCli = Number(lista.cliente_id) || 0; $('btnEnlacePedir').style.display = _listaDocCli ? '' : 'none';
       _clienteActual = lista.cliente_nombre || ''; _pdfNombre = ''; _pdfListo = null; _pdfPromesa = null; _pdfTok = 0;
       var cfg = _cfg;
       var logoSrc = imgSrc(cfg.logo);

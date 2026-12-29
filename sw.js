@@ -32,3 +32,24 @@ self.addEventListener('fetch', function (e) {
     }).catch(function () { return caches.match(req).then(function (r) { return r || caches.match('./'); }); })
   );
 });
+
+// ---------- Avisos al móvil ----------
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.titulo || 'El Ancla', {
+    body: d.texto || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'elancla', data: { url: d.url || './' }
+  }));
+});
+
+// Al tocar el aviso: si la app ya está abierta se le dice qué enseñar; si no, se abre
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope);
+  if (url.origin !== self.location.origin) return;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) {
+    var v = l.filter(function (c) { return !/[?&](modo|pedir)=/.test(c.url); })[0];
+    if (v) { v.postMessage({ aviso: url.search }); return v.focus(); }
+    return self.clients.openWindow(url.href);
+  }));
+});
