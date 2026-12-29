@@ -682,7 +682,7 @@
     html[data-tema="fresco"] .product-badge { background: #e2f3ee; }
     html[data-tema="fresco"] .product-price { font-family: 'Fraunces', Georgia, serif; font-size: 16px; }
     html[data-tema="fresco"] .web-nav-btn { border-radius: 999px; }
-    html[data-tema="fresco"] .client-cat-btn { background: #fff; }
+    html[data-tema="fresco"] .client-cat-btn:not(.active) { background: #fff; }
     html[data-tema="fresco"] .doc-footer-center { color: #2d4f47; text-transform: none; font-family: 'Fraunces', Georgia, serif; font-size: 13px; }
     html[data-tema="fresco"] .doc-footer-right { color: #3a7f7b; }
     html[data-tema="fresco"] .product-img { background: #eef3f0; }
@@ -903,6 +903,53 @@
     html[data-modo="oscuro"] .c-llamar .hoy-ico, html[data-modo="oscuro"] .c-reparto .hoy-ico, html[data-modo="oscuro"] .c-pedidos .hoy-ico, html[data-modo="oscuro"] .c-sinpedir .hoy-ico, html[data-modo="oscuro"] .c-tareas .hoy-ico, html[data-modo="oscuro"] .c-clientes .hoy-ico { background: #26332f; }
     /* Los documentos que se imprimen o comparten siempre en claro */
     html[data-modo="oscuro"] .page-a4 { background: #fff; color: #0f172a; --text: #0f172a; --muted: #64748b; --primary: #2d4f47; --accent: #3a7f7b; --border: #e2e8f0; }
+
+    /* ===== v90: menú de 5, «Más» y Crear lista ===== */
+    .nav-item { font-size: 12px; min-height: 48px; }
+    .nav-item span:last-child { font-size: 12px; letter-spacing: 0; }
+    svg.ni { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .nav-item svg.ni { width: 48px; height: 28px; padding: 2px 0; }
+    .nav-bar { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+    #hojaMas { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,.45); align-items: flex-end; }
+    .mas-panel { width: 100%; max-height: 90vh; overflow-y: auto; background: var(--card); color: var(--text); border-radius: 22px 22px 0 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); }
+    .mas-fila { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 8px 4px; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+    .mas-fila .ni { color: var(--accent); }
+    .mas-fila b { display: block; font-size: 16px; } .mas-fila small { font-size: 13px; color: var(--muted); }
+    .mas-fila.active b { color: var(--accent); }
+    .mas-salir { border-bottom: 0; margin-bottom: 8px; } .mas-salir .ni { color: var(--muted); }
+    .seg-listas { display: flex; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 14px; background: var(--border); }
+    .seg-listas button { flex: 1; min-height: 42px; border: 0; border-radius: 11px; background: none; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .seg-listas button.active { background: var(--card); color: var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,.14); }
+    @media (min-width: 768px) { .seg-listas, #hojaMas { display: none !important; } }
+    @media (max-width: 767px) {
+      #topBar .btn-logout { display: none; }
+      #tabCrear .card > .card-header { margin-bottom: 12px; }
+      #tabCrear .cat-filter-bar { margin-bottom: 6px; }
+      #etiqFiltroCrear { display: none; }
+      #tabCrear .sticky-action { bottom: calc(60px + env(safe-area-inset-bottom)); margin: 8px -16px -16px; padding: 10px 16px 12px; background: var(--card); border-top: 1px solid var(--border); }
+      #tabCrear .sticky-action .btn { box-shadow: none; }
+      #tabCrear .cat-block .inner { padding: 0 12px; }
+      #listaSeleccionProductos .product-grid { gap: 0; }
+    }
+    html[data-modo="oscuro"] .client-cat-btn, html[data-tema][data-modo="oscuro"] .client-cat-btn:not(.active) { background: var(--card); color: var(--text); }
+    html[data-modo="oscuro"] .client-cat-btn.active { background: var(--accent); color: #08201d; }
+    @media (max-width: 767px) { .toast { bottom: calc(144px + env(safe-area-inset-bottom)); } }
+    .sticky-action .btn { box-shadow: 0 6px 18px -8px rgba(45,79,71,.5); }
+    .lc-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 4px; align-content: start; padding: 12px 0; border-top: 1px solid var(--border); }
+    .lc-prod { display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; }
+    .lc-prod .prod-checkbox { width: 22px; height: 22px; margin: 0; transform: none; flex-shrink: 0; accent-color: var(--accent); }
+    .lc-prod .product-img { width: 44px; height: 44px; border-radius: 10px; box-shadow: none; }
+    .lc-txt { flex: 1; min-width: 0; }
+    #listaSeleccionProductos .lc-txt .product-name { display: block; font-size: 16px; line-height: 1.25; }
+    #listaSeleccionProductos .lc-txt .product-name, #listaSeleccionProductos .lc-txt .product-notes { word-break: normal; overflow-wrap: break-word; }
+    .lc-mas { width: 40px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+    .lc-pie { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-left: 34px; }
+    .lc-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted); }
+    .lc-hab { color: var(--accent); font-weight: 700; }
+    .lc-precio { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .lc-precio input[type="number"] { width: 104px; min-height: 44px; padding: 8px 12px; text-align: right; font-weight: 700; }
+    .lc-quitar { grid-column: 1 / -1; min-height: 44px; border: 1px solid var(--border); border-radius: 12px; background: none; color: var(--danger); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .lc-quitar[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -1117,8 +1164,12 @@
 
     <!-- CREAR LISTA -->
     <div id="tabCrear" class="tab-content">
+      <div class="seg-listas">
+        <button data-tab="tabCrear" onclick="switchTab('tabCrear')">Nueva lista</button>
+        <button data-tab="tabHistorial" onclick="switchTab('tabHistorial')">Guardadas</button>
+      </div>
       <div class="card">
-        <div class="card-header" id="tituloCrear">🚀 Nueva Lista de Precios</div>
+        <div class="card-header" id="tituloCrear">Nueva lista de precios</div>
         <div id="avisoEdicion" class="aviso-amber" style="display:none; background:#fff7e0; border:1px solid #e9d28a; border-radius:10px; padding:10px 12px; margin-bottom:12px; font-size:14px;">
           <div id="avisoEdicionTxt" style="font-weight:700; margin-bottom:6px;"></div>
           <div style="font-size:13px; margin-bottom:8px;">Abajo está la lista. <b>Cambia el precio</b> de lo que quieras, <b>desmarca</b> lo que quieras quitar y, para <b>añadir un producto</b>, búscalo aquí. Al final pulsa <b>Guardar cambios</b>.</div>
@@ -1138,7 +1189,7 @@
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 89</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 90</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1161,18 +1212,22 @@
         </div>
 
         <div class="toolbar" id="toolbarCrear">
-          <input type="search" id="buscarCrear" placeholder="🔎 Buscar producto..." oninput="renderizarSeleccionCrear()">
-          <button id="btnSoloSel" class="btn btn-sm btn-logout btn-toggle" onclick="toggleSoloSel()" style="white-space:nowrap;">✔ Solo marcados</button>
+          <input type="search" id="buscarCrear" placeholder="Buscar producto" oninput="renderizarSeleccionCrear()">
+          <button id="btnSoloSel" class="btn btn-sm btn-logout btn-toggle" onclick="toggleSoloSel()" style="white-space:nowrap;">Solo marcados</button>
         </div>
         <div id="listaSeleccionProductos">Buscando productos...</div>
         <div class="sticky-action">
-          <button id="btnGenerarLista" onclick="generarLista()" class="btn btn-accent">💾 Generar lista de precios</button>
+          <button id="btnGenerarLista" onclick="generarLista()" class="btn btn-accent">Generar lista de precios</button>
         </div>
       </div>
     </div>
 
     <!-- HISTORIAL -->
     <div id="tabHistorial" class="tab-content">
+      <div class="seg-listas">
+        <button data-tab="tabCrear" onclick="switchTab('tabCrear')">Nueva lista</button>
+        <button data-tab="tabHistorial" onclick="switchTab('tabHistorial')">Guardadas</button>
+      </div>
       <div class="card">
         <div class="card-header">📜 Listas Guardadas</div>
         <div class="toolbar">
@@ -1535,14 +1590,23 @@
   </div>
 
   <div class="nav-bar no-print" id="adminBottomNav" style="display:none;">
-    <button class="nav-item active" data-tab="tabHoy" onclick="switchTab('tabHoy')"><span class="ni">🏠</span><span>Hoy</span></button>
-    <button class="nav-item" data-tab="tabClientes" onclick="switchTab('tabClientes')"><span class="ni">👥</span><span>Clientes</span></button>
-    <button class="nav-item" data-tab="tabTareas" onclick="switchTab('tabTareas')"><span class="ni">✅</span><span>Tareas</span></button>
-    <button class="nav-item" data-tab="tabCatalogo" onclick="switchTab('tabCatalogo')"><span class="ni">📦</span><span>Productos</span></button>
-    <button class="nav-item" data-tab="tabCrear" onclick="switchTab('tabCrear')"><span class="ni">📝</span><span>Crear</span></button>
-    <button class="nav-item" data-tab="tabHistorial" onclick="switchTab('tabHistorial')"><span class="ni">📜</span><span>Listas</span></button>
-    <button class="nav-item" data-tab="tabCaja" onclick="switchTab('tabCaja')"><span class="ni">💰</span><span>Caja</span></button>
-    <button class="nav-item" data-tab="tabAjustes" onclick="switchTab('tabAjustes')"><span class="ni">⚙️</span><span>Empresa</span></button>
+    <button class="nav-item active" data-tab="tabHoy" data-grupo="tabHoy" onclick="switchTab('tabHoy')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Hoy</span></button>
+    <button class="nav-item" data-tab="tabClientes" data-grupo="tabClientes" onclick="switchTab('tabClientes')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.500-6s6 2 6.500 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3.200 2.700 3.500 5.500"/></svg><span>Clientes</span></button>
+    <button class="nav-item" data-tab="tabCrear" data-grupo="tabCrear tabHistorial" onclick="switchTab('tabCrear')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg><span>Listas</span></button>
+    <button class="nav-item" data-tab="tabCaja" data-grupo="tabCaja" onclick="switchTab('tabCaja')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h4"/></svg><span>Caja</span></button>
+    <button class="nav-item" data-grupo="tabCatalogo tabTareas tabClienteView tabAjustes" onclick="abrirMas()" aria-haspopup="dialog"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Más</span></button>
+  </div>
+
+  <!-- MENÚ «MÁS» (móvil) -->
+  <div id="hojaMas" class="no-print" onclick="if(event.target===this)cerrarMas()">
+    <div class="mas-panel" role="dialog" aria-label="Más opciones">
+      <button class="mas-fila" data-tab="tabCatalogo" onclick="cerrarMas(); switchTab('tabCatalogo')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span><b>Productos</b><small>Tu catálogo y precios base</small></span></button>
+      <button class="mas-fila" data-tab="tabTareas" onclick="cerrarMas(); switchTab('tabTareas')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span><b>Tareas pendientes</b><small>Locales por visitar o llamar</small></span></button>
+      <button class="mas-fila" data-tab="tabClienteView" onclick="cerrarMas(); switchTab('tabClienteView')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Catálogo de clientes</b><small>Lo que ven ellos, sin precios</small></span></button>
+      <button class="mas-fila" data-tab="tabAjustes" onclick="cerrarMas(); switchTab('tabAjustes')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></svg><span><b>Empresa</b><small>Tus datos, estilo y copia de seguridad</small></span></button>
+      <button class="mas-fila mas-salir" onclick="cerrarMas(); cerrarSesion()"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span><b>Salir</b></span></button>
+      <button class="btn btn-logout" onclick="cerrarMas()">Cerrar</button>
+    </div>
   </div>
 
   <div id="vistaDocumento" style="display:none; padding: 10px;">
@@ -1771,6 +1835,9 @@
     }
 
     /* ---------- navegación ---------- */
+    function abrirMas() { $('hojaMas').style.display = 'flex'; }
+    function cerrarMas() { $('hojaMas').style.display = 'none'; }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMas(); });
     function switchTab(tabId) {
       if (_mode === 'public') tabId = 'tabClienteView';
       cerrarVistaDocumento();
@@ -1778,8 +1845,8 @@
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       var target = $(tabId);
       if (target) target.classList.add('active');
-      var navs = document.querySelectorAll('[data-tab]');
-      for (var j = 0; j < navs.length; j++) navs[j].classList.toggle('active', navs[j].getAttribute('data-tab') === tabId);
+      var navs = document.querySelectorAll('[data-tab], [data-grupo]');
+      for (var j = 0; j < navs.length; j++) { var gr = navs[j].getAttribute('data-grupo'); navs[j].classList.toggle('active', gr ? gr.split(' ').indexOf(tabId) !== -1 : navs[j].getAttribute('data-tab') === tabId); }
       if (tabId === 'tabClienteView') renderizarGridCliente();
       if (tabId === 'tabHoy') renderHoy();
       if (tabId === 'tabTareas') renderTareas();
@@ -2870,7 +2937,7 @@
 
     function actualizarContadorSel() {
       var n = Object.keys(_sel).length;
-      $('btnGenerarLista').textContent = (_editLista ? '💾 Guardar cambios' : '💾 Generar lista') + (n ? ' (' + n + ' producto' + (n === 1 ? '' : 's') + ')' : (_editLista ? '' : ' de precios'));
+      $('btnGenerarLista').textContent = (_editLista ? 'Guardar cambios' : 'Generar lista') + (n ? ' (' + n + ' producto' + (n === 1 ? '' : 's') + ')' : (_editLista ? '' : ' de precios'));
     }
     function actualizarSoloSelUI() { $('btnSoloSel').classList.toggle('active', _soloSel); }
     function toggleSoloSel() { _soloSel = !_soloSel; _soloAuto = false; actualizarSoloSelUI(); renderizarSeleccionCrear(); }
@@ -2886,6 +2953,7 @@
         if (s) s.textContent = n ? ' · ' + n + ' ✔' : '';
       }
     }
+    function menuFilaCrear(btn) { var q = btn.parentNode.querySelector('.lc-quitar'); q.hidden = !q.hidden; btn.setAttribute('aria-expanded', String(!q.hidden)); }
     function precioTmp(id, v) { _precios[id] = v; delete _autoIds[id]; }
     function togCat(idx, el) { if (!_forzar) _abiertas[_catsCrear[idx]] = el.open; }
 
@@ -2918,20 +2986,23 @@
         html += '<details class="cat-block" data-cat="' + esc(cat) + '"' + ((_forzar || _abiertas[cat]) ? ' open' : '') + ' ontoggle="togCat(' + k + ', this)">' +
           '<summary>📂 ' + esc(cat) + ' <span class="muted">(' + prods.length + ')</span><span class="selcnt">' + (nSel ? ' · ' + nSel + ' ✔' : '') + '</span></summary>' +
           '<div class="cat-actions"><button class="btn btn-sm btn-logout" onclick="marcarCategoria(' + k + ', true)">Marcar todos</button>' +
-          '<button class="btn btn-sm btn-logout" onclick="marcarCategoria(' + k + ', false)">Quitar</button></div><div class="inner product-grid">';
+          '<button class="btn btn-sm btn-logout" onclick="marcarCategoria(' + k + ', false)">Quitar todos</button></div><div class="inner product-grid">';
         for (var i = 0; i < prods.length; i++) {
           var p = prods[i], id = Number(p.id);
-          var nota = p.notas ? '<div class="product-notes">📌 ' + esc(p.notas) + '</div>' : '';
+          var nota = p.notas ? '<div class="product-notes">' + esc(p.notas) + '</div>' : '';
           var precio = (_precios[id] !== undefined) ? _precios[id] : num(p.precio).toFixed(2);
-          var baseTxt = (Math.abs(num(precio) - num(p.precio)) > 0.004) ? '<div class="product-notes">Precio base: ' + num(p.precio).toFixed(2) + ' €</div>' : '';
-          var habTxt = (_clienteSel && _preciosCli[id] !== undefined) ? '<div class="product-notes">⭐ Habitual · <a href="#" onclick="quitarDeCliente(' + id + '); return false;" style="color:var(--danger);">quitar de este cliente</a></div>' : '';
-          html += '<div class="product-item compact"><div class="product-left">' +
-            '<input type="checkbox" class="prod-checkbox" ' + (_sel[id] ? 'checked ' : '') + 'onchange="selProd(' + id + ', this.checked, this)">' +
+          var esHab = !!(_clienteSel && _preciosCli[id] !== undefined);
+          var info = (esHab ? '<span class="lc-hab">Habitual</span>' : '') +
+            ((Math.abs(num(precio) - num(p.precio)) > 0.004) ? '<span>Base ' + num(p.precio).toFixed(2).replace('.', ',') + ' €</span>' : '');
+          html += '<div class="lc-fila">' +
+            '<label class="lc-prod"><input type="checkbox" class="prod-checkbox" ' + (_sel[id] ? 'checked ' : '') + 'onchange="selProd(' + id + ', this.checked, this)">' +
             htmlImgProducto(p, 'product-img') +
-            '<div style="flex:1; overflow:hidden; min-width:0;"><div class="product-name">' + esc(p.nombre) + '</div>' + nota + baseTxt + habTxt + '</div></div>' +
-            '<div class="prod-mobile-controls"><span>Precio:</span>' +
-            '<div style="display:flex; align-items:center; gap:4px;"><input type="number" step="0.01" inputmode="decimal" value="' + esc(precio) + '" oninput="precioTmp(' + id + ', this.value)" style="width:88px; padding:8px; text-align:right; font-weight:700;">' +
-            '<span style="display:inline; font-weight:700; font-size:14px; color:var(--muted);">€</span></div></div></div>';
+            '<span class="lc-txt"><span class="product-name">' + esc(p.nombre) + '</span>' + nota + '</span></label>' +
+            (esHab ? '<button type="button" class="lc-mas" aria-label="Opciones de ' + esc(p.nombre) + '" aria-expanded="false" onclick="menuFilaCrear(this)">⋯</button>' : '') +
+            '<div class="lc-pie"><div class="lc-info">' + info + '</div>' +
+            '<label class="lc-precio"><input type="number" step="0.01" inputmode="decimal" aria-label="Precio de ' + esc(p.nombre) + '" value="' + esc(precio) + '" oninput="precioTmp(' + id + ', this.value)"><span>€</span></label></div>' +
+            (esHab ? '<button type="button" class="lc-quitar" hidden onclick="quitarDeCliente(' + id + ')">Quitar de los habituales de este cliente</button>' : '') +
+            '</div>';
         }
         html += '</div></details>';
       }
@@ -2995,8 +3066,8 @@
       var f = new Date(l.fecha).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       $('avisoEdicionTxt').textContent = '✏️ Editando la lista de ' + (l.cliente_nombre || '') + ' (' + f + ')';
       $('avisoEdicion').style.display = 'block'; $('barraFiltroCrear').style.display = 'none'; $('etiqFiltroCrear').style.display = 'none'; $('toolbarCrear').style.display = 'none'; $('buscarAnadir').value = ''; $('resAnadir').innerHTML = ''; pintarCatsAnadir();
-      $('tituloCrear').textContent = '✏️ Modificar lista de precios';
-      $('btnGenerarLista').textContent = '💾 Guardar cambios';
+      $('tituloCrear').textContent = 'Modificar lista de precios';
+      $('btnGenerarLista').textContent = 'Guardar cambios';
       cerrarVistaDocumento();
       switchTab('tabCrear');
       renderizarSeleccionCrear(); actualizarContadorSel(); actualizarEstadoCliente();
@@ -3044,8 +3115,8 @@
     function salirEdicionLista() {
       _editLista = null;
       $('avisoEdicion').style.display = 'none'; $('barraFiltroCrear').style.display = ''; $('etiqFiltroCrear').style.display = ''; $('toolbarCrear').style.display = '';
-      $('tituloCrear').textContent = '🚀 Nueva Lista de Precios';
-      $('btnGenerarLista').textContent = '💾 Generar lista de precios';
+      $('tituloCrear').textContent = 'Nueva lista de precios';
+      $('btnGenerarLista').textContent = 'Generar lista de precios';
     }
     function cancelarEdicionLista() {
       salirEdicionLista();
