@@ -84,7 +84,7 @@ footer{background:var(--deep);padding-block:26px 110px;color:var(--pale);font-si
 #ae{color:#b3261e;font-weight:600;margin-top:12px}#fa button{background:var(--night);color:#fff;padding:0 28px;min-height:54px;margin-top:14px}#hecho h3{font-size:22px;font-weight:600;margin-bottom:8px}#hecho a{color:var(--blue);font-weight:600}
 @media(max-width:760px){#alta .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#fa .g{grid-template-columns:minmax(0,1fr)}#fa button{width:100%}}
 </style>
-<section id="alta"><div class="in"><div class="x"><h2>Hazte cliente</h2><p>Déjanos los datos de tu local. Te preparamos tu lista de precios y te enviamos tu enlace personal para pedir.</p><p>Rellenarlo no te compromete a nada.</p></div>
+<section id="alta" hidden><div class="in"><div class="x"><h2>Hazte cliente</h2><p>Déjanos los datos de tu local. Te preparamos tu lista de precios y te enviamos tu enlace personal para pedir.</p><p>Rellenarlo no te compromete a nada.</p></div>
 <form id="fa" novalidate><div class="g"><label class="w">Nombre del local<input id="a-local" autocomplete="organization"></label><label>Persona de contacto<input id="a-contacto" autocomplete="name"></label><label>Teléfono<input id="a-tel" type="tel" autocomplete="tel"></label><label>Dirección<input id="a-dir" autocomplete="street-address"></label><label>Población<input id="a-pob" autocomplete="address-level2"></label><label>Correo <small>(opcional)</small><input id="a-correo" type="email" autocomplete="email"></label><label>Tipo de local<select id="a-tipo"><option>Bar</option><option>Restaurante</option><option>Hotel</option><option>Catering</option><option>Cafetería</option><option>Otro</option></select></label><label>Razón social <small>(opcional)</small><input id="a-razon"></label><label>CIF o NIF <small>(opcional)</small><input id="a-cif"></label><label class="w">¿Qué productos te interesan? <small>(opcional)</small><textarea id="a-int" rows="2"></textarea></label></div>
 <label class="ck"><input type="checkbox" id="a-ok"><span>He leído <a href="privacidad.html">cómo tratáis mis datos</a> y acepto que los uséis para contactarme y preparar mi alta.</span></label><p id="ae" role="alert"></p><button type="submit">Enviar mis datos</button><p class="nota"><a href="privacidad.html">Cómo tratamos tus datos</a></p><input id="a-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"></form>
 <div id="hecho" hidden><h3 tabindex="-1" id="ht">Datos enviados</h3><p>Gracias. Te contactaremos para preparar tu lista de precios y mandarte tu enlace personal.</p></div></div></section>
@@ -114,6 +114,7 @@ dialog{border:0;padding:0;width:min(520px,100%);max-width:100%;height:100dvh;max
 <script type="module">
 const API='https://fllcmidfhpgczjvnvuho.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZsbGNtaWRmaHBnY3pqdm52dWhvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEyMDM0MDIsImV4cCI6MjEwNjc3OTQwMn0.pHENTLosOxgknz7tCMRtjBm9SYDJaLCbtwyrO1kkbkY';
 const TEL='34660875927',TELTXT='660 87 59 27';
+const ALTA=false; // formulario «Hazte cliente»: apagado hasta completar los datos legales
 const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const TOK=new URLSearchParams(location.search).get('c')||'',LS='pedidos-kike-'+(TOK||'web');
 const wa=t=>'https://wa.me/'+TEL+(t?'?text='+encodeURIComponent(t):'');
@@ -185,7 +186,7 @@ async function accion(a,o,b){
  b.disabled=true;ABI=new Set([key(o)]);
  try{const r=await rpc('area_pago',{t:TOK,pedido:o.id,pagado:a==='ya'});await area();aviso(r==='ok'?(a==='ya'?'Gracias. Queda como «Pago por confirmar» hasta que lo comprobemos.':'Aviso de pago retirado.'):'Ese pago ya se ha revisado.')}catch(x){b.disabled=false;aviso('No se ha podido guardar. Comprueba la conexión.')}scrollTo(0,0)}
 /* Qué se ve: la parte pública o el área del cliente */
-function ruta(){const A=!!CLI;$('area').hidden=!A;for(const x of['.hero','.val','#como','#preg','#alta','#contacto'])document.querySelector(x).hidden=A;for(const x of document.querySelectorAll('[data-pub]'))x.hidden=A;$('navA').hidden=!A;document.querySelector('.logo').href=A?'#mi-area':'#inicio'}
+function ruta(){const A=!!CLI;$('area').hidden=!A;for(const x of['.hero','.val','#como','#preg','#alta','#contacto'])document.querySelector(x).hidden=A||(x==='#alta'&&!ALTA);for(const x of document.querySelectorAll('[data-pub]'))x.hidden=A;$('navA').hidden=!A;document.querySelector('.logo').href=A?'#mi-area':'#inicio'}
 /* Alta */
 const AF={nombre:'local',contacto:'contacto',telefono:'tel',direccion:'dir',poblacion:'pob',email:'correo',tipo:'tipo',razon_social:'razon',cif:'cif',interes:'int'};
 $('fa').onsubmit=async e=>{e.preventDefault();const v={};for(const k in AF)v[k]=$('a-'+AF[k]).value.trim();
@@ -204,6 +205,7 @@ $('dlg').addEventListener('close',()=>{if(!MOD)return;MOD=null;S=BAK||{l:{},f:{}
 for(const d of['dlg','fot'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});$('close').onclick=()=>$('dlg').close();$('fc').onclick=()=>$('fot').close();$('fot').addEventListener('close',()=>$('fg').removeAttribute('src'));
 $('send').onclick=enviar;$('copy').onclick=async()=>{if(falta())return;try{await navigator.clipboard.writeText(text());$('copy').textContent='Copiado'}catch(e){$('copy').textContent='No se ha podido copiar'}setTimeout(()=>$('copy').textContent='Copiar el pedido',2000)};
 for(const k of['local','nombre','dia','nota'])$('f-'+k).addEventListener('input',e=>{S.f[k]=e.target.value;$('err').textContent='';save()});
+if(!ALTA)for(const a of document.querySelectorAll('a[href="#alta"]')){a.href=wa('Hola, Kike. Me gustaría ser cliente.');a.target='_blank';a.rel='noopener'}
 $('tel').textContent='WhatsApp '+TELTXT;$('telA').href=$('hablar').href=wa();$('pideEnlace').href=wa('Hola, Kike. ¿Me mandas otra vez mi enlace para hacer pedidos?');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLI&&!$('dlg').open)area().then(ok=>{if(!ok)location.reload()}).catch(()=>{})});
 async function inicio(){try{S=JSON.parse(localStorage.getItem(LS))||S}catch(e){}S.l=S.l||{};S.f=S.f||{};$('f-local').value=S.f.local||'';$('f-nombre').value=S.f.nombre||'';
