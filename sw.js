@@ -20,7 +20,7 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;   // Supabase, fuentes y librerías: directo a internet
+  if (url.origin !== self.location.origin || url.pathname.indexOf('/pedidos/') !== -1) return;   // Supabase, fuentes y librerías: directo a internet
   // Primero internet (siempre la versión más nueva); si no hay conexión, la última copia guardada
   e.respondWith(
     fetch(req).then(function (res) {
@@ -48,7 +48,7 @@ self.addEventListener('notificationclick', function (e) {
   var url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope);
   if (url.origin !== self.location.origin) return;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) {
-    var v = l.filter(function (c) { return !/[?&](modo|pedir)=/.test(c.url); })[0];
+    var v = l.filter(function (c) { return !/[?&](modo|pedir)=/.test(c.url) && c.url.indexOf('/pedidos/') === -1; })[0];
     if (v) { v.postMessage({ aviso: url.search }); return v.focus(); }
     return self.clients.openWindow(url.href);
   }));
