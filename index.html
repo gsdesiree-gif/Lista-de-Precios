@@ -1211,6 +1211,7 @@
       <div id="hoyRecibidos"></div>
       <div id="hoyAvisos"></div>
       <div id="hoyTarjetas" class="hoy-grid"></div>
+      <button class="hoy-cat" onclick="abrirWeb()"><span><b>Web Pedidos Kike</b><small>Ábrela, cópiala o envíala por WhatsApp</small></span><i aria-hidden="true">›</i></button>
       <button class="hoy-cat" onclick="switchTab('tabClienteView')"><span><b>Catálogo de clientes</b><small>Míralo o envíalo por WhatsApp</small></span><i aria-hidden="true">›</i></button>
     </div>
 
@@ -1303,7 +1304,7 @@
               <button class="btn btn-sm btn-accent" onclick="crearYAnadir()">Crear y añadir a la lista</button>
             </div></details>
           <button class="btn btn-sm btn-logout" onclick="cancelarEdicionLista()">Cancelar edición</button>
-          <span style="float:right; font-size:11px; color:#999;">versión 98</span>
+          <span style="float:right; font-size:11px; color:#999;">versión 99</span>
         </div>
         <div class="field">
           <label>Nombre del Cliente</label>
@@ -1569,6 +1570,18 @@
     </div>
   </div>
 
+  <!-- WEB DE PEDIDOS -->
+  <div id="modalWeb" class="modal-overlay no-print" onclick="if(event.target===this)cerrarWeb()">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:8px;">Web Pedidos Kike</div>
+      <p class="cfg-txt">Esta es la web general, con todo el catálogo y sin precios. Puedes dársela a cualquiera.</p>
+      <button class="btn btn-accent" onclick="window.open(WEB_PEDIDOS, '_blank')">Abrir la web</button>
+      <div class="fi-acc"><button class="btn btn-logout" onclick="webEnviar()">Enviar por WhatsApp</button><button class="btn btn-logout" onclick="webCopiar()">Copiar enlace</button></div>
+      <p class="cfg-txt">Para un cliente vuestro, mejor su enlace personal, que sí lleva sus precios y sus pedidos: Clientes, su ficha, «Enlace del cliente».</p>
+      <button class="btn btn-logout" onclick="cerrarWeb()">Cerrar</button>
+    </div>
+  </div>
+
   <!-- LO QUE FALTA POR COBRAR -->
   <div id="modalCobros" class="modal-overlay no-print" onclick="if(event.target===this)cerrarCobros()">
     <div class="modal-card">
@@ -1737,6 +1750,7 @@
     <div class="mas-panel" role="dialog" aria-label="Más opciones">
       <button class="mas-fila" data-tab="tabCatalogo" onclick="cerrarMas(); switchTab('tabCatalogo')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span><b>Productos</b><small>Tu catálogo y precios base</small></span></button>
       <button class="mas-fila" data-tab="tabTareas" onclick="cerrarMas(); switchTab('tabTareas')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span><b>Tareas pendientes</b><small>Locales por visitar o llamar</small></span></button>
+      <button class="mas-fila" onclick="cerrarMas(); abrirWeb()"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.500 4.500 0 006.500.5l3-3a4.500 4.500 0 00-6.400-6.400l-1.500 1.500M14 10a4.500 4.500 0 00-6.500-.5l-3 3a4.500 4.500 0 006.400 6.400l1.500-1.500"/></svg><span><b>Web Pedidos Kike</b><small>Para enseñarla o mandarla a quien quieras</small></span></button>
       <button class="mas-fila" data-tab="tabClienteView" onclick="cerrarMas(); switchTab('tabClienteView')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span><b>Catálogo de clientes</b><small>Lo que ven ellos, sin precios</small></span></button>
       <button class="mas-fila" data-tab="tabAjustes" onclick="cerrarMas(); switchTab('tabAjustes')"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11zM9 20v-6h6v6"/></svg><span><b>Empresa</b><small>Tus datos, estilo y copia de seguridad</small></span></button>
       <button class="mas-fila mas-salir" onclick="cerrarMas(); cerrarSesion()"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span><b>Salir</b></span></button>
@@ -4531,6 +4545,13 @@
         $('enlTxt').textContent = c.nombre + ' verá todo el catálogo con sus precios, sus pedidos y sus pagos. Lo que pida te aparece solo en «Hoy». Mándaselo una vez: el enlace le sirve siempre.' + (_historico.some(function (l) { return Number(l.cliente_id) === cid; }) || _hab.some(function (h) { return h.cliente_id === cid; }) ? '' : ' Ojo: todavía no tiene lista de precios, así que lo verá todo como «Precio a consultar».');
         $('enlBotones').style.display = '';
       } catch (e) { $('enlTxt').textContent = 'No se pudo preparar el enlace: ' + errMsg(e); }
+    }
+    function abrirWeb() { $('modalWeb').style.display = 'flex'; }
+    function cerrarWeb() { $('modalWeb').style.display = 'none'; }
+    function webEnviar() { window.open('https://wa.me/?text=' + encodeURIComponent('Hola, soy Kike. Aquí puedes ver todos los productos que trabajo para bares y restaurantes. Si te interesa algo, me escribes y te paso precio:\n' + WEB_PEDIDOS), '_blank'); }
+    function webCopiar() {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(WEB_PEDIDOS).then(function () { toast('Enlace copiado.'); }).catch(function () { prompt('Copia este enlace:', WEB_PEDIDOS); });
+      else prompt('Copia este enlace:', WEB_PEDIDOS);
     }
     function cerrarEnlace() { $('modalEnlace').style.display = 'none'; _enl.cid = 0; }
     function enlEnviar() {
